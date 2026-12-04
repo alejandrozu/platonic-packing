@@ -184,7 +184,18 @@ if (typeof document !== 'undefined') (async () => {
   // {x_4 = t_1, ..., x_d = t_(d-3)}; each slice of a piece is a convex polyhedron, and slices of disjoint pieces are disjoint
   const isND = p => !!(p && p.dim);
   let ndF = [], ndDim = 0;                       // slice offsets as fractions of the container's extent along x_4..x_d
-  function ndPiece(pc, d) { return { c: pc.slice(0, d), R: pc.slice(d, d + d * d) } }
+  // 4 Dec: the rotation is stored to 7 decimals, so it is orthogonal only to about 1e-7; ndSlice turns the facet normals
+  // and the vertices with it and then asks which slice vertices lie on which facet, and with the raw matrix those
+  // residuals (~1e-7) failed the 1e-7 test: a 4D slice lost one of its faces and the piece vanished from the view (it
+  // happened for 5-cells, tesseracts, 120- and 600-cells). Gram-Schmidt on the rows makes the matrix orthogonal again.
+  function ndPiece(pc, d) {
+    const R = pc.slice(d, d + d * d);
+    for (let a = 0; a < d; a++) {
+      for (let b = 0; b < a; b++) { let s = 0; for (let k = 0; k < d; k++) s += R[a * d + k] * R[b * d + k]; for (let k = 0; k < d; k++) R[a * d + k] -= s * R[b * d + k] }
+      let l = 0; for (let k = 0; k < d; k++) l += R[a * d + k] ** 2; l = Math.sqrt(l); for (let k = 0; k < d; k++) R[a * d + k] /= l;
+    }
+    return { c: pc.slice(0, d), R };
+  }
   function ndSlice(S, c, R, scale, t) {
     const d = S.dim, V = S.V, F = S.N.length;
     const mv = v => { const o = new Array(d); for (let a = 0; a < d; a++) { let x = 0; for (let b = 0; b < d; b++) x += R[a * d + b] * v[b]; o[a] = x } return o };
@@ -520,7 +531,7 @@ if (typeof document !== 'undefined') (async () => {
     try { history.replaceState(null, '', '#' + id) } catch (e) {}
     $('pick').hidden = true;
     if (prob.dim && !ndSweeping()) ndAuto(prob, r);
-    ndPh = []; ndDir = 1;
+    ndPh = []; ndDir = [];
     drawChart(); build();
   }
   $('prevn').onclick = () => selectRow(prob.rows.find(x => x.n === row.n - 1));
@@ -786,33 +797,58 @@ if (typeof document !== 'undefined') (async () => {
   // ---------- sweeping the slice (1 Dec, Alejandro): turn back at once when the slice would leave every piece, so
   // that something is always on screen; in 5D and 6D, "sweep all" moves every offset x_4..x_d at once, slowly, at
   // speeds with irrational ratios (1 : 0.618 : 0.414), so the path never repeats or runs along a line.
-  let ndPh = [], ndDir = 1, ndHitCache = null;
+  let ndPh = [], ndDir = [], ndHitCache = null;
   const ndSweeping = () => !!(($('ndsweep') && $('ndsweep').checked) || ($('ndsweepall') && $('ndsweepall').checked));
-  function ndHit(F) {   // does the slice at offsets F show a piece? 4D: exactly (the x_4 range of each piece); 5D, 6D: it cuts a piece's inscribed ball
-    const d = prob.dim, m = d - 3, ext = ndExtent(prob, row), t = F.map((f, k) => (f || 0) * ext[k]);
-    if (!ndHitCache || ndHitCache.row !== row) {
-      const P = D.solids[prob.piece], rin = Math.min(...P.B.map((b, f) => b / Math.hypot(...P.N[f])));
-      const info = row.p.map(pc => {
-        const { c, R } = ndPiece(pc, d);
-        if (d !== 4) return { c: c.slice(3) };
-        let lo = Infinity, hi = -Infinity;
-        for (const v of P.V) { let x = c[3]; for (let b = 0; b < d; b++) x += R[3 * d + b] * v[b]; lo = Math.min(lo, x); hi = Math.max(hi, x) }
-        return { lo, hi };
-      });
-      ndHitCache = { row, rin, info };
-    }
-    const { rin, info } = ndHitCache;
-    if (d === 4) { const e = 1e-6 * (1 + Math.abs(ext[0])); return info.some(q => q.lo + e < t[0] && t[0] < q.hi - e) }
-    return info.some(q => { let s2 = 0; for (let k = 0; k < m; k++) s2 += (q.c[k] - t[k]) ** 2; return s2 < (0.98 * rin) ** 2 });
+  // 4 Dec: the slice x_4..x_d = t meets a piece exactly when t lies in the piece's shadow on those m = d - 3 axes, a convex
+  // polytope. Every facet of that shadow is parallel to the shadows of m - 1 edges of the piece, so its normals are among
+  // the normals of 1 (4D), of each shadowed edge direction (5D) or of each pair of them (6D): testing t against these
+  // half-spaces is exact. (The earlier 5D/6D test, the piece's inscribed ball, missed most of a simplex and made the
+  // sweep turn back while pieces were still on screen.)
+  function ndShadows() {
+    const d = prob.dim, m = d - 3, P = D.solids[prob.piece];
+    const unit = v => { const l = Math.hypot(...v); return l > 1e-12 ? v.map(x => x / l) : null };
+    const sh = (row.p || []).map(pc => {
+      const { c, R } = ndPiece(pc, d);
+      const Q = P.V.map(v => Array.from({ length: m }, (_, a) => { let x = c[a + 3]; for (let b = 0; b < d; b++) x += R[(a + 3) * d + b] * v[b]; return x }));
+      const dirs = [];                              // distinct shadowed edge directions, up to sign
+      for (const [i, j] of P.E) {
+        const e = unit(Q[j].map((x, a) => x - Q[i][a])); if (!e) continue;
+        if (!dirs.some(f => Math.abs(Math.abs(f.reduce((s, x, a) => s + x * e[a], 0)) - 1) < 1e-9)) dirs.push(e);
+      }
+      let U = [];
+      if (m === 1) U = [[1]];
+      else if (m === 2) U = dirs.map(e => [-e[1], e[0]]);
+      else for (let i = 0; i < dirs.length; i++) for (let j = i + 1; j < dirs.length; j++) {
+        const p = dirs[i], q = dirs[j], x = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+        if (Math.hypot(...x) > 1e-6) U.push(unit(x));   // skip (nearly) parallel pairs
+      }
+      return U.map(u => { let lo = Infinity, hi = -Infinity; for (const q of Q) { const s = u.reduce((x, y, a) => x + y * q[a], 0); lo = Math.min(lo, s); hi = Math.max(hi, s) } return { u, lo, hi } });
+    });
+    return { row, sh, e: 1e-6 * (1 + Math.max(...P.V.map(v => Math.hypot(...v)))) };   // e: rounding slack only, so the sweep can pass between touching pieces
+  }
+  function ndHit(F) {   // does the slice at offsets F (fractions of the extent) meet some piece?
+    const ext = ndExtent(prob, row), t = F.map((f, k) => (f || 0) * ext[k]);
+    if (!ndHitCache || ndHitCache.row !== row) ndHitCache = ndShadows();
+    const { sh, e } = ndHitCache;
+    return sh.some(H => H.every(({ u, lo, hi }) => { const s = u.reduce((x, y, a) => x + y * t[a], 0); return lo + e < s && s < hi - e }));
   }
   function ndSweepStep(dt, all) {
     const ks = all ? ndF.map((_, k) => k) : [0];
     const w = all ? [0.00016, 0.00016 * 0.618034, 0.00016 * 0.414214] : [0.0004];   // radians per ms
-    ks.forEach(k => { if (ndPh[k] == null) ndPh[k] = Math.asin(Math.max(-1, Math.min(1, (ndF[k] || 0) / 0.98))) });
-    const ph = ndPh.slice(), next = ndF.slice();
-    ks.forEach((k, i) => { ph[k] += ndDir * w[i] * dt; next[k] = 0.98 * Math.sin(ph[k]) });
-    if (ndHit(ndF) && !ndHit(next)) { ndDir = -ndDir; return }          // the next step would show nothing: turn back
-    ndPh = ph; ndF = next;
+    ks.forEach(k => { if (ndPh[k] == null) ndPh[k] = Math.asin(Math.max(-1, Math.min(1, (ndF[k] || 0) / 0.98))); if (!ndDir[k]) ndDir[k] = 1 });
+    const go = flip => { const ph = ndPh.slice(), next = ndF.slice();
+      ks.forEach((k, i) => { ph[k] += (flip.includes(k) ? -ndDir[k] : ndDir[k]) * w[i] * dt; next[k] = 0.98 * Math.sin(ph[k]) });
+      return { ph, next } };
+    let st = go([]);
+    if (ndHit(ndF) && !ndHit(st.next)) {
+      // the next step would show nothing: turn back. With 'sweep all' (4 Dec), turn back along a single axis when that
+      // keeps a piece in view, like a billiard ball, so the path goes on exploring instead of retracing the same arc
+      const one = all ? ks.map(k => [k]).sort(() => Math.random() - 0.5) : [];
+      const flip = one.find(f => ndHit(go(f).next)) || ks;
+      flip.forEach(k => { ndDir[k] = -ndDir[k] });
+      st = go([]); if (!ndHit(st.next)) return;
+    }
+    ndPh = st.ph; ndF = st.next;
     ks.forEach(k => { if ($('ndt' + k)) $('ndt' + k).value = ndF[k] });
     ndRebuild();
   }
@@ -829,8 +865,8 @@ if (typeof document !== 'undefined') (async () => {
     ndF.forEach((_, k) => { $('ndt' + k).oninput = e => { ndF[k] = +e.target.value; ndPh[k] = null; ndRebuild() } });
     const one = $('ndsweep'), all = $('ndsweepall');
     if (all) { all.parentElement.hidden = prob.dim < 5; if (prob.dim < 5) all.checked = false }
-    if (one) one.onchange = () => { if (one.checked && all) all.checked = false; ndPh = []; ndDir = 1 };
-    if (all) all.onchange = () => { if (all.checked && one) one.checked = false; ndPh = []; ndDir = 1 };
+    if (one) one.onchange = () => { if (one.checked && all) all.checked = false; ndPh = []; ndDir = [] };
+    if (all) all.onchange = () => { if (all.checked && one) one.checked = false; ndPh = []; ndDir = [] };
   }
   function applyVisibility() {
     if (!row || row.source_only) return;
