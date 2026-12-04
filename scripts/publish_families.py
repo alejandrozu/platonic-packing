@@ -9,6 +9,7 @@ exact separating-axis set); monotone in n on the record sizes, like publish.py. 
 --minutes the run stops after that many minutes (the next run continues). Then records/families.md (tables) and
 records/SUMMARY_families.csv. The exact certificate for these solids is pending (general certifier)."""
 import json, os, sys, time, csv, hashlib, subprocess, math
+import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src')); sys.path.insert(0, os.path.join(ROOT, 'scripts')); sys.path.insert(0, ROOT)
 import claim, engine
@@ -23,6 +24,26 @@ FAMILIES = ['archimedean', 'catalan', 'prisms']
 FAM_TITLE = {'archimedean': 'Archimedean solids', 'catalan': 'Catalan solids', 'prisms': 'Prisms and antiprisms'}
 
 
+
+
+def touching_cap(rec, fn):
+    """4 Dec: the touching limit shown for a record (s_tight, from the search) can lie a little above the certified
+    container when the clearance step itself shrank the packing. Then it is replaced by the scale at which the container
+    touches the record's own placement (pieces fixed): below s_full, and a scale at which these pieces still fit."""
+    st = rec.get('s_tight')
+    if st is None or st <= rec['s_full']: return
+    P, C = SOL[rec['piece']], SOL[rec['container']]
+    V = np.array(P['V'], float); CN = np.array(C['normals'], float); CV = np.array(C['V'], float)
+    beta = np.array([CN[f] @ CV[F[0]] for f, F in enumerate(C['faces'])])
+    cc = np.array(rec.get('container_center', [0, 0, 0]), float); s = 0.0
+    for pc in rec['pieces']:
+        w, x, y, z = np.array(pc[3:], float) / np.linalg.norm(pc[3:])
+        R = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                      [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                      [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+        s = max(s, float((((np.array(pc[:3], float) + V @ R.T) - cc) @ CN.T / beta).max()))
+    if s < rec['s_full']:
+        rec['s_tight'] = math.ceil(s * 1e12) / 1e12; json.dump(rec, open(fn, 'w'), indent=1)
 
 def credit_of(bs, default='Alejandro Zarzuelo', nplus1=None):
     """found_by for a record from the archive's src: community packings and everything derived from them, or from a
@@ -188,6 +209,7 @@ def build_problem(p, log, deadline):
             rec['certificate'] = 'exact certificate: certify_general.py (src/solids_exact.json)' if cert else 'exact certification FAILED'
             json.dump(rec, open(fn, 'w'), indent=1)
             log(f"record {p}_n{n:02d}  s_full {rec['s_full']:.13f}  {'CERTIFIED' if ver and cert else 'VERIFIED, NOT CERTIFIED' if ver else 'FAILED'}")
+        touching_cap(rec, fn)
         rows.append(dict(record_id=f'{p}_n{n:02d}', problem=p, family=FAM[p], piece=piece, container=container, n=n,
                          s=rec['s_plus'], s_full=rec['s_full'], s_tight=f"{rec.get('s_tight', b['s']):.12f}",
                          closed_form_conjecture=rec.get('closed_form_conjecture') or '',
