@@ -1,0 +1,183 @@
+{
+ "problem": "min/prism3_l15_in_cube",
+ "piece": "prism3_l15",
+ "container": "cube",
+ "n": 15,
+ "s_full": 2.433874485557,
+ "pieces": [
+  [
+   0.21260564945851868,
+   -0.9241324866785203,
+   -0.7119870693824096,
+   0.682519810593621,
+   -0.18197224717180582,
+   0.6836574237156403,
+   -0.18348116089938066
+  ],
+  [
+   -0.7306953999367966,
+   0.4493755874820554,
+   -0.9056457831428828,
+   0.4884057446524029,
+   -0.48840574465767056,
+   -0.5113314273509665,
+   -0.5113314273337223
+  ],
+  [
+   -0.24445357280843172,
+   0.42898404200046025,
+   -0.5943543852327433,
+   0.5113314273042275,
+   -0.5113314273547774,
+   0.4884057446920962,
+   0.4884057446448665
+  ],
+  [
+   0.2445204747598913,
+   0.45446565541264855,
+   -0.9056457831618488,
+   0.4884057446474981,
+   -0.48840574466364334,
+   -0.5113314273335487,
+   -0.5113314273501196
+  ],
+  [
+   0.7311432241698032,
+   0.4047173219740863,
+   -0.5936173566196101,
+   0.5116822122781679,
+   -0.5116822122619631,
+   0.48803822970031824,
+   0.4880382296949724
+  ],
+  [
+   -0.8880825016838592,
+   -0.7295477824528818,
+   0.45167983938106837,
+   0.999516755504535,
+   0.00012427247443871293,
+   -7.321605449643529e-05,
+   -0.03108431536079199
+  ],
+  [
+   -0.5679620531438443,
+   -0.24784144004375516,
+   0.45468755055285637,
+   0.03190889122168012,
+   -5.4099436473849554e-05,
+   -0.00012345137702302752,
+   0.9994907725907286
+  ],
+  [
+   -0.8917135779778569,
+   0.23631771977303992,
+   0.4537803184274321,
+   0.9994875371781395,
+   0.0002641831380777993,
+   -0.00021626528479458623,
+   -0.03200853733261681
+  ],
+  [
+   -0.5296974097197965,
+   0.9204209798283709,
+   0.4588670143925243,
+   0.2569269032750145,
+   -0.0007748502560790869,
+   -0.0007424031113984133,
+   0.9664302431206362
+  ],
+  [
+   0.007047086026455292,
+   -0.7933171666428791,
+   0.4637116443948843,
+   0.965244293765998,
+   0.00045105994288477315,
+   -0.00015784321912183546,
+   -0.2613488568611427
+  ],
+  [
+   0.5837718078542617,
+   -0.2382277663699741,
+   0.4642897870291496,
+   0.4830289033377141,
+   -0.001610116546530501,
+   0.00013366939241262954,
+   0.8756029169649706
+  ],
+  [
+   -0.02741598598153153,
+   0.6332284870013728,
+   0.4669371427300327,
+   0.26056244626817576,
+   2.6483127520131952e-11,
+   -3.283955672517301e-11,
+   -0.9654569962430973
+  ],
+  [
+   0.8947000833858557,
+   -0.7283596697226407,
+   0.46611564553910284,
+   0.8756749666383618,
+   -5.3025844004958846e-05,
+   -0.0003124405587346401,
+   -0.4829008722005597
+  ],
+  [
+   0.8789521299281766,
+   0.2592061595331711,
+   0.4667258351764199,
+   0.019467239842135556,
+   -0.00017696104365138565,
+   -0.0003207689437609674,
+   -0.9998104282137702
+  ],
+  [
+   0.47519361564291357,
+   0.9234896627381668,
+   0.4669371427226361,
+   0.9659573770932834,
+   -1.1941786115839439e-11,
+   3.227210111903252e-11,
+   0.258701267177152
+  ]
+ ],
+ "s": 2.43387,
+ "s_plus": "2.43387+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Basin hopping over rigid-body poses (random perturbations of positions and orientations, accepted on improvement); each local step is a quadratic penalty method on separating-plane non-overlap and containment constraints with the container edge s as a variable, minimised by L-BFGS. Cold starts come from a soft-to-rigid compression (soft-body relaxation hardened to rigid contact); warm starts from earlier packings, and n from the n+1 packing by deleting one prism and re-optimising (cascaded downward). Clearance added with src/claim.py make_claim_fast.",
+ "date": "2026-12-04",
+ "record_id": "pr3l15incub_n15_submission_190_8cdbdc09d267",
+ "title": "15 prism3 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/pull/190",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.135802307490103,
+ "density": 0.675753992337984,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/pull/190",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-04",
+  "witness_sha256": "8cdbdc09d267c820f3092c95cc16dc98dce26a2dcc6cbb38747decbad22ec0a1",
+  "method": "Basin hopping over rigid-body poses with a quadratic-penalty local step (L-BFGS); soft-to-rigid cold starts, warm starts and an n+1 -> n cascade; clearance with src/claim.py (see PR #190)."
+ },
+ "previous_record": {
+  "s_full": 2.5388679112392,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "pr3l15incub_n15"
+}
