@@ -24,17 +24,18 @@ in the other families), and the 88 packings by Trainjumper in
 and the 19 symmetric packings in smaller containers by Hirotaka Nakano in
 [#164](https://github.com/alejandrozu/platonic-packing/issues/164) (29 Nov), which changed 29 records, and the 263
 packings by Trainjumper in [#176](https://github.com/alejandrozu/platonic-packing/issues/176) and
-[#177](https://github.com/alejandrozu/platonic-packing/issues/177) (1 Dec), which changed 264 records. The new records
-were symmetrized again: 54, 159, 80, 42, 14 and 58 of them could be made more symmetric, all certified. The older
-symmetric versions of 17, 16, 12, 14, 3 and 41 others were removed, because they belong to the packings these records
-replace. Five
+[#177](https://github.com/alejandrozu/platonic-packing/issues/177) (1 Dec), which changed 264 records, and the 62
+packings by joegun in [#190](https://github.com/alejandrozu/platonic-packing/pull/190) (4 Dec), which changed 75. The new
+records were symmetrized again: 54, 159, 80, 42, 14, 58 and 28 of them could be made more symmetric, all certified. The
+older symmetric versions of 17, 16, 12, 14, 3, 41 and 14 others were removed, because they belong to the packings these
+records replace. Five
 symmetric versions whose record had since been re-tightened were made again in the record's container. #164 also brought
 72 more symmetric packings at the record size, found by a search constrained to a symmetry group
 ([below](#searching-inside-a-symmetry-group-164)). The numbers below are after these updates._
 
 **In total:**
-- 2,986 packings changed, all certified in their record's container.
-- Pieces on symmetric placements: 70,678 → 78,777.
+- 2,988 packings changed, all certified in their record's container.
+- Pieces on symmetric placements: 70,608 → 78,740.
 - The packing group grew in 105 records.
 
 ## Method ([scripts/symmetrize.py](../scripts/symmetrize.py))
@@ -114,9 +115,9 @@ container is the same size on both sides.
 The same tool (`symmetrize.py --families`) on every family record; checked by `verify_general.py` and
 `certify_general.py`, like those records.
 
-- 1,987 packings changed, with 5,495 piece moves.
-- Pieces on symmetric placements, over all records: 40,679 → 46,483 of 307,989.
-- All 1,987 are VALID and CERTIFIED in the record's container.
+- 1,989 packings changed, with 5,528 piece moves.
+- Pieces on symmetric placements, over all records: 40,609 → 46,446 of 307,989.
+- All 1,989 are VALID and CERTIFIED in the record's container.
 - The packing group grew in 17 records, for example:
   - 13 triakis icosahedra in a triakis icosahedron: 1 → 6
   - 14 square antiprisms in a cube, 13 dodecagonal prisms of height 1.5 in a cube, 15 truncated cuboctahedra in a
@@ -125,9 +126,9 @@ The same tool (`symmetrize.py --families`) on every family record; checked by `v
 
 | family | records | packings changed | pieces on symmetric placements (all n) | pieces (all n) |
 |---|---|---|---|---|
-| prisms and antiprisms | 3,465 | 1,230 | 23,513 → 27,800 | 176,715 |
-| Archimedean | 1,287 | 377 | 11,268 → 12,230 | 65,637 |
-| Catalan | 1,287 | 383 | 5,906 → 6,466 | 65,637 |
+| prisms and antiprisms | 3,465 | 1,230 | 23,436 → 27,748 | 176,715 |
+| Archimedean | 1,287 | 377 | 11,267 → 12,229 | 65,637 |
+| Catalan | 1,287 | 382 | 5,906 → 6,469 | 65,637 |
 
 **Examples.**
 

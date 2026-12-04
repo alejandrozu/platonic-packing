@@ -9,11 +9,11 @@ checked like the records: `verify.py` and `certify_exact.py` (Platonic), `verify
 (prisms, Archimedean, Catalan), `certify_nd.py` (4D-6D).
 See [docs/SYMMETRY.md](../../docs/SYMMETRY.md).
 
-2986 packings; 2986 certified exactly; 8099 more pieces on symmetric placements; 105 with a larger packing group.
+2988 packings; 2988 certified exactly; 8132 more pieces on symmetric placements; 105 with a larger packing group.
 
 | family | packings | certified | symmetric pieces (before → after) | larger packing group |
 |---|---|---|---|---|
-| prisms and antiprisms | 1228 | 1228 | 4971 → 9250 | 7 |
+| prisms and antiprisms | 1230 | 1230 | 4958 → 9270 | 7 |
 | 4D polytopes | 258 | 258 | 1159 → 1698 | 1 |
 | Archimedean | 377 | 377 | 1365 → 2327 | 6 |
 | Platonic | 661 | 661 | 4474 → 5934 | 82 |
@@ -61,6 +61,7 @@ See [docs/SYMMETRY.md](../../docs/SYMMETRY.md).
 | ktoinkto | Catalan | 40 | 309 → 394 | 44 (1 → 2) |
 | rdoinrdo | Catalan | 32 | 361 → 446 | – |
 | cubindod | Platonic | 34 | 124 → 206 | 6 (1 → 6), 38 (1 → 24) |
+| pr3l15incub | prisms and antiprisms | 37 | 0 → 82 | – |
 | c120inc16 | 4D polytopes | 26 | 164 → 244 | – |
 | rcoinrco | Archimedean | 36 | 131 → 208 | 17 (2 → 4) |
 | octinoct | Platonic | 47 | 496 → 572 | 4 (4 → 16), 7 (1 → 3), 8 (1 → 6), 14 (1 → 2), 17 (2 → 16), 18 (8 → 48), 23 (1 → 2) |
@@ -79,7 +80,6 @@ See [docs/SYMMETRY.md](../../docs/SYMMETRY.md).
 | pkdinpkd | Catalan | 34 | 129 → 190 | – |
 | icointet | Platonic | 37 | 83 → 136 | 5 (3 → 12), 8 (1 → 3) |
 | dtcindtc | Catalan | 41 | 28 → 77 | – |
-| pr3l15incub | prisms and antiprisms | 35 | 13 → 62 | – |
 | idoinido | Archimedean | 38 | 9 → 57 | – |
 | tetintet | Platonic | 37 | 285 → 332 | 18 (1 → 3) |
 | pr3l2incub | prisms and antiprisms | 28 | 9 → 54 | – |
@@ -1989,11 +1989,12 @@ See [docs/SYMMETRY.md](../../docs/SYMMETRY.md).
 | [pr3inpr3_n81](pr3inpr3/pr3inpr3_n81.json) | 4.9522559125502 | 16 → 19 of 81 | 1 → 1 | yes |
 | [pr3inpr3_n82](pr3inpr3/pr3inpr3_n82.json) | 4.965509324267 | 18 → 19 of 82 | 1 → 1 | yes |
 | [pr3l15incub_n05](pr3l15incub/pr3l15incub_n05.json) | 1.8031695123651 | 0 → 1 of 5 | 1 → 1 | yes |
-| [pr3l15incub_n10](pr3l15incub/pr3l15incub_n10.json) | 2.3660258105285 | 0 → 1 of 10 | 1 → 1 | yes |
-| [pr3l15incub_n11](pr3l15incub/pr3l15incub_n11.json) | 2.3660258105285 | 0 → 1 of 11 | 1 → 1 | yes |
-| [pr3l15incub_n14](pr3l15incub/pr3l15incub_n14.json) | 2.4777306610131 | 0 → 2 of 14 | 1 → 1 | yes |
-| [pr3l15incub_n15](pr3l15incub/pr3l15incub_n15.json) | 2.5388679112392 | 0 → 1 of 15 | 1 → 1 | yes |
-| [pr3l15incub_n24](pr3l15incub/pr3l15incub_n24.json) | 3.0000005584049 | 0 → 1 of 24 | 1 → 1 | yes |
+| [pr3l15incub_n08](pr3l15incub/pr3l15incub_n08.json) | 2.1618029643786 | 0 → 1 of 8 | 1 → 1 | yes |
+| [pr3l15incub_n14](pr3l15incub/pr3l15incub_n14.json) | 2.4156365273228 | 0 → 2 of 14 | 1 → 1 | yes |
+| [pr3l15incub_n15](pr3l15incub/pr3l15incub_n15.json) | 2.433874485557 | 0 → 1 of 15 | 1 → 1 | yes |
+| [pr3l15incub_n16](pr3l15incub/pr3l15incub_n16.json) | 2.5043605639446 | 0 → 2 of 16 | 1 → 1 | yes |
+| [pr3l15incub_n17](pr3l15incub/pr3l15incub_n17.json) | 2.5867460119608 | 0 → 1 of 17 | 1 → 1 | yes |
+| [pr3l15incub_n33](pr3l15incub/pr3l15incub_n33.json) | 3.0046665310136 | 0 → 2 of 33 | 1 → 1 | yes |
 | [pr3l15incub_n55](pr3l15incub/pr3l15incub_n55.json) | 3.8660258759924 | 0 → 2 of 55 | 1 → 1 | yes |
 | [pr3l15incub_n56](pr3l15incub/pr3l15incub_n56.json) | 3.8660258759924 | 0 → 2 of 56 | 1 → 1 | yes |
 | [pr3l15incub_n57](pr3l15incub/pr3l15incub_n57.json) | 3.8660258759924 | 0 → 1 of 57 | 1 → 1 | yes |
@@ -2001,28 +2002,29 @@ See [docs/SYMMETRY.md](../../docs/SYMMETRY.md).
 | [pr3l15incub_n59](pr3l15incub/pr3l15incub_n59.json) | 3.8660258759924 | 0 → 1 of 59 | 1 → 1 | yes |
 | [pr3l15incub_n60](pr3l15incub/pr3l15incub_n60.json) | 3.8660258759924 | 0 → 1 of 60 | 1 → 1 | yes |
 | [pr3l15incub_n61](pr3l15incub/pr3l15incub_n61.json) | 3.8660258759924 | 0 → 1 of 61 | 1 → 1 | yes |
-| [pr3l15incub_n62](pr3l15incub/pr3l15incub_n62.json) | 3.8660260878132 | 0 → 1 of 62 | 1 → 1 | yes |
-| [pr3l15incub_n63](pr3l15incub/pr3l15incub_n63.json) | 3.8660260878132 | 0 → 1 of 63 | 1 → 1 | yes |
-| [pr3l15incub_n64](pr3l15incub/pr3l15incub_n64.json) | 3.8660262991534 | 0 → 1 of 64 | 1 → 1 | yes |
-| [pr3l15incub_n65](pr3l15incub/pr3l15incub_n65.json) | 3.8660262991534 | 0 → 1 of 65 | 1 → 1 | yes |
-| [pr3l15incub_n66](pr3l15incub/pr3l15incub_n66.json) | 3.9507395236031 | 0 → 1 of 66 | 1 → 1 | yes |
-| [pr3l15incub_n67](pr3l15incub/pr3l15incub_n67.json) | 3.9507395451096 | 0 → 1 of 67 | 1 → 1 | yes |
-| [pr3l15incub_n68](pr3l15incub/pr3l15incub_n68.json) | 3.9507395451096 | 0 → 1 of 68 | 1 → 1 | yes |
-| [pr3l15incub_n69](pr3l15incub/pr3l15incub_n69.json) | 3.9507395556034 | 0 → 1 of 69 | 1 → 1 | yes |
-| [pr3l15incub_n70](pr3l15incub/pr3l15incub_n70.json) | 3.9507395556034 | 0 → 1 of 70 | 1 → 1 | yes |
-| [pr3l15incub_n71](pr3l15incub/pr3l15incub_n71.json) | 3.9659262409968 | 1 → 4 of 71 | 1 → 1 | yes |
-| [pr3l15incub_n72](pr3l15incub/pr3l15incub_n72.json) | 3.976136471835 | 0 → 1 of 72 | 1 → 1 | yes |
-| [pr3l15incub_n73](pr3l15incub/pr3l15incub_n73.json) | 3.9982715358074 | 6 → 7 of 73 | 1 → 1 | yes |
-| [pr3l15incub_n74](pr3l15incub/pr3l15incub_n74.json) | 3.9982715358074 | 6 → 7 of 74 | 1 → 1 | yes |
+| [pr3l15incub_n62](pr3l15incub/pr3l15incub_n62.json) | 3.8660258760393 | 0 → 1 of 62 | 1 → 1 | yes |
+| [pr3l15incub_n64](pr3l15incub/pr3l15incub_n64.json) | 3.8660258760393 | 0 → 1 of 64 | 1 → 1 | yes |
+| [pr3l15incub_n67](pr3l15incub/pr3l15incub_n67.json) | 3.8660258762503 | 0 → 1 of 67 | 1 → 1 | yes |
+| [pr3l15incub_n72](pr3l15incub/pr3l15incub_n72.json) | 3.9370095585463 | 0 → 1 of 72 | 1 → 1 | yes |
 | [pr3l15incub_n77](pr3l15incub/pr3l15incub_n77.json) | 4.0552531025013 | 0 → 1 of 77 | 1 → 1 | yes |
-| [pr3l15incub_n79](pr3l15incub/pr3l15incub_n79.json) | 4.2045974697524 | 0 → 4 of 79 | 1 → 1 | yes |
-| [pr3l15incub_n82](pr3l15incub/pr3l15incub_n82.json) | 4.3156989908268 | 0 → 3 of 82 | 1 → 1 | yes |
-| [pr3l15incub_n83](pr3l15incub/pr3l15incub_n83.json) | 4.3301278514411 | 0 → 3 of 83 | 1 → 1 | yes |
-| [pr3l15incub_n84](pr3l15incub/pr3l15incub_n84.json) | 4.3301278514411 | 0 → 3 of 84 | 1 → 1 | yes |
-| [pr3l15incub_n91](pr3l15incub/pr3l15incub_n91.json) | 4.4785745641853 | 0 → 1 of 91 | 1 → 1 | yes |
-| [pr3l15incub_n93](pr3l15incub/pr3l15incub_n93.json) | 4.4785745641853 | 0 → 1 of 93 | 1 → 1 | yes |
-| [pr3l15incub_n95](pr3l15incub/pr3l15incub_n95.json) | 4.4785745641853 | 0 → 1 of 95 | 1 → 1 | yes |
-| [pr3l15incub_n97](pr3l15incub/pr3l15incub_n97.json) | 4.4785745641853 | 0 → 1 of 97 | 1 → 1 | yes |
+| [pr3l15incub_n78](pr3l15incub/pr3l15incub_n78.json) | 4.0980769387159 | 0 → 3 of 78 | 1 → 1 | yes |
+| [pr3l15incub_n79](pr3l15incub/pr3l15incub_n79.json) | 4.0980769387159 | 0 → 3 of 79 | 1 → 1 | yes |
+| [pr3l15incub_n80](pr3l15incub/pr3l15incub_n80.json) | 4.2749487302618 | 0 → 3 of 80 | 1 → 1 | yes |
+| [pr3l15incub_n81](pr3l15incub/pr3l15incub_n81.json) | 4.2804016139788 | 0 → 5 of 81 | 1 → 1 | yes |
+| [pr3l15incub_n82](pr3l15incub/pr3l15incub_n82.json) | 4.2833063645307 | 0 → 4 of 82 | 1 → 1 | yes |
+| [pr3l15incub_n83](pr3l15incub/pr3l15incub_n83.json) | 4.2853458797765 | 0 → 4 of 83 | 1 → 1 | yes |
+| [pr3l15incub_n84](pr3l15incub/pr3l15incub_n84.json) | 4.2854524728924 | 0 → 3 of 84 | 1 → 1 | yes |
+| [pr3l15incub_n85](pr3l15incub/pr3l15incub_n85.json) | 4.3102784700954 | 0 → 3 of 85 | 1 → 1 | yes |
+| [pr3l15incub_n86](pr3l15incub/pr3l15incub_n86.json) | 4.3212773629521 | 0 → 2 of 86 | 1 → 1 | yes |
+| [pr3l15incub_n87](pr3l15incub/pr3l15incub_n87.json) | 4.3301674453265 | 0 → 4 of 87 | 1 → 1 | yes |
+| [pr3l15incub_n88](pr3l15incub/pr3l15incub_n88.json) | 4.3302238842005 | 0 → 4 of 88 | 1 → 1 | yes |
+| [pr3l15incub_n89](pr3l15incub/pr3l15incub_n89.json) | 4.330223884264 | 0 → 4 of 89 | 1 → 1 | yes |
+| [pr3l15incub_n90](pr3l15incub/pr3l15incub_n90.json) | 4.3306831486672 | 0 → 4 of 90 | 1 → 1 | yes |
+| [pr3l15incub_n91](pr3l15incub/pr3l15incub_n91.json) | 4.3818869337221 | 0 → 4 of 91 | 1 → 1 | yes |
+| [pr3l15incub_n92](pr3l15incub/pr3l15incub_n92.json) | 4.3818984200428 | 0 → 3 of 92 | 1 → 1 | yes |
+| [pr3l15incub_n93](pr3l15incub/pr3l15incub_n93.json) | 4.3819164291122 | 0 → 2 of 93 | 1 → 1 | yes |
+| [pr3l15incub_n94](pr3l15incub/pr3l15incub_n94.json) | 4.3819514990737 | 0 → 2 of 94 | 1 → 1 | yes |
+| [pr3l15incub_n99](pr3l15incub/pr3l15incub_n99.json) | 4.3977588654742 | 0 → 1 of 99 | 1 → 1 | yes |
 | [pr3l2incub_n07](pr3l2incub/pr3l2incub_n07.json) | 2.1598033256594 | 0 → 1 of 7 | 1 → 1 | yes |
 | [pr3l2incub_n08](pr3l2incub/pr3l2incub_n08.json) | 2.2189117792228 | 0 → 4 of 8 | 1 → 1 | yes |
 | [pr3l2incub_n09](pr3l2incub/pr3l2incub_n09.json) | 2.3801400130763 | 1 → 7 of 9 | 1 → 1 | yes |
