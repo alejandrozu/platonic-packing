@@ -1,0 +1,102 @@
+{
+ "problem": "min/prism3_l15_in_cube",
+ "piece": "prism3_l15",
+ "container": "cube",
+ "n": 6,
+ "s_full": 1.9019242180856,
+ "pieces": [
+  [
+   0.3736116898313096,
+   -0.450962009015871,
+   0.0605631812806978,
+   5.3976530285408365e-12,
+   0.499999999984362,
+   -0.8660254037934674,
+   -3.961999762494829e-12
+  ],
+  [
+   -0.37361168983473153,
+   0.45096193589602546,
+   0.20096200904094713,
+   1.8134688462221574e-11,
+   1.316774545205166e-12,
+   -2.5891258953775265e-12,
+   1.0
+  ],
+  [
+   -0.20373867938091114,
+   -0.4509620090431625,
+   0.1969317868703782,
+   3.174364518138579e-12,
+   -0.8660254037824926,
+   -0.5000000000033707,
+   7.978662906132097e-12
+  ],
+  [
+   0.20373867938100515,
+   0.4509619359227171,
+   0.18576860456027217,
+   1.0,
+   4.5016614150574046e-12,
+   3.483697878805516e-12,
+   3.897028466354816e-12
+  ],
+  [
+   0.6622868744365756,
+   0.04903807761991125,
+   -0.16924182382804798,
+   0.8660254037822072,
+   -1.0055741480696308e-12,
+   4.749783727134136e-12,
+   -0.5000000000038651
+  ],
+  [
+   -0.662286874442598,
+   -0.049038150738536124,
+   0.09075878872618781,
+   0.5000000000039863,
+   8.985267265895204e-13,
+   -2.572540187236348e-12,
+   0.8660254037821372
+  ]
+ ],
+ "s": 1.90192,
+ "s_plus": "1.90192+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Basin hopping over rigid-body poses (random perturbations of positions and orientations, accepted on improvement); each local step is a quadratic penalty method on separating-plane non-overlap and containment constraints with the container edge s as a variable, minimised by L-BFGS. Cold starts come from a soft-to-rigid compression (soft-body relaxation hardened to rigid contact); warm starts from earlier packings, and n from the n+1 packing by deleting one prism and re-optimising (cascaded downward). Clearance added with src/claim.py make_claim_fast.",
+ "date": "2026-12-04",
+ "record_id": "pr3l15incub_n06_submission_190_16e0365bf8e6",
+ "title": "6 prism3 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/pull/190",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.5736725951324722,
+ "density": 0.5664525286713884,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/pull/190",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-04",
+  "witness_sha256": "16e0365bf8e63a15496472bb9d2f066f862a10830c862cfe60dec38a6a737773",
+  "method": "Basin hopping over rigid-body poses with a quadratic-penalty local step (L-BFGS); soft-to-rigid cold starts, warm starts and an n+1 -> n cascade; clearance with src/claim.py (see PR #190)."
+ },
+ "previous_record": {
+  "s_full": 1.919890522021,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "pr3l15incub_n06"
+}
