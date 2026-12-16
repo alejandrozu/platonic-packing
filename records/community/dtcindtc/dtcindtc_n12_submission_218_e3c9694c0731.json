@@ -1,0 +1,158 @@
+{
+ "problem": "min/disdyakis_triacontahedron_in_disdyakis_triacontahedron",
+ "piece": "disdyakis_triacontahedron",
+ "container": "disdyakis_triacontahedron",
+ "n": 12,
+ "s_full": 2.7697569035538,
+ "pieces": [
+  [
+   0.043976514327510006,
+   -5.905876850702744,
+   3.712089730456214,
+   0.709158630847684,
+   -0.629114940170666,
+   0.06616779216249133,
+   -0.31133623564988216
+  ],
+  [
+   6.204794368714983,
+   -3.741478363936959,
+   -0.003914266974274549,
+   0.2834697181772472,
+   0.04123092433193623,
+   -0.780829062340369,
+   -0.555203480860762
+  ],
+  [
+   3.851560339974401,
+   0.09408447998771738,
+   6.1145102928727875,
+   0.009266710090250258,
+   0.7871190920626783,
+   0.37434912542033855,
+   -0.49012283694147113
+  ],
+  [
+   3.836237597777266,
+   -0.010581212267273876,
+   -6.093126397124552,
+   0.7778803864839899,
+   -0.031169806344963778,
+   0.5381922239414935,
+   0.32292364048617656
+  ],
+  [
+   -3.678019119198303,
+   0.08502165063714193,
+   -6.21430360554597,
+   0.013117855038950339,
+   -0.4647359871565412,
+   -0.8245971215752224,
+   -0.3223165698667541
+  ],
+  [
+   0.022650650129572823,
+   -6.14243675416463,
+   -3.8232434457510567,
+   0.7951122210895292,
+   -0.03871360230990699,
+   0.5441838354390446,
+   -0.264880663917012
+  ],
+  [
+   6.194291103557862,
+   3.824041049251608,
+   -0.020022918157861273,
+   0.7975765636617796,
+   0.35460004011996077,
+   0.0022615695559236033,
+   0.4879808622759024
+  ],
+  [
+   -6.0237945399866994,
+   3.9352255810083063,
+   -0.016589985585982042,
+   0.46713836677069565,
+   -0.5465371993939102,
+   0.5063748210298964,
+   -0.4760917732920921
+  ],
+  [
+   0.09178998912118762,
+   6.175413669529145,
+   3.772898057490787,
+   0.7816840547392218,
+   -0.28212572240572426,
+   -0.04934106577212799,
+   -0.5540221787545767
+  ],
+  [
+   -6.011902904164319,
+   -3.5983591292791917,
+   -0.08209991388252298,
+   0.33471000183811367,
+   0.6698287017720377,
+   0.25052959407571723,
+   -0.6136233758945083
+  ],
+  [
+   -3.8053282310771457,
+   0.11432333815762746,
+   6.119578658442449,
+   0.03705711160263781,
+   -0.32697391845199897,
+   -0.5142789049149538,
+   0.7919798198762966
+  ],
+  [
+   0.08287518866658279,
+   6.151080870679293,
+   -3.7527555935763672,
+   0.04059927509378634,
+   -0.47955895457866904,
+   -0.805745400007431,
+   0.34518003753423826
+  ]
+ ],
+ "s": 2.76975,
+ "s_plus": "2.76975+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000003e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "dtcindtc_n12_submission_218_e3c9694c0731",
+ "title": "12 disdyakis triacontahedra in a disdyakis triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/218",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.564750059709597,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/218",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "b19fdfc3592ebb242eb6239c6dccf0e5d87ff683bddfc6ccc498a3f0a6c0577f",
+  "method": "90 native records in 25 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 90 discovered / 90 certified / 90 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 7 | 10,21,22,30,45,49,59 | 0.0676% | 0.41% |\n| ddoinddo | 2 | 13,14 | 0.0272% | 0.0297% |\n| dhcindhc | 2 | 9,10 | 0.109% | 0.211% |\n| ditindit | 4 | 14,16,17,28 | 0.0154% | 0.225% |\n| dtcindtc | 3 | 9,12,54 | 0.113% | 0.179% |\n| idoinido | 5 | 10,14,15,17,20 | 0.0528% | 0.216% |\n| kthinkth | 3 | 14,26,58 | 0.017% | 0.0514% |\n| ktiinkti | 1 | 10 | 0.000248% | 0.000248% |\n| ktoinkto | 5 | 15,25,39,40,81 | 0.00182% | 0.466% |\n| kttinktt | 12 | 10,11,17,20,25,27,28,39,42,45,48,51 | 0.218% | 1.34% |\n| phcinphc | 2 | 5,8 | 0.0401% | 0.0578% |\n| pitinpit | 8 | 3,12,13,14,20,21,24,33 | 0.0397% | 0.482% |\n| pkdinpkd | 1 | 15",
+  "archive": "https://github.com/user-attachments/files/35917238/rec1205-archimedean-catalan-batch.zip",
+  "archive_sha256": "6833a55e7094702d2f2e69c62537aaecfe483dcd15230f6f5d3afe64e60b4da4"
+ },
+ "previous_record": {
+  "s_full": 2.7747345234274,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "dtcindtc_n12"
+}

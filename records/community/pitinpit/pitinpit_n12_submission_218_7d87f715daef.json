@@ -1,0 +1,158 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 12,
+ "s_full": 2.9201481150419,
+ "pieces": [
+  [
+   -1.3446381673497991,
+   1.3560002505123738,
+   1.4045091678352593,
+   0.6288930910798025,
+   -0.25459437747240193,
+   0.3557380577944584,
+   0.6427484867256851
+  ],
+  [
+   -0.3301569951196342,
+   2.183168173867768,
+   -0.6131210555856966,
+   0.2390572956290498,
+   -0.3090045329565315,
+   -0.43969491757652396,
+   -0.8087250382399538
+  ],
+  [
+   1.7355677273306567,
+   0.9363552935584968,
+   -1.1068032768734115,
+   0.5374193306115581,
+   0.8333155597559103,
+   -0.03670463566249571,
+   -0.12417089302490379
+  ],
+  [
+   -0.11895151918796672,
+   0.21598186826548696,
+   -2.4802309728937577,
+   0.20045629334460843,
+   0.4463683918540995,
+   0.1268809235744188,
+   0.8628289311590264
+  ],
+  [
+   2.0127563753260924,
+   -0.5657677545086445,
+   0.7984423226843558,
+   0.4934123042667564,
+   -0.5386191311353287,
+   -0.4395701876948514,
+   0.5226966421004698
+  ],
+  [
+   1.1360350322434742,
+   1.625052495294744,
+   1.2015087969926963,
+   0.347436393610508,
+   -0.7220163420892761,
+   0.5900888614330551,
+   0.09887107647632029
+  ],
+  [
+   -2.0524354300562826,
+   0.5301904782352559,
+   -0.9249558108014554,
+   0.03594335141505363,
+   -0.7134591262185528,
+   0.6996936936200904,
+   0.010624773540555896
+  ],
+  [
+   0.2246171467337951,
+   -2.2593541762966645,
+   0.6914522833700534,
+   0.9249278753813073,
+   0.35757441022732134,
+   0.12816235794942085,
+   0.014945785293817538
+  ],
+  [
+   -1.081500793508776,
+   -1.660200153366745,
+   -1.2378604908900943,
+   0.04464862185279831,
+   0.35490689049129065,
+   -0.9255608146984546,
+   0.1240353898820086
+  ],
+  [
+   1.3769151598134446,
+   -1.44541910144879,
+   -1.4009262457427059,
+   0.21178334183249975,
+   -0.44889873982304335,
+   -0.7758297807957079,
+   0.3895200748844995
+  ],
+  [
+   0.16237977094875303,
+   -0.320856517414035,
+   2.3916637483062497,
+   0.5062852835757741,
+   -0.19803120373209931,
+   -0.80489187192463,
+   0.23792420745413673
+  ],
+  [
+   -1.788736852428788,
+   -0.9708819913805352,
+   1.0064836475443586,
+   0.5984932886929021,
+   -0.453618469380017,
+   -0.6550851236061256,
+   0.08306352061423998
+  ]
+ ],
+ "s": 2.92014,
+ "s_plus": "2.92014+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pitinpit_n12_submission_218_7d87f715daef",
+ "title": "12 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/218",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.4819107402993572,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/218",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "20860a271890d6b47bcfc7f1514520f95cf786643ca11ff11d46a1f6d8db1bb1",
+  "method": "90 native records in 25 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 90 discovered / 90 certified / 90 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 7 | 10,21,22,30,45,49,59 | 0.0676% | 0.41% |\n| ddoinddo | 2 | 13,14 | 0.0272% | 0.0297% |\n| dhcindhc | 2 | 9,10 | 0.109% | 0.211% |\n| ditindit | 4 | 14,16,17,28 | 0.0154% | 0.225% |\n| dtcindtc | 3 | 9,12,54 | 0.113% | 0.179% |\n| idoinido | 5 | 10,14,15,17,20 | 0.0528% | 0.216% |\n| kthinkth | 3 | 14,26,58 | 0.017% | 0.0514% |\n| ktiinkti | 1 | 10 | 0.000248% | 0.000248% |\n| ktoinkto | 5 | 15,25,39,40,81 | 0.00182% | 0.466% |\n| kttinktt | 12 | 10,11,17,20,25,27,28,39,42,45,48,51 | 0.218% | 1.34% |\n| phcinphc | 2 | 5,8 | 0.0401% | 0.0578% |\n| pitinpit | 8 | 3,12,13,14,20,21,24,33 | 0.0397% | 0.482% |\n| pkdinpkd | 1 | 15",
+  "archive": "https://github.com/user-attachments/files/35917238/rec1205-archimedean-catalan-batch.zip",
+  "archive_sha256": "6833a55e7094702d2f2e69c62537aaecfe483dcd15230f6f5d3afe64e60b4da4"
+ },
+ "previous_record": {
+  "s_full": 2.9205203903024,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "pitinpit_n12"
+}
