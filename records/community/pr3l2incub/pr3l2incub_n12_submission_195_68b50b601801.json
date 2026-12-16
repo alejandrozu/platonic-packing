@@ -1,0 +1,158 @@
+{
+ "problem": "min/prism3_l2_in_cube",
+ "piece": "prism3_l2",
+ "container": "cube",
+ "n": 12,
+ "s_full": 2.5923454825395,
+ "pieces": [
+  [
+   -1.0057086982104448,
+   -0.7952693074005215,
+   0.12550398514523808,
+   0.9999999322963428,
+   2.4433229040299704e-05,
+   -1.413428438680587e-05,
+   -0.0003668931032738109
+  ],
+  [
+   -0.7188277740240849,
+   -0.29174340235865687,
+   0.2960987025352556,
+   0.002182192302226654,
+   -1.1267988213209963e-07,
+   7.379202140750789e-05,
+   0.9999976162928995
+  ],
+  [
+   -1.0068720055615055,
+   0.21040530524908288,
+   -0.17419879555492465,
+   0.9999998329234117,
+   -6.920605164144981e-05,
+   -8.424528784344525e-06,
+   -0.0005738403076376561
+  ],
+  [
+   -0.7780602026174437,
+   0.9939573753607952,
+   0.2953518092687988,
+   0.24821203418385257,
+   -2.4102299177632794e-06,
+   -1.1706434824901869e-05,
+   0.9687057272172309
+  ],
+  [
+   -0.08571826753394814,
+   -0.7661835024095153,
+   0.24554757310741543,
+   0.9983262988683259,
+   -1.1243126077576537e-08,
+   -1.9387966446389478e-07,
+   0.05783252534545142
+  ],
+  [
+   0.1432904965551934,
+   -0.23619432306341157,
+   -0.2905166519583989,
+   0.05783252537821311,
+   5.347499630523931e-08,
+   5.930799036286848e-08,
+   -0.9983262988664438
+  ],
+  [
+   -0.14469326253605522,
+   0.2711865572677803,
+   -0.014754631535579979,
+   0.9984355578816994,
+   -8.304915213496769e-06,
+   1.2286596999690696e-05,
+   0.05591454674347052
+  ],
+  [
+   0.21648182412242334,
+   1.0057184744948178,
+   0.2929217716981925,
+   0.2585206834558537,
+   2.693409239672978e-05,
+   2.9809527340024867e-05,
+   0.9660057218316386
+  ],
+  [
+   0.7939240760411036,
+   -1.0024721916317538,
+   0.2798889483486543,
+   0.9654309011559907,
+   0.00011496195235183427,
+   -0.00015627413929773353,
+   -0.2606590444532371
+  ],
+  [
+   1.0074975065888792,
+   -0.2038285823944385,
+   0.2929389552682979,
+   9.01974051854775e-13,
+   4.255782252393235e-11,
+   4.908464027350055e-07,
+   -0.9999999999998797
+  ],
+  [
+   0.7188222577850029,
+   0.2961721111617481,
+   0.1727832156124572,
+   0.9999999999999764,
+   2.1571348243707921e-07,
+   -3.206196721793191e-08,
+   8.110687388091235e-09
+  ],
+  [
+   1.0074970778320362,
+   0.7961723959360246,
+   0.22877119604561438,
+   5.79858476701003e-09,
+   2.1144933784859825e-07,
+   1.0651540163600821e-07,
+   -0.999999999999972
+  ]
+ ],
+ "s": 2.59234,
+ "s_plus": "2.59234+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container edge as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); warm starts from n+1 packings with one prism deleted and from rescaled packings of sibling prism lengths; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr3l2incub_n12_submission_195_68b50b601801",
+ "title": "12 prism3 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/195",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.1822472719434427,
+ "density": 0.596531304027131,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/195",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "c841f8908502a2cef483c94510afe4102adab0532c2b0eff1742537ab07b5e26",
+  "method": "56 native records for pr3l2incub (triangular prism, base edge 1, height 2, in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 56 discovered / 56 certified / 56 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container edge.\n- Local step: a quadratic penalty method with the container edge s as a variable (separating-plane non-overlap between each pair of prisms, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; the n+1 packing with one prism deleted (the most central or the outermost) and the rest re-optimised; and rescaled packings of the same prism with another height (1, 1.5, 2, 3) as starting points.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 7 | 2.1598033257 | 2.0000004464 | 7.399% |\n| 8 | 2.2189117792 | 2.0980766748 | 5.446% |\n| 9 | 2.3801400131 | 2.2934518127 | 3.642% |\n| 10 | 2.5415332914 | 2.3770233137 | 6.473% |\n| 11 | 2.5980762114 | 2.5043605640 | 3.607% |\n| 12 | 2.5980762114 | 2.5923454825 | 0.221% |\n| 13 | 2.8310873394 | 2.5952647734 | 8.330% |\n| 14 | 2.8660257904 | 2.7635574528 | 3.575% |\n| 15 | 2.8660257904 | 2.8302277422 | 1.249% |\n| 18 | 3.0000004000 | 2.9282037645 | 2.393% |\n| 19 | 3.0000004000 | 2.8660257262 | 4.466% |\n| 20 | 3.0000004000 | 2.9008360899 | 3.305% |\n| 21 | 3.0000004000 | 2.9282037645 | 2.393% |\n| 22 | 3.0900350505 | 2.9596392232 | 4.220% |\n| 23 | 3.31588",
+  "archive": "https://github.com/user-attachments/files/35870752/batch.zip",
+  "archive_sha256": "a78be7fa1a51e045a3bee94913784a13a7f63b9259c5564d51ef03fc76320b2a"
+ },
+ "previous_record": {
+  "s_full": 2.598076211383524,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "pr3l2incub_n12"
+}
