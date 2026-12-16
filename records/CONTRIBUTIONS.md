@@ -1,6 +1,7 @@
 # Contributed records
 
-Exactly certified, maintainer-accepted coordinate records.
+Exactly certified coordinate records, accepted by the reviewers. A row marked (preliminary) was accepted automatically
+after the exact check (since 16 Dec 2026, #228); the reviewers confirm such rows every Sunday, or sooner.
 
 | date | record | s | previous | credit | issue |
 |---|---|---|---|---|---|

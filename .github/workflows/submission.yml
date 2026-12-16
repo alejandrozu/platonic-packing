@@ -1,8 +1,12 @@
 # Packings submitted through the "Submit a packing" issue form (label: submission).
-#  * opened / edited: float check + exact certificate (scripts/check_submission.py check), reply on the issue, labels
-#    certified / not-certified / new-record / needs-fix.
+#  * opened / edited: float check + exact certificate (scripts/check_submission.py auto), reply on the issue, labels
+#    certified / not-certified / new-record / needs-fix. If every candidate is certified and none is rejected, the
+#    improvements are accepted preliminarily (16 Dec 2026, Alejandro, from #228): written like an accepted record but
+#    marked preliminary, committed, deployed, label `preliminary`; the issue stays open until the reviewers confirm it
+#    (every Sunday, or sooner). A `hold` label stops the automatic acceptance.
 #  * labeled "accepted" (maintainers only): the same check, then the record file is written with the submitter's
-#    credit, committed to main, the site is rebuilt and deployed to gh-pages, and the issue is closed.
+#    credit (or a preliminary witness of the issue is confirmed), committed to main, the site is rebuilt and deployed
+#    to gh-pages, and the issue is closed.
 # Issue text is only read from the event file by the Python script; it never reaches a shell command.
 name: submission
 on:
@@ -12,8 +16,9 @@ permissions:
   contents: write
   issues: write
 concurrency:
-  # Acceptances share a lock with the normal site publisher; two reviewed records cannot race during comparison/push.
-  group: ${{ github.event.action == 'labeled' && 'packing-record-publication' || format('submission-{0}', github.event.issue.number) }}
+  # Acceptances (preliminary ones too) share a lock with the normal site publisher; two records cannot race during
+  # comparison/push.
+  group: packing-record-publication
   queue: max
   cancel-in-progress: false
 jobs:
@@ -27,7 +32,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       NUM: ${{ github.event.issue.number }}
-      MODE: ${{ github.event.action == 'labeled' && 'accept' || 'check' }}
+      MODE: ${{ github.event.action == 'labeled' && 'accept' || 'auto' }}
+      SUBMISSION_AUTO: ${{ github.event.action != 'labeled' && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,6 +64,8 @@ jobs:
           gh label create needs-fix     --color d9822b --description "The submission could not be read" --force
           gh label create accepted      --color 3f9a6a --description "Maintainer: write this packing to the records" --force
           gh label create category      --color 7a5fc4 --description "Proposal for a new category" --force
+          gh label create preliminary   --color c9a227 --description "Accepted automatically after the exact check; confirmed at the weekly review" --force
+          gh label create hold          --color 6e7781 --description "Maintainer: no automatic acceptance for this issue" --force
           gh label create construction  --color 2a9fb0 --description "Another polyhedra-in-polyhedra construction" --force
       - name: Check the packing
         run: python3 scripts/check_submission.py "$MODE" "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/out"
@@ -69,10 +77,10 @@ jobs:
           path: ${{ runner.temp }}/out/
           retention-days: 30
       - name: Confirm the reviewed packing is still current
-        if: env.MODE == 'accept'
+        if: env.MODE == 'accept' || env.MODE == 'auto'
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/$NUM" > "$RUNNER_TEMP/current-issue.json"
-          python3 scripts/submission_event_guard.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/current-issue.json" accept
+          python3 scripts/submission_event_guard.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/current-issue.json" ${{ env.MODE == 'accept' && 'accept' || 'check' }}
       - name: Read acceptance result
         run: |
           echo "ACCEPTED=$(python3 -c "import json,sys; print('1' if json.load(open(sys.argv[1]))['accepted'] else '')" "$RUNNER_TEMP/out/result.json")" >> "$GITHUB_ENV"
@@ -83,7 +91,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add records docs/community_records.json
-          git commit -q -m "Record from submission #$NUM"
+          git commit -q -m "${{ env.MODE == 'auto' && 'Preliminary record' || 'Record' }} from submission #$NUM"
           pushed=0
           for i in 1 2 3; do
             git fetch -q origin main
@@ -120,7 +128,7 @@ jobs:
             git push -q origin gh-pages
           fi
       - name: Confirm check results are still current before replying or labeling
-        if: env.MODE == 'check'
+        if: env.MODE == 'auto'
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/$NUM" > "$RUNNER_TEMP/current-issue.json"
           python3 scripts/submission_event_guard.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/current-issue.json" check
@@ -132,5 +140,5 @@ jobs:
           [ -n "$add" ] && gh issue edit "$NUM" --add-label "$add" || true
           [ -n "$rem" ] && gh issue edit "$NUM" --remove-label "$rem" || true
       - name: Close
-        if: env.ACCEPTED == '1' && env.COMPLETE == '1'
+        if: env.ACCEPTED == '1' && env.COMPLETE == '1' && env.MODE == 'accept'
         run: gh issue close "$NUM" --reason completed
