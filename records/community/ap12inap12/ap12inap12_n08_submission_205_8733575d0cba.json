@@ -1,0 +1,122 @@
+{
+ "problem": "min/antiprism12_in_antiprism12",
+ "piece": "antiprism12",
+ "container": "antiprism12",
+ "n": 8,
+ "s_full": 2.4063275929145,
+ "pieces": [
+  [
+   -2.7034182715225628,
+   2.542482402872183e-06,
+   0.4314443823856857,
+   5.4103714240297674e-09,
+   0.13052619595134954,
+   0.991444860882575,
+   -3.7047611918581463e-08
+  ],
+  [
+   -2.558435512820874,
+   0.6856597927114025,
+   -0.6063967279386955,
+   0.0001578225811294469,
+   0.4999932201285445,
+   -0.8660292928347336,
+   0.00013736700108145884
+  ],
+  [
+   -2.0449312654973648e-05,
+   -2.648662032250427,
+   0.6071957726464198,
+   1.8374938979046848e-08,
+   0.9659258268984356,
+   -0.2588190428283291,
+   2.347177043006091e-08
+  ],
+  [
+   -0.6997597803313402,
+   -2.611312588785357,
+   -0.4318025815696912,
+   0.00019223087741389793,
+   0.13051173849379424,
+   0.9914467451737544,
+   -2.543591553069423e-05
+  ],
+  [
+   0.6997477232449182,
+   2.6112158613578393,
+   -0.43056060547741765,
+   0.0002470506474931468,
+   -0.38266804825288336,
+   -0.9238858711253417,
+   3.0777835016349794e-05
+  ],
+  [
+   2.703507333245638,
+   -1.4749341410748008e-06,
+   0.4326127312559318,
+   3.5752000745449558e-09,
+   0.6087614293527607,
+   -0.793353340027244,
+   4.624706566623864e-09
+  ],
+  [
+   2.5584643235553304,
+   -0.6856393370218149,
+   -0.6063436596818399,
+   0.38267615124278015,
+   0.000111983969975404,
+   0.00019238959307191407,
+   -0.9238825215988492
+  ],
+  [
+   -1.6439053883106804e-05,
+   2.6486630808023155,
+   0.6071958574794238,
+   2.122224004876274e-09,
+   -0.4999999983534215,
+   -0.8660254047350909,
+   2.3730153252210076e-08
+  ]
+ ],
+ "s": 2.40632,
+ "s_plus": "2.40632+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "ap12inap12_n08_submission_205_8733575d0cba",
+ "title": "8 dodecagonal antiprisms in a dodecagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/205",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.0,
+ "density": 0.5741504820677599,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/205",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "1208c4b59683a9450ccff114d0f9146a4552ebbb8e5e2780363a6498015f9dcd",
+  "method": "253 native records in 10 categories (antiprisms in a cube or in an antiprism), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 253 discovered / 253 certified / 253 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| ap12inap12 | 22 | 6,8,10,13,21,22,26,27,48,51,52,55,60,69,70,73,95,96,97,98,99,100 | 0.00239% | 0.907% |\n| ap12incub | 35 | 13,19,23,24,31,32,37,38,39,40,45,56,57,58,59,60,61,62,63,64,72,75,76,77,78,79,83,85,86,87,96,97,98,99,100 | 0.000552% | 3.98% |\n| ap4inap4 | 13 | 28,30,32,35,46,47,48,52,61,71,72,84,85 | 0.0378% | 0.381% |\n| ap4incub | 27 | 4,7,12,13,14,15,18,19,20,21,22,23,24,27,37,38,39,40,49,50,65,85,86,87,88,89,90 | 0.0202% | 2.33% |\n| ap5inap5 | 27 | 3,10,11,13,14,20,22,23,25,29,44,45,46,47,50,54,56,58,59,61,62,92,94,95,97,98,100 | 0.0107% | 4.07% |\n| ap5incub | 22 | 5,6,9,10,13,15,18,20,21,23,27,29,31,40,42,51,61,63,78,80,91,95 | 0.0465% | 1.5% |\n| ap6inap6 | 37 | 6,9,13,14,18,19",
+  "archive": "https://github.com/user-attachments/files/35899160/antiprisms-batch.zip",
+  "archive_sha256": "f2ae91fa0674458e261ac53e5cd71f1ec6bc9d73a0f074c984f1114e3e860541"
+ },
+ "previous_record": {
+  "s_full": 2.4069010566907,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "ap12inap12_n08"
+}
