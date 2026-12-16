@@ -1,0 +1,122 @@
+# Review of #232 (Alejandro, 16 Dec 2026: build the submitted Lean before the initial decision, as for #150). Builds the
+# import closure of PackLean.NS5L.All at the cited commit of packing-optimality-certificates (v1.4.0): one shard per
+# main theorem, then an assembly that compiles NS5L.All and the review's own check file (review/232/lean232.py) and
+# prints the axioms. The submitted code runs only on these runners, with a read-only token; the certificate
+# repository is checked out without credentials.
+name: review232-lean
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  CERT_COMMIT: 866435cc55ffbd5b1911cb8c1fe75e9faf2f47c3
+  TOOLCHAIN: leanprover/lean4:v4.36.0-rc2
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: pp}
+      - uses: actions/checkout@v4
+        with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
+      - name: Sources are those of the cited commit
+        run: (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt && grep -qx "$TOOLCHAIN" lean-toolchain)
+      - id: p
+        run: |
+          python3 pp/review/232/lean232.py plan cert/lean plan.json
+          echo "shards=$(python3 -c "import json; print(json.dumps([s['id'] for s in json.load(open('plan.json'))['shards']]))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: plan232, path: plan.json, retention-days: 30}
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 16   # leaves runners free for the site and the submission bot
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: pp}
+      - uses: actions/checkout@v4
+        with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: plan232, path: .}
+      - run: (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt)
+      - name: Swap space (one module needs about 19 GB)
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 40G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile || true
+          free -g
+      - name: Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN" --no-modify-path
+          ~/.elan/bin/lean --version
+      - name: The Mathlib cache
+        run: cd cert/lean && ~/.elan/bin/lake exe cache get
+      - name: Build (stops starting new modules after 5 h)
+        run: |
+          cd cert/lean
+          timeout 19800 python3 ../../pp/review/232/lean232.py build . ../../plan.json ${{ matrix.shard }} --deadline 18000 || echo "build incomplete"
+      - name: Keep the compiled modules
+        if: always()
+        run: |
+          mkdir -p out
+          tar -czf out/lib.tgz -C cert/lean/.lake/build/lib/lean PackLean || true
+          cp cert/lean/build_log.jsonl cert/lean/built.txt out/ 2>/dev/null || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'lean232-${{ matrix.shard }}', path: out, retention-days: 30}
+  assemble:
+    needs: [plan, shard]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: pp}
+      - uses: actions/checkout@v4
+        with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: plan232, path: .}
+      - run: (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt)
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'lean232-*', path: shards}
+      - name: Swap space
+        run: |
+          sudo swapoff -a || true
+          sudo fallocate -l 40G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile || true
+      - name: Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN" --no-modify-path
+      - name: The Mathlib cache
+        run: cd cert/lean && ~/.elan/bin/lake exe cache get
+      - name: The compiled modules of the shards
+        run: |
+          mkdir -p cert/lean/.lake/build/lib/lean
+          for t in shards/*/lib.tgz; do tar -xzf "$t" -C cert/lean/.lake/build/lib/lean; done
+          cat shards/*/built.txt 2>/dev/null | sort -u | wc -l
+      - name: NS5L.All and the review's check
+        run: |
+          cd cert/lean
+          python3 ../../pp/review/232/lean232.py build . ../../plan.json assemble --procs 2
+      - name: Results
+        if: always()
+        run: |
+          mkdir -p res
+          cp cert/lean/build_log.jsonl res/assemble_log.jsonl 2>/dev/null || true
+          cat shards/*/build_log.jsonl > res/shard_logs.jsonl 2>/dev/null || true
+          cp cert/lean/PackLean/Review232/Check.lean res/ 2>/dev/null || true
+          cp cert/lean/.lake/build/lib/lean/PackLean/Review232/Check.out res/ 2>/dev/null || true
+          cp cert/lean/.lake/build/lib/lean/PackLean/NS5L/All.out res/ 2>/dev/null || true
+          echo "--- Check.out"; cat res/Check.out 2>/dev/null || echo "(none)"
+          echo "--- All.out (axiom lines)"; grep -c "depends on axioms" res/All.out 2>/dev/null || true
+          grep "depends on axioms" res/All.out res/Check.out 2>/dev/null | grep -v "\[propext, Classical.choice, Quot.sound\]" || echo "every axiom line lists only propext, Classical.choice, Quot.sound"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: review232-results, path: res, retention-days: 90}
