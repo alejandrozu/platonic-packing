@@ -67,8 +67,13 @@ def validate(e, rec):
     coeffs = [int(c) for c in e['coeffs']]
     f = sp.Poly(list(reversed(coeffs)), x, domain='ZZ')
     res = {}
-    fac = sp.factor_list(f.as_expr(), x)[1]
-    res['irreducible'] = len(fac) == 1 and fac[0][1] == 1 and sp.Poly(fac[0][0], x).degree() == f.degree()
+    try:   # 16 Dec: FLINT factors the degree-96 polynomials of #209 in milliseconds; sympy takes far longer
+        import flint
+        _, fac = flint.fmpz_poly(coeffs).factor()
+        res['irreducible'] = len(fac) == 1 and fac[0][1] == 1 and fac[0][0].degree() == f.degree()
+    except ImportError:
+        fac = sp.factor_list(f.as_expr(), x)[1]
+        res['irreducible'] = len(fac) == 1 and fac[0][1] == 1 and sp.Poly(fac[0][0], x).degree() == f.degree()
     lo, hi = sp.Rational(e['lo']), sp.Rational(e['hi'])
     res['roots_in_interval'] = int(f.count_roots(lo, hi))
     # the root, by exact bisection then mpmath polish
@@ -97,13 +102,17 @@ def do_add(table, issue):
         g = galois_evidence(e['coeffs'])
         out[rid] = {'ok': ok, **v, 'galois': g}
         if not ok: continue
+        # 16 Dec (#209): the submitter's note says how each polynomial was found; most came from elimination
+        derived = not (e.get('note') or '').lower().startswith('polynomial found by an integer-relation')
+        method = ('the polynomial derived by elimination from the contact equations of the record packing' if derived else
+                  'the scale solved from the contact equations of the record packing; the polynomial found by an '
+                  'integer-relation search from that value (not derived by elimination)')
         E[rid] = {'hash': rec['source']['hash'], 'coeffs': [str(c) for c in e['coeffs']], 'lo': e['lo'], 'hi': e['hi'],
                   'degree': g['degree'], 'value': v['value'], 'radicals': False if g.get('conclusion', '').startswith('S') else None,
                   'galois': e.get('galois'), 'galois_checked_here': g.get('conclusion') or g.get('sympy_galois_group'),
                   'note': e.get('note', ''),
                   'provenance': {'name': 'konoha-ily2 (Hirotaka Nakano)', 'issue': f'https://github.com/alejandrozu/platonic-packing/issues/{issue}',
-                                 'method': 'the scale solved from the contact equations of the record packing; the polynomial found by an '
-                                           'integer-relation search from that value (not derived by elimination)',
+                                 'method': method,
                                  'checked_here': 'irreducible over Q; Sturm count: one real root in [lo, hi]; root agrees with the '
                                                  'submitted digits; value rule against s_tight and s_full'}}
     D['about'] = __doc__.split('\n\n')[0]

@@ -1,6 +1,6 @@
 # Records: Archimedean, Catalan, prism and antiprism families
 
-_Generated 2026-12-16 08:32 CET from the running search._ s = container size ÷ piece size (edge ratio; for Catalan solids the ratio of the same canonical solid). Each entry: the record's container, with 10⁻⁷ clearance, truncated to 5 decimals, linking to the record file. Every record is proven by `certify_general.py` (exact number fields for the solids, rigorous interval arithmetic for the packing) and checked by `verify_general.py` (floating point). "≈ x" = conjectured closed form. The square prism is the cube and the triangular antiprism the octahedron: see the Platonic tables (cubes in a cube, octahedra in an octahedron, octahedra in a cube).
+_Generated 2026-12-16 09:41 CET from the running search._ s = container size ÷ piece size (edge ratio; for Catalan solids the ratio of the same canonical solid). Each entry: the record's container, with 10⁻⁷ clearance, truncated to 5 decimals, linking to the record file. Every record is proven by `certify_general.py` (exact number fields for the solids, rigorous interval arithmetic for the packing) and checked by `verify_general.py` (floating point). "≈ x" = conjectured closed form. The square prism is the cube and the triangular antiprism the octahedron: see the Platonic tables (cubes in a cube, octahedra in an octahedron, octahedra in a cube).
 
 ## Archimedean solids
 
@@ -827,7 +827,7 @@ _Generated 2026-12-16 08:32 CET from the running search._ s = container size ÷ 
 | n | Antiprism4s in an antiprism4 | Antiprism4s in a cube | Antiprism5s in an antiprism5 | Antiprism5s in a cube | Antiprism6s in an antiprism6 |
 |---:|---|---|---|---|---|
 | 2 | [1.66419+](ap4inap4/ap4inap4_n02.json) ≈ √(-34 + 26√2) | [1.68179+](ap4incub/ap4incub_n02.json) ≈ 2^(3/4) | [1.77690+](ap5inap5/ap5inap5_n02.json) ≈ √(2√5/3 + 5/3) | [1.70130+](ap5incub/ap5incub_n02.json) ≈ √(2√5/5 + 2) | [1.92814+](ap6inap6/ap6inap6_n02.json) |
-| 3 | [1.97264+](ap4inap4/ap4inap4_n03.json) | [1.98138+](ap4incub/ap4incub_n03.json) | [1.86559+](ap5inap5/ap5inap5_n03.json) | [2.36217+](ap5incub/ap5incub_n03.json) | [2.00000+](ap6inap6/ap6inap6_n03.json) |
+| 3 | [1.97264+](ap4inap4/ap4inap4_n03.json) | [1.98138+](ap4incub/ap4incub_n03.json) | [1.86559+](ap5inap5/ap5inap5_n03.json) | [2.36217+](ap5incub/ap5incub_n03.json) ≈ √(5/3+3√(5)/5+√(10/3+22√(5)/15)) | [2.00000+](ap6inap6/ap6inap6_n03.json) |
 | 4 | [2.00000+](ap4inap4/ap4inap4_n04.json) | [2.07596+](ap4incub/ap4incub_n04.json) | [2.00000+](ap5inap5/ap5inap5_n04.json) | [2.40131+](ap5incub/ap5incub_n04.json) | [2.00000+](ap6inap6/ap6inap6_n04.json) |
 | 5 | [2.17858+](ap4inap4/ap4inap4_n05.json) | [2.14745+](ap4incub/ap4incub_n05.json) ≈ 2^(3/4)/2 + √(√2/2 + 1) | [2.07989+](ap5inap5/ap5inap5_n05.json) | [2.46732+](ap5incub/ap5incub_n05.json) | [2.14724+](ap6inap6/ap6inap6_n05.json) |
 | 6 | [2.24592+](ap4inap4/ap4inap4_n06.json) | [2.14745+](ap4incub/ap4incub_n06.json) ≈ 2^(3/4)/2 + √(√2/2 + 1) | [2.19098+](ap5inap5/ap5inap5_n06.json) ≈ (11 - √5)/4 | [2.48857+](ap5incub/ap5incub_n06.json) | [2.15058+](ap6inap6/ap6inap6_n06.json) |
