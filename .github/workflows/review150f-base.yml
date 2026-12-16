@@ -1,0 +1,69 @@
+# Review of #150, final version (packing-optimality-certificates v1.3.0, cited by the manuscript of 13 December 2026):
+# one artifact with the compiled certificate modules of the earlier builds of this review (the waves of v1.0.0 and of
+# v1.1.0) that the theorems added in v1.2.0 and v1.3.0 build on. v1.2.0 and v1.3.0 only add files (no .lean file of
+# v1.1.1 changes), so these modules are the same. The waves of the final version then make one download each instead
+# of about 130 (the token's API rate limit).
+name: review150f-base
+on:
+  workflow_dispatch:
+    inputs:
+      prepare_run: {description: 'run id of review150-prepare (e3i-src)', required: true}
+      gen_run: {description: 'run id of review150r-gen (a9q-src)', required: true}
+      wave_runs: {description: 'run ids of the review150-lean waves of v1.0.0 and v1.1.0, space separated', required: true}
+permissions:
+  contents: read
+  actions: read
+env:
+  CERT_COMMIT: 22e5f870ff65075cdf134bbb435deee8aa4177fc
+  REVIEW150_ROOTS: PackLean.A9q.RootPMain,PackLean.A15.Main,PackLean.Formal.Cases.EqS0,PackLean.Formal.SpecSound
+  REVIEW150_ML_HEAVY: '1'
+  REVIEW150_TIMES: '1'
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: pp}
+      - uses: actions/checkout@v4
+        with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
+      - name: Download the compiled modules of every earlier wave (with retries), and keep those the final version needs
+        env: {GH_TOKEN: '${{ github.token }}', PREP: '${{ inputs.prepare_run }}', WAVES: '${{ inputs.wave_runs }}', GEN: '${{ inputs.gen_run }}'}
+        run: |
+          (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt)
+          gh run download "$PREP" -R "$GITHUB_REPOSITORY" -n e3i-src -D /tmp/e3i && tar -xzf /tmp/e3i/e3i-src.tar.gz -C cert/lean
+          gh run download "$GEN" -R "$GITHUB_REPOSITORY" -n a9q-src -D /tmp/a9q && tar -xzf /tmp/a9q/a9q-src.tar.gz -C cert/lean
+          mkdir -p lib; : > built.txt
+          for r in $WAVES; do
+            ok=0
+            for i in 1 2 3 4 5 6; do
+              rm -rf /tmp/w; if gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'heavy-*' -D /tmp/w; then ok=1; break; fi
+              echo "download of run $r failed (attempt $i); waiting"; sleep 300
+            done
+            [ "$ok" = 1 ] || { echo "could not download the modules of run $r"; exit 1; }
+            for d in /tmp/w/*/; do [ -d "$d/lib" ] && cp -r "$d/lib/." lib/; done
+            cat /tmp/w/*/built-heavy.txt >> built.txt 2>/dev/null || true
+          done
+          sort -u built.txt -o built.txt; echo "compiled certificate modules: $(wc -l < built.txt)"
+          python3 pp/review/150/lean150.py split cert/lean pp/review/150/split.json built.txt
+          python3 pp/review/150/lean150.py plan cert/lean plan.json built.txt
+          python3 - <<'PY'
+          import json, os
+          P = json.load(open('plan.json')); mods = P['modules']
+          keep, have = [], []
+          for m in mods:
+              base = os.path.join(*m.split('.'))
+              if os.path.exists(os.path.join('lib', base + '.olean')):
+                  keep += [base + e for e in ('.olean', '.ilean') if os.path.exists(os.path.join('lib', base + e))]
+                  have.append(m)
+          built = set(open('built.txt').read().split())
+          open('keep.txt', 'w').write('\n'.join(keep) + '\n')
+          open('final-base-built.txt', 'w').write(''.join(m + '\n' for m in sorted(set(have) & built)))
+          print(len(mods), 'modules in the closure of the final version;', len(have), 'compiled earlier;',
+                P['heavy_left'], 'certificate modules left to build')
+          PY
+          tar -czf final-base.tar.gz -C lib -T keep.txt && ls -la final-base.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: final-base, path: 'final-base.tar.gz', retention-days: 30}
+      - uses: actions/upload-artifact@v4
+        with: {name: final-base-built, path: 'final-base-built.txt', retention-days: 30}
