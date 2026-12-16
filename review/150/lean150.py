@@ -23,11 +23,14 @@ import json, os, re, subprocess, sys, time, heapq
 CASE_HOURS = {'D44.Dodindod': 140, 'D44.Cubindod': 83, 'D44.Icoinico': 40, 'D44.Octinoct': 7, 'D28.Cub': 22, 'D40': 19,
               'D16.OctDod': 16, 'D30X.Oct': 15, 'D16.DodIco': 10, 'D30X.Cub': 9, 'D30': 8, 'D31': 7, 'D28.Ico': 6,
               'D16.IcoCub': 0.8, 'D16.IcoOct': 0.8, 'D16.IcoDod': 0.8, 'D16.CubOct': 0.5, 'D30S3': 3, 'DODINTET': 24,
-              'A9q': 22, 'P1k': 3}   # the last two: the revision (v1.1.0), lean/README.md "Added in v1.1.0"
+              'A9q': 22, 'P1k': 3,   # the revision (v1.1.0), lean/README.md "Added in v1.1.0"
+              'A15': 17, 'A12': 12}  # the final version (v1.2.0, v1.3.0): fallbacks, the authors' logs give module times
 # the revision (v1.1.0): the roots of the build, and whether certificate modules that import Mathlib are built in the
 # shards too (the shards of the revision get the Mathlib cache)
 ROOTS = os.environ.get('REVIEW150_ROOTS', 'PackLean.Formal.N2All').split(',')
 ML_HEAVY = os.environ.get('REVIEW150_ML_HEAVY') == '1'
+# the final version (v1.3.0): size the shards and reserve memory from the authors' build logs of v1.2.0 and v1.3.0
+TIMES = os.environ.get('REVIEW150_TIMES') == '1'
 CAP_HOURS = 6.5          # authors' CPU hours per shard (about 4.5 h on a 4-vCPU runner at 3 processes)
 CAP_HOURS = float(os.environ.get('REVIEW150_CAP') or CAP_HOURS)   # the revision: smaller shards, more runners
 WALL_HOURS = 4.4         # runner hours a shard may take (the build stops starting modules after 4.8 h)
@@ -48,9 +51,77 @@ REV_AXIOMS = ['PackLean.A9q.Main.dodintet_n02_eq_proof', 'PackLean.A9q.BunX.All.
               'PackLean.P1k.CubDodEq.far_eq', 'PackLean.P1k.IcoIcoEq.far_eq', 'PackLean.P1k.DodDodEq.far_eq',
               'PackLean.P1k.OctOctEq.far_eq', 'PackLean.Formal.fitsRefl_iff_fits', 'PackLean.Formal.isMinEdgeRefl_iff']
 
+# the final version (v1.3.0, cited by the manuscript of 13 December 2026): the review's own check files, one per group
+# of new theorems, so that each loads only what its theorems need
+# P of A9q/RootP.lean (dodintet, degree 16 in s, even), from degree 16 down; compared with Table 2 in REPORT.md §3.1
+DODINTET_P = [(16, 3212022419174560000), (14, -1587749942740395200000), (12, 191513684513999723504000),
+              (10, -6794875562406821364792000), (8, 2848035453131643393585200), (6, -392458968149684910584400),
+              (4, 19536539391687659435660), (2, -222091788070894190030), (0, 718173877056862801)]
+SOUND = [f'PackLean.Formal.SpecSound.{v}V_{p}' for v in ('tet', 'cube', 'oct', 'ico', 'dod')
+         for p in ('eq', 'ncard', 'min_dist', 'nbr', 'norm', 'centroid')] + \
+        [f'PackLean.Formal.SpecSound.{v}_interior' for v in ('tet', 'cube', 'oct', 'ico', 'dod')]
+
+
+def catalogue_coeffs(key):
+    """the polynomial of the catalogue (docs/algebraic_values.json, the review's own computation for #150), degree 0 up"""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'algebraic_values.json')
+    return [int(c) for c in json.load(open(f))['entries'][key]['coeffs']]
+
+
+def final_check(case):
+    """imports and text of the check files of the final version"""
+    ax = lambda names: ''.join(f'#print axioms {x}\n' for x in names)
+    if case == 'FinalRootP':
+        P = lambda v: ' + '.join(f'({c} : ℝ) * {v} ^ {k}' if k else f'({c} : ℝ)' for k, c in DODINTET_P)
+        return ['PackLean.A9q.RootPMain'], (
+            'open PackLean.Formal\n\n'
+            '/-- Review of #150 (final version): dodintet, with the polynomial of the paper written out. -/\n'
+            'theorem review150_dodintet_root {s : ℝ} (ha : (84777 / 10000 : ℝ) ≤ s) (hb : s ≤ 84778 / 10000)\n'
+            f'    (hP : {P("s")} = 0) :\n    IsMinEdge dod tet 2 s :=\n'
+            '  PackLean.A9q.RootPMain.dodintet_n02_eq_root ha hb hP\n\n'
+            'theorem review150_dodintet_unique :\n'
+            f'    ∃! s : ℝ, s ∈ Set.Icc (84777 / 10000 : ℝ) (84778 / 10000) ∧ {P("s")} = 0 ∧ IsMinEdge dod tet 2 s :=\n'
+            '  PackLean.A9q.RootPMain.dodintet_n02_eq_unique\n\n'
+            + ax(['review150_dodintet_root', 'review150_dodintet_unique', 'PackLean.A9q.RootPMain.dodintet_n02_eq_root',
+                  'PackLean.A9q.RootPMain.dodintet_n02_eq_unique']))
+    if case == 'FinalTet':
+        cs = catalogue_coeffs('tetintet_n02'); terms = []
+        for k in range(len(cs) - 1, -1, -1):
+            c = cs[k]; mon = f'{abs(c)} * s ^ {k}' if k > 1 else (f'{abs(c)} * s' if k == 1 else f'{abs(c)}')
+            terms.append(mon if not terms else (' - ' if c < 0 else ' + ') + mon)
+        poly = ''.join(terms)
+        return ['PackLean.Formal.SpecEqTet', 'PackLean.A15.Main'], (
+            '/-- Review of #150 (final version): the polynomial of `SpecEqTet.lean` is that of the catalogue. -/\n'
+            f'theorem review150_tetintetP : PackLean.Formal.tetintetP = fun s : ℝ => {poly} := rfl\n\n'
+            '/-- The tetintet equality has exactly the types of the claims of `Formal/SpecEqTet.lean`. -/\n'
+            'theorem review150_tetintet_eq_one : PackLean.Formal.tetintet_n02_eq_one := PackLean.A15.tetintet_n02_eq_one\n\n'
+            'theorem review150_tetintet_eq : PackLean.Formal.tetintet_n02_eq_root ∧ PackLean.Formal.tetintet_n02_eq_unique :=\n'
+            '  PackLean.A15.tetintet_n02_eq\n\n'
+            + ax(['review150_tetintet_eq_one', 'review150_tetintet_eq', 'PackLean.A15.tetintet_n02_eq_one',
+                  'PackLean.A15.tetintet_n02_eq']))
+    if case == 'FinalEqS0':
+        t = ''
+        for c in ('cubindod', 'icoinico', 'dodindod', 'octinoct'):
+            t += (f'/-- Review of #150 (final version): `{c}_n02_eq_poly` of `Formal/SpecEqS0.lean`, whose polynomial is '
+                  f'that of the catalogue. -/\n'
+                  f'theorem review150_{c}F : PackLean.Formal.{c}F = {catalogue_coeffs(c + "_n02")} := rfl\n\n'
+                  f'theorem review150_{c}_eq_poly : PackLean.Formal.{c}_n02_eq_poly :=\n'
+                  f'  PackLean.Formal.Cases.EqS0.{c}_n02_eq_poly_proof\n\n')
+        return ['PackLean.Formal.SpecEqS0', 'PackLean.Formal.Cases.EqS0'], t + ax(
+            [f'review150_{c}_eq_poly' for c in ('cubindod', 'icoinico', 'dodindod', 'octinoct')] +
+            [f'PackLean.Formal.Cases.EqS0.{c}_n02_eq_poly_proof' for c in ('cubindod', 'icoinico', 'dodindod', 'octinoct')])
+    if case == 'FinalSound':
+        return ['PackLean.Formal.SpecSound'], ''.join(f'#check @{x}\n' for x in SOUND) + '\n' + ax(SOUND)
+    raise SystemExit('unknown case ' + case)
+
 
 def checkfile(lean_dir, case):
     """the review's own check: the main theorem has exactly the type of the claim in Formal/Spec.lean; its axioms"""
+    if case.startswith('Final'):
+        imps, body = final_check(case)
+        d = os.path.join(lean_dir, 'PackLean', 'Review150'); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, case + '.lean'), 'w').write(''.join(f'import {m}\n' for m in imps) + '\n' + body)
+        return f'PackLean.Review150.{case}', imps
     if case == 'Rev':
         # the revision (v1.1.0): the dodintet equality has exactly the type of the claim in Formal/SpecEq.lean, and the
         # new theorems use only the standard axioms
@@ -116,6 +187,21 @@ def case_of(m):
     return None
 
 
+def author_times(lean_dir):
+    """seconds and peak memory (GB, where given) per module, from the authors' build logs of v1.2.0 and v1.3.0
+    (lean/build_log_a15.txt, lean/build_log_eqs0.txt); used only to size the shards and reserve memory"""
+    t = {}
+    for f in ('build_log_a15.txt', 'build_log_eqs0.txt'):
+        p = os.path.join(lean_dir, f)
+        if not os.path.exists(p): continue
+        for line in open(p, encoding='utf-8', errors='replace'):
+            m = re.search(r'\] (PackLean\.[\w.]+): ok (\d+) s peak ([\d.]+) GB', line)
+            if m: t[m[1]] = (int(m[2]), float(m[3])); continue
+            m = re.search(r'(PackLean\.[\w.]+):? +exit=0,? \(?(\d+) s', line)
+            if m and m[1] not in t: t[m[1]] = (int(m[2]), None)
+    return t
+
+
 def mathlib_closure(mods, need):
     """modules that import Mathlib, directly or through PackLean modules"""
     ml = {}
@@ -139,6 +225,13 @@ def plan(lean_dir, out, built_file=None):
     tot = {}
     for m in heavy: c = case_of(m); tot[c] = tot.get(c, 0) + mods[m]['bytes']
     cost = {m: (CASE_HOURS.get(case_of(m), 1.0) * mods[m]['bytes'] / tot[case_of(m)]) for m in heavy}
+    at = author_times(lean_dir) if TIMES else {}
+    for m in heavy:
+        if m in at: cost[m] = max(at[m][0], 30) / 3600   # the authors' hours of this module
+        elif TIMES: cost[m] = min(cost[m], 1.0)            # not in the logs (A9q.RootP: about 30 s, lean/README.md)
+    # memory to reserve (MB): with Mathlib about 9 GB of the authors' peak is the shared, memory-mapped import
+    mem = {m: int(3500 + max(0.0, at[m][1] - 9.0) * 1100) if m in ml else int(at[m][1] * 1000)
+           for m in need if m in at and at[m][1]}
     # measured on runners (split.json): hours per theorem and processes per runner for the split modules
     measured = {}
     sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')
@@ -154,6 +247,8 @@ def plan(lean_dir, out, built_file=None):
     spec = json.load(open(sf)) if os.path.exists(sf) else {}
     deferred = [m for m in ready if any(m.startswith(d) for d in spec.get('defer', []))]
     ready = [m for m in ready if m not in deferred]
+    if TIMES and len(heavy) <= 15:
+        ready = list(heavy)   # the last few top modules, in one shard: its build compiles them in import order
     items = sorted(([m] for m in ready), key=lambda g: -cost[g[0]])
     pools = {}
     for g in items:
@@ -180,7 +275,8 @@ def plan(lean_dir, out, built_file=None):
     for i, s in enumerate(shards): s['id'] = i; s['hours'] = round(s['hours'], 2)
     res = {'modules': {m: mods[m] for m in need}, 'mathlib': sorted(ml), 'missing': missing, 'shards': shards,
            'heavy_left': len(heavy), 'wave_modules': len(ready), 'hours_left': round(sum(cost.values()), 1),
-           'hours_wave': round(sum(cost[m] for m in ready), 1), 'built_before': len(built), 'deferred': deferred}
+           'hours_wave': round(sum(cost[m] for m in ready), 1), 'built_before': len(built), 'deferred': deferred,
+           'mem': mem}
     json.dump(res, open(out, 'w'))
     print(json.dumps({'modules': len(need), 'mathlib': len(ml), 'missing': missing[:5], 'heavy_left': len(heavy),
                       'wave_modules': len(ready), 'shards': len(shards), 'hours_wave': res['hours_wave'],
@@ -194,12 +290,17 @@ def lean_bin():
     return 'lean'
 
 
+PLAN_MEM = {}
+
+
 def mem_need(m):
     """memory to reserve for compiling m, in MB (from the runners' max_rss: D44 far segments up to 13.4 GB, other D44
     certificate modules up to 9.4 GB, the rest below 3.5 GB; far segments re-proved through the chunks 4.4 GB)"""
     if m.startswith('PackLean.D44.') and '.KR.Far' in m and re.search(r'_q\d+$', m): return 5500   # re-proved through the chunks
     if m.startswith('PackLean.D44.') and '.KR.Far' in m: return 14000
     if m.startswith('PackLean.D44.'): return 9500
+    if m in PLAN_MEM: return PLAN_MEM[m]   # the final version: from the authors' peaks (plan)
+    if m == 'PackLean.Review150.FinalRootP': return 12500   # loads A9q.Main
     # the revision (v1.1.0), from the authors' figures: a BunX F module 9-10 GB, loading A9q.Main about 11 GB, the
     # P1k modules 16.4 GB with two at a time
     if m.startswith('PackLean.A9q.BunX.F'): return 11000
@@ -216,6 +317,7 @@ except Exception:
 
 def build(lean_dir, plan_file, which, procs=3, deadline=None):
     P = json.load(open(plan_file)); mods = P['modules']
+    PLAN_MEM.update(P.get('mem', {}))
     if which.startswith('case:'):
         cm, imps = checkfile(lean_dir, which[5:])
         mods[cm] = {'path': cm.replace('.', '/') + '.lean', 'imps': imps, 'bytes': 0, 'heavy': False}

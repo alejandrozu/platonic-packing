@@ -8,21 +8,24 @@ on:
       wave_runs: {description: 'run ids of all review150-lean waves, space separated', required: true}
       cases: {description: 'JSON list of cases', required: false,
               default: '["cubinoct","icoincub","dodinico","icoinoct","icoindod","octindod","cubinico","icointet","cubintet","octintet","octinico","dodincub","dodinoct","tetintet","dodintet","cubindod","icoinico","dodindod","octinoct"]'}
-      mode: {description: "'' for v1.0.0, 'rev' for the revision (v1.1.0; case Rev)", required: false, default: ''}
-      gen_run: {description: 'mode rev: run id of review150r-gen', required: false, default: ''}
+      mode: {description: "'' for v1.0.0, 'rev' for the revision (v1.1.0; case Rev), 'final' for v1.3.0 (cases Final*)", required: false, default: ''}
+      gen_run: {description: 'modes rev and final: run id of review150r-gen', required: false, default: ''}
+      base_run: {description: 'mode final: run id of review150f-base', required: false, default: ''}
 permissions:
   contents: read
   actions: read
 env:
-  CERT_COMMIT: ${{ inputs.mode == 'rev' && '54060ec69175edd3d3bf9a28a59507c0b4866119' || '57aa64bd10490b8b77b38010c191e8dca1d72ab6' }}
-  REVIEW150_ROOTS: ${{ inputs.mode == 'rev' && 'PackLean.A9q.Main,PackLean.P1k.CubDodEq,PackLean.P1k.IcoIcoEq,PackLean.P1k.DodDodEq,PackLean.P1k.OctOctEq,PackLean.Formal.Refl,PackLean.Formal.SpecEq' || 'PackLean.Formal.N2All' }}
-  REVIEW150_ML_HEAVY: ${{ inputs.mode == 'rev' && '1' || '0' }}
-  REVIEW150_CAP: ${{ inputs.mode == 'rev' && '2.5' || '' }}
+  CERT_COMMIT: ${{ inputs.mode == 'final' && '22e5f870ff65075cdf134bbb435deee8aa4177fc' || (inputs.mode == 'rev' && '54060ec69175edd3d3bf9a28a59507c0b4866119' || '57aa64bd10490b8b77b38010c191e8dca1d72ab6') }}
+  REVIEW150_ROOTS: ${{ inputs.mode == 'final' && 'PackLean.A9q.RootPMain,PackLean.A15.Main,PackLean.Formal.Cases.EqS0,PackLean.Formal.SpecSound' || (inputs.mode == 'rev' && 'PackLean.A9q.Main,PackLean.P1k.CubDodEq,PackLean.P1k.IcoIcoEq,PackLean.P1k.DodDodEq,PackLean.P1k.OctOctEq,PackLean.Formal.Refl,PackLean.Formal.SpecEq' || 'PackLean.Formal.N2All') }}
+  REVIEW150_ML_HEAVY: ${{ (inputs.mode == 'rev' || inputs.mode == 'final') && '1' || '0' }}
+  REVIEW150_CAP: ${{ inputs.mode == 'final' && '4' || (inputs.mode == 'rev' && '2.5' || '') }}
+  REVIEW150_TIMES: ${{ inputs.mode == 'final' && '1' || '0' }}
 jobs:
   merge:
-    # mode rev: collect the compiled modules of all waves into one artifact, so that the build job makes one download
-    # instead of hundreds (the token's API rate limit stopped the downloads of the shards on 1 Dec)
-    if: inputs.mode == 'rev'
+    # modes rev and final: collect the compiled modules of all waves into one artifact, so that the build jobs make one
+    # download instead of hundreds (the token's API rate limit stopped the downloads of the shards on 1 Dec); mode
+    # final starts from the modules of v1.0.0 and v1.1.0 (review150f-base) and adds its own waves
+    if: inputs.mode == 'rev' || inputs.mode == 'final'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -31,12 +34,16 @@ jobs:
       - uses: actions/checkout@v4
         with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
       - name: Download the compiled modules of every wave (with retries), and keep those the revision's theorems need
-        env: {GH_TOKEN: '${{ github.token }}', PREP: '${{ inputs.prepare_run }}', WAVES: '${{ inputs.wave_runs }}', GEN: '${{ inputs.gen_run }}'}
+        env: {GH_TOKEN: '${{ github.token }}', PREP: '${{ inputs.prepare_run }}', WAVES: '${{ inputs.wave_runs }}', GEN: '${{ inputs.gen_run }}', BASE: '${{ inputs.base_run }}'}
         run: |
           (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt)
           gh run download "$PREP" -R "$GITHUB_REPOSITORY" -n e3i-src -D /tmp/e3i && tar -xzf /tmp/e3i/e3i-src.tar.gz -C cert/lean
           gh run download "$GEN" -R "$GITHUB_REPOSITORY" -n a9q-src -D /tmp/a9q && tar -xzf /tmp/a9q/a9q-src.tar.gz -C cert/lean
           mkdir -p lib; : > built.txt
+          if [ -n "$BASE" ]; then
+            gh run download "$BASE" -R "$GITHUB_REPOSITORY" -n final-base -D /tmp/fb && tar -xzf /tmp/fb/final-base.tar.gz -C lib
+            gh run download "$BASE" -R "$GITHUB_REPOSITORY" -n final-base-built -D /tmp/fb && cat /tmp/fb/final-base-built.txt >> built.txt
+          fi
           for r in $WAVES; do
             ok=0
             for i in 1 2 3 4 5 6; do
@@ -64,13 +71,14 @@ jobs:
           if missing: raise SystemExit('certificate modules are missing')
           PY
           tar -czf rev-oleans.tar.gz -C lib -T keep.txt && cp built.txt rev-built.txt && ls -la rev-oleans.tar.gz
+      # (the names say rev in both modes: the case job below reads them)
       - uses: actions/upload-artifact@v4
         with: {name: rev-oleans, path: 'rev-oleans.tar.gz', retention-days: 30}
       - uses: actions/upload-artifact@v4
         with: {name: rev-built, path: 'rev-built.txt', retention-days: 30}
   case:
     needs: merge
-    if: ${{ !cancelled() && (inputs.mode != 'rev' || needs.merge.result == 'success') }}
+    if: ${{ !cancelled() && ((inputs.mode != 'rev' && inputs.mode != 'final') || needs.merge.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -91,7 +99,7 @@ jobs:
           if [ -n "$GEN" ]; then gh run download "$GEN" -R "$GITHUB_REPOSITORY" -n a9q-src -D /tmp/a9q && tar -xzf /tmp/a9q/a9q-src.tar.gz -C cert/lean; fi
           mkdir -p cert/lean/.lake/build/lib/lean
           : > built.txt
-          if [ "$MODE" = rev ]; then
+          if [ "$MODE" = rev ] || [ "$MODE" = final ]; then
             gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n rev-oleans -D /tmp/ro && tar -xzf /tmp/ro/rev-oleans.tar.gz -C cert/lean/.lake/build/lib/lean
             gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n rev-built -D /tmp/rb && cp /tmp/rb/rev-built.txt built.txt
           else
