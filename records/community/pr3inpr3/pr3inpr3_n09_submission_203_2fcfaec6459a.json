@@ -1,0 +1,131 @@
+{
+ "problem": "min/prism3_in_prism3",
+ "piece": "prism3",
+ "container": "prism3",
+ "n": 9,
+ "s_full": 2.4605858429669,
+ "pieces": [
+  [
+   0.843269427813671,
+   9.411741534830235e-10,
+   -0.7302927482639157,
+   1.0,
+   -4.729622258759248e-13,
+   7.0194403500510384e-12,
+   -8.755891825393983e-13
+  ],
+  [
+   -0.41339040092816576,
+   -0.7162985642704617,
+   -0.7022219823719957,
+   0.9999811666773288,
+   -0.0006939831904061986,
+   0.0003977780541334337,
+   0.006084936367749718
+  ],
+  [
+   -0.37848995466175567,
+   0.6536074238810631,
+   -0.7003350042288026,
+   0.9999142648542882,
+   -0.010042030969282066,
+   0.0022299238785661963,
+   0.008102344994880011
+  ],
+  [
+   -0.132959530141175,
+   -0.2006904920058418,
+   -0.7302927482782905,
+   1.4404069616171351e-10,
+   4.2154531382253746e-16,
+   3.47059208016441e-14,
+   -1.0
+  ],
+  [
+   0.8432694278448988,
+   9.411741254398173e-10,
+   0.2697074249420335,
+   1.0,
+   -4.247254086504236e-12,
+   1.1467115782657108e-11,
+   -4.183735080943196e-12
+  ],
+  [
+   -0.4216347147458547,
+   -0.7302927462899766,
+   0.616987209143323,
+   1.0,
+   3.629705376481556e-11,
+   -2.0956153393079284e-11,
+   1.2831512431538515e-12
+  ],
+  [
+   -0.42163471476339154,
+   0.7302927482026996,
+   0.5788296161200643,
+   1.0,
+   -6.083994827919592e-11,
+   -3.37945074133661e-11,
+   8.536405908316068e-12
+  ],
+  [
+   -0.050021605996518205,
+   0.003163661625694049,
+   0.7417018341270816,
+   0.10515379149024377,
+   -0.42971033230920175,
+   -0.5056413530741817,
+   -0.7406878779237936
+  ],
+  [
+   0.26591905863136794,
+   9.093781377290782e-10,
+   0.03941476422677493,
+   0.6123724357344605,
+   0.6123724356513094,
+   0.35355339057038127,
+   -0.35355339062624536
+  ]
+ ],
+ "s": 2.46058,
+ "s_plus": "2.46058+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr3inpr3_n09_submission_203_2fcfaec6459a",
+ "title": "9 triangular prisms in a triangular prism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/203",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.6041251925561816,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/203",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "5c61b044410fb0f8e084145ada62026c444651d0402bfd8eed5e3e9340fb7ef2",
+  "method": "85 native records in 10 categories (prisms in a cube or in a prism), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 85 discovered / 85 certified / 85 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| pr12incub | 2 | 67,76 | 0.511% | 1.01% |\n| pr12inpr12 | 8 | 35,37,38,50,57,58,98,99 | 0.0208% | 0.2% |\n| pr12l15incub | 1 | 24 | 3.82% | 3.82% |\n| pr12l2incub | 1 | 7 | 1.97% | 1.97% |\n| pr12l3incub | 1 | 25 | 1.34% | 1.34% |\n| pr3inpr3 | 17 | 9,10,11,12,28,32,37,38,39,40,65,66,67,68,69,71,78 | 0.127% | 2.91% |\n| pr5inpr5 | 22 | 3,10,13,20,21,22,23,24,30,31,34,36,52,65,66,68,74,77,93,94,96,100 | 0.0581% | 2.79% |\n| pr6inpr6 | 11 | 9,13,14,16,24,29,33,34,35,37,65 | 0.047% | 0.638% |\n| pr8inpr8 | 21 | 10,12,13,22,23,24,26,29,30,34,52,57,58,59,62,63,64,78,96,99,100 | 0.0164% | 0.424% |\n| pr8l2incub | 1 | 16 | 0.25% | 0.25% |",
+  "archive": "https://github.com/user-attachments/files/35898925/prisms-batch.zip",
+  "archive_sha256": "8508b3a3fe245f3c68b73a560382ac5782129a6ce772d1bd49ac7121d4c3954f"
+ },
+ "previous_record": {
+  "s_full": 2.4609703421183,
+  "found_by": "Alejandro Zarzuelo (search started from the packing of PingYou Ltd)",
+  "date": "2026-10-13"
+ },
+ "case_id": "pr3inpr3_n09"
+}
