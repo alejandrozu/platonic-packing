@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism12_in_cube",
+ "piece": "prism12",
+ "container": "cube",
+ "n": 13,
+ "s_full": 6.6527078469365,
+ "pieces": [
+  [
+   0.45804431162419906,
+   -2.5697605935813606,
+   1.3619246411068826,
+   0.35102380626143415,
+   0.29222662173806424,
+   0.6423237973749731,
+   -0.6154721994624032
+  ],
+  [
+   1.8257368949607526,
+   0.42154272299262063,
+   -1.3455714831237087,
+   0.2405672531449388,
+   0.6404620789375995,
+   -0.29968043582476983,
+   -0.6649265813163909
+  ],
+  [
+   2.826353823308071,
+   -1.4603279972878611,
+   -1.3950888984304288,
+   0.7010574236340457,
+   0.09229565959170047,
+   0.701057423624968,
+   0.09229565953201542
+  ],
+  [
+   -0.9450483216612157,
+   2.826353706188264,
+   1.4603284196421564,
+   0.7010573846538596,
+   -0.7010573846537689,
+   0.09229595561218411,
+   0.09229595561205099
+  ],
+  [
+   1.3533987210096297,
+   -0.005481320968017345,
+   1.2600110159541977,
+   0.6283357666642603,
+   0.006828758064457818,
+   -0.055195594481934986,
+   0.7759516600559079
+  ],
+  [
+   1.4603283024238605,
+   2.8262469509116763,
+   -1.4603281852916803,
+   0.27059805006353427,
+   0.2705980500579523,
+   -0.6532814824418944,
+   0.6532814824447176
+  ],
+  [
+   -0.7068980912459356,
+   -1.4602707872670464,
+   -1.4750974756184811,
+   1.460821776662942e-05,
+   -0.6088022187988622,
+   0.7933220393767493,
+   -3.3611934217682206e-06
+  ],
+  [
+   -0.7219010917588582,
+   -1.3943217331127569,
+   -2.666467882350913,
+   0.9798859433142153,
+   0.0019355996507063329,
+   -0.026328282224055446,
+   -0.197804482012752
+  ],
+  [
+   -0.4603245864732155,
+   1.8253782046873113,
+   -1.4404265263428555,
+   0.09230499897001955,
+   0.09228182077257324,
+   0.7009696835751031,
+   -0.7011457447839666
+  ],
+  [
+   1.398375060459637,
+   0.2994997895225333,
+   2.5220121715507227,
+   0.00099230272029543,
+   0.3877230273125018,
+   -0.9217605607824909,
+   -0.005228576564263732
+  ],
+  [
+   -2.5248691795332863,
+   -1.4033349864506832,
+   1.4002119903112502,
+   0.641562559068834,
+   0.2743175304148186,
+   0.658221637589548,
+   0.2826511120039997
+  ],
+  [
+   -2.8263538234610484,
+   1.3328423738109887,
+   -1.4603281849942291,
+   0.09229595584736439,
+   0.701057384624153,
+   -0.09229595584628564,
+   -0.7010573846216758
+  ],
+  [
+   -1.2631701236190402,
+   -0.2815494281232951,
+   1.4290842185576913,
+   0.48110555226883395,
+   0.33437464727516214,
+   0.6265324861098578,
+   0.5139923021648399
+  ]
+ ],
+ "s": 6.6527,
+ "s_plus": "6.65270+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr12incub_n13_submission_225_e6c6e299b37f",
+ "title": "13 dodecagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/225",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.260221736126027,
+ "density": 0.49432980782164415,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/225",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "3dfc72530bafc3bef721af25c6bebe643da2ec3d01774d1268ff8489e8543b91",
+  "method": "31 native records in 16 categories (prisms in a cube or in a prism), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 31 discovered / 31 certified / 31 improvements / 0 rejected.\n\nSupersedes the values from #199 for pr6incub n = 7; from #202 for pr6l3incub n = 10, 13, 74 (4 of the 31 records improve on a value filed there, 27 are n not filed before). For every other n, the values in #199, #202 stand. Either issue can be accepted first, since each candidate is re-checked against the archive at acceptance.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| pr12incub | 1 | 13 | 0.971% | 0.971% |\n| pr12inpr12 | 1 | 33 | 0.0292% | 0.0292% |\n| pr12l15incub | 1 | 41 | 0.481% | 0.481% |\n| pr3incub | 2 | 34,57 | 1.04% | 1.11% |\n| pr3inpr3 | 2 | 30,77 | 0.0175% | 0.0181% |\n| pr3l2incub | 1 | 35 | 0.0155% | 0.0155% |\n| pr3l3incub | 2 | 54,64 | 0.28% | 0.4% |\n| pr5inpr5 | 3 | 1",
+  "archive": "https://github.com/user-attachments/files/35943121/rec3-prisms-batch.zip",
+  "archive_sha256": "ad9aa1a0834f5ab79c1d125c2cef2781d471fbaad7bf408678965b44676c5ef5"
+ },
+ "previous_record": {
+  "s_full": 6.7179098996834,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-15"
+ },
+ "case_id": "pr12incub_n13"
+}
