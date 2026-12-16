@@ -1,0 +1,176 @@
+{
+ "problem": "min/dodecahedron_in_icosahedron",
+ "piece": "dodecahedron",
+ "container": "icosahedron",
+ "n": 14,
+ "s_full": 4.5958806554988,
+ "pieces": [
+  [
+   -1.617596094737699,
+   1.8480511695107593,
+   0.021385992542918238,
+   0.12719526866707978,
+   0.5594778111500465,
+   0.03564690737042247,
+   -0.8182513308601379
+  ],
+  [
+   1.6043158666708381,
+   -1.0655185568029866,
+   -1.417576104568938,
+   0.748805797358109,
+   0.41262274098062235,
+   0.41009574166228585,
+   0.317574926810957
+  ],
+  [
+   -0.02567922671232508,
+   -0.07443108598960271,
+   -0.10723221950460488,
+   0.44570660665144635,
+   0.2756309134177684,
+   0.2994916801798868,
+   0.7972941451301195
+  ],
+  [
+   -0.6087011044154642,
+   -1.4391032964110193,
+   -1.8072799188480868,
+   0.5202672529352217,
+   -0.436252816737439,
+   -0.7102231703593996,
+   -0.1859798744394996
+  ],
+  [
+   2.0656606460588267,
+   -0.07201168274975359,
+   1.5544865274568245,
+   0.22534334448305193,
+   -0.22744929916675127,
+   0.0469149804623514,
+   0.9461956341127153
+  ],
+  [
+   0.7754618885224491,
+   -2.2404759468206055,
+   0.30408630265499714,
+   0.15232279390270426,
+   -0.25453329374097816,
+   -0.34955961004670566,
+   -0.8887174173262491
+  ],
+  [
+   -1.4946684537057109,
+   -1.9096709067660909,
+   0.39465678640853324,
+   0.02431332620935994,
+   0.90158507907432,
+   -0.13284837800313046,
+   0.4109799457651516
+  ],
+  [
+   -0.061957603086751405,
+   1.187419553082118,
+   -2.2819246144559058,
+   0.18462939070178205,
+   0.5172876931915675,
+   -0.8113939370480071,
+   0.19991325489664297
+  ],
+  [
+   -2.2566011579227134,
+   0.1571219500228571,
+   -1.3747294744700578,
+   0.4903521452207509,
+   -0.4740917931308003,
+   -0.04242231628481699,
+   0.7300630742918459
+  ],
+  [
+   -2.310298200960737,
+   -0.02310818449555366,
+   1.4029087219893799,
+   0.006793997665281284,
+   -0.23503304402584574,
+   0.04027908413033035,
+   0.9711286759195668
+  ],
+  [
+   0.03217137024912255,
+   -1.3783367368360817,
+   2.3271701776302103,
+   0.5325376623434769,
+   -0.4098819436936022,
+   0.13087664459477769,
+   -0.7288838963232155
+  ],
+  [
+   -0.24514705769631434,
+   0.8875511163835136,
+   2.2301274235483617,
+   0.7737129855526947,
+   -0.08036138014963301,
+   -0.18278759611110537,
+   0.601247835152448
+  ],
+  [
+   0.5323334859146805,
+   2.1865825360252455,
+   0.5814565142404348,
+   0.55941894162508,
+   -0.2537037909466089,
+   -0.2516317909991583,
+   0.7479079328158987
+  ],
+  [
+   1.9631635402743721,
+   1.1549243943432097,
+   -0.7864335002675545,
+   0.9065405404809972,
+   -0.09469176710998962,
+   0.40071037698393563,
+   0.09299952410308988
+  ]
+ ],
+ "s": 4.59588,
+ "s_plus": "4.59588+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "dodinico_n14_submission_219_b82f0b9e61ee",
+ "title": "14 dodecahedra in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/219",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.663643353522601,
+ "density": 0.5065628553030775,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/219",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "2a952d8fb08844222c98af7e08224b783e15ecacce0844c33ce7929e9f32be3e",
+  "method": "27 native records in 16 categories (Platonic solids in Platonic solids), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 27 discovered / 27 certified / 27 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cubindod | 1 | 25 | 0.0124% | 0.0124% |\n| cubinico | 4 | 22,50,57,64 | 0.147% | 0.29% |\n| cubinoct | 1 | 7 | 0.252% | 0.252% |\n| cubintet | 1 | 42 | 0.957% | 0.957% |\n| dodincub | 1 | 48 | 1.86% | 1.86% |\n| dodinico | 1 | 14 | 0.0232% | 0.0232% |\n| dodintet | 1 | 31 | 0.2% | 0.2% |\n| icoincub | 2 | 10,78 | 0.641% | 1.25% |\n| icoinico | 2 | 28,44 | 0.0775% | 0.0958% |\n| octincub | 3 | 12,45,47 | 0.506% | 0.569% |\n| octinico | 1 | 59 | 0.235% | 0.235% |\n| octintet | 2 | 45,81 | 0.0828% | 0.145% |\n| tetindod | 1 | 84 | 0.0725% | 0.0725% |\n| tetinico | 1 | 54 | 0.204% | 0.204% |\n| tetinoct | 3 | 76,78,80 | 0.217% | 0.576% |\n| tetintet | 2 |",
+  "archive": "https://github.com/user-attachments/files/35926261/rec1206-platonic-batch.zip",
+  "archive_sha256": "2090f9086b0686f5353934f3a1e5c23b41249d91febac02fb4899f1f8198bd0c"
+ },
+ "previous_record": {
+  "s_full": 4.596948329079062,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "dodinico_n14"
+}

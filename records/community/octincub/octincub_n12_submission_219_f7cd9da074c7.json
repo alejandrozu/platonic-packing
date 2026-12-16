@@ -1,0 +1,158 @@
+{
+ "problem": "min/octahedron_in_cube",
+ "piece": "octahedron",
+ "container": "cube",
+ "n": 12,
+ "s_full": 2.2779862166665,
+ "pieces": [
+  [
+   0.6439716394660171,
+   -0.04420316610718583,
+   -0.005084275479123038,
+   0.38251560838448234,
+   0.06040570841614551,
+   -0.9211666965558325,
+   0.0385341003451227
+  ],
+  [
+   0.6561693084371634,
+   -0.6715643623224009,
+   -0.6638044852489438,
+   0.29117922493196075,
+   -0.3004536600135365,
+   0.8635604319661104,
+   0.2814349613942758
+  ],
+  [
+   -0.07322629761754733,
+   0.7307447116441007,
+   -0.2863322258714884,
+   0.43795368363746673,
+   -0.7891157438904095,
+   0.139719133938522,
+   -0.40739597119280496
+  ],
+  [
+   -0.5729262970192992,
+   -0.6741192220399468,
+   -0.6487167298405145,
+   0.8647327463213126,
+   -0.3905212792464182,
+   0.02855619255421612,
+   -0.3145074748907381
+  ],
+  [
+   0.0442032380504827,
+   -0.6439716570350627,
+   0.0050842262798278,
+   0.06040566001381705,
+   0.03853454151708952,
+   0.3825156322668626,
+   0.921166671357494
+  ],
+  [
+   -0.6573006118704989,
+   0.1994360768486511,
+   -0.679457451796916,
+   0.3794578461740468,
+   -0.8346374615260925,
+   0.020644249899287787,
+   -0.39870523666027957
+  ],
+  [
+   0.6027079596520718,
+   0.5083130547156146,
+   -0.7277897849104183,
+   0.023670414459361855,
+   0.6573943388132856,
+   0.5935342202362501,
+   0.46366962827439084
+  ],
+  [
+   0.6741190228168337,
+   0.5729262221935851,
+   0.6487167695780076,
+   0.7706027913875417,
+   -0.484651298424641,
+   -0.40863737312373466,
+   -0.06557403546810459
+  ],
+  [
+   0.6715644233229169,
+   -0.656169140642846,
+   0.6638044237877363,
+   0.2957000565801633,
+   0.28642548592891776,
+   -0.8683141721413861,
+   0.2766810727304835
+  ],
+  [
+   -0.730744711644093,
+   0.07322625965172075,
+   0.2863321903624171,
+   0.47969635665582205,
+   0.7473730929055167,
+   0.44913859075693746,
+   0.09797648546893552
+  ],
+  [
+   -0.5083128531285097,
+   -0.6027078469844651,
+   0.7277898658507869,
+   0.8845401395439478,
+   0.3446013370584542,
+   -0.31112634926245364,
+   0.04515589471726307
+  ],
+  [
+   -0.19943616912260015,
+   0.6573005952933234,
+   0.679457467754252,
+   0.8167223979209739,
+   -0.038559382383571844,
+   0.4166203135734194,
+   -0.39737288921414543
+  ]
+ ],
+ "s": 2.27798,
+ "s_plus": "2.27798+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "octincub_n12_submission_219_f7cd9da074c7",
+ "title": "12 octahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/219",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7817974362806788,
+ "density": 0.47854382129318385,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/219",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "cebd85557cad9eee3974538fb23deec2cdd893a85b55efaeb88851cdf1573251",
+  "method": "27 native records in 16 categories (Platonic solids in Platonic solids), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 27 discovered / 27 certified / 27 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cubindod | 1 | 25 | 0.0124% | 0.0124% |\n| cubinico | 4 | 22,50,57,64 | 0.147% | 0.29% |\n| cubinoct | 1 | 7 | 0.252% | 0.252% |\n| cubintet | 1 | 42 | 0.957% | 0.957% |\n| dodincub | 1 | 48 | 1.86% | 1.86% |\n| dodinico | 1 | 14 | 0.0232% | 0.0232% |\n| dodintet | 1 | 31 | 0.2% | 0.2% |\n| icoincub | 2 | 10,78 | 0.641% | 1.25% |\n| icoinico | 2 | 28,44 | 0.0775% | 0.0958% |\n| octincub | 3 | 12,45,47 | 0.506% | 0.569% |\n| octinico | 1 | 59 | 0.235% | 0.235% |\n| octintet | 2 | 45,81 | 0.0828% | 0.145% |\n| tetindod | 1 | 84 | 0.0725% | 0.0725% |\n| tetinico | 1 | 54 | 0.204% | 0.204% |\n| tetinoct | 3 | 76,78,80 | 0.217% | 0.576% |\n| tetintet | 2 |",
+  "archive": "https://github.com/user-attachments/files/35926261/rec1206-platonic-batch.zip",
+  "archive_sha256": "2090f9086b0686f5353934f3a1e5c23b41249d91febac02fb4899f1f8198bd0c"
+ },
+ "previous_record": {
+  "s_full": 2.2910261977281805,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "octincub_n12"
+}
