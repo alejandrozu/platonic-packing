@@ -1,0 +1,131 @@
+{
+ "problem": "min/prism3_l2_in_cube",
+ "piece": "prism3_l2",
+ "container": "cube",
+ "n": 9,
+ "s_full": 2.2875099804013,
+ "pieces": [
+  [
+   -0.8550797555927355,
+   -0.35624533085392157,
+   -0.12165697165969404,
+   0.4999999999914138,
+   -1.8467478493612592e-14,
+   -3.1410632176078687e-12,
+   0.866025403789396
+  ],
+  [
+   -0.5664045709870684,
+   0.14375475580650765,
+   -0.04884499542800851,
+   0.8660254037748447,
+   5.293257468876023e-12,
+   4.883871096157555e-13,
+   -0.5000000000166174
+  ],
+  [
+   -0.8550797555751539,
+   0.6437548424391621,
+   0.14285998959706764,
+   0.4999999999963163,
+   1.9479533958350018e-12,
+   -2.514889847392535e-12,
+   0.8660254037865656
+  ],
+  [
+   -0.2486912476174724,
+   -0.7904424710164195,
+   0.06359558843578282,
+   0.9462802269700155,
+   -1.0111394835123103e-12,
+   -1.227217638715956e-12,
+   -0.32334769528415697
+  ],
+  [
+   0.23051074499468943,
+   -0.43712999056683266,
+   -0.12109550466790998,
+   0.32334769528164187,
+   -3.373933115975709e-12,
+   4.277022899181917e-12,
+   0.946280226970875
+  ],
+  [
+   0.07454434963673197,
+   0.35233183320917566,
+   0.14375489019514415,
+   0.4414997716066311,
+   -3.3798970763213056e-12,
+   -3.903486766344321e-12,
+   -0.8972613619627744
+  ],
+  [
+   0.6871328426133783,
+   -0.7904424709639926,
+   0.14204950812731504,
+   0.9462802269697532,
+   -2.76872603006716e-12,
+   -3.251492499001685e-12,
+   -0.3233476952849245
+  ],
+  [
+   0.8550797555980465,
+   0.06287009611322814,
+   -0.11825279948305864,
+   6.660225498819473e-12,
+   -5.582823080202885e-13,
+   -3.5316026822529304e-12,
+   -1.0
+  ],
+  [
+   0.6447793128360066,
+   0.8533125559199095,
+   -0.1226670998587398,
+   0.9654664646175364,
+   -2.073620716353218e-12,
+   3.42296485796467e-12,
+   0.2605273607491455
+  ]
+ ],
+ "s": 2.2875,
+ "s_plus": "2.28750+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr3l2incub_n09_submission_208_e7131c2cf672",
+ "title": "9 prism3 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/208",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.982703228250094,
+ "density": 0.6511546532346758,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/208",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "86680513d073dbb8e3796e971b031a53cd3fed4e9db29cd6eeaa43e69ac4a3c9",
+  "method": "44 native records for pr3l2incub (triangular prism, base edge 1, height 2, in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 44 discovered / 44 certified / 44 improvements / 0 rejected.\n\nSupersedes the values from #195 for the 44 n below (43 improve on the value filed in #195, 1 not in #195). For every other n, #195's values stand. Either issue can be accepted first, since each candidate is re-checked against the archive at acceptance.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container edge.\n- Local step: a quadratic penalty method with the container edge s as a variable (separating-plane non-overlap between each pair of prisms, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; the n+1 packing with one prism deleted (the most central or the outermost) and the rest re-optimised; and rescaled packings of the same prism with another height (1, 1.5, 2, 3) as starting points.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | filed in #195 | new s_full | gain |\n|---:|---:|---:|---:|---:|\n| 9 | 2.3801400131 | 2.2934518127 | 2.2875099804 | 3.89% |\n| 11 | 2.5980762114 | 2.5043605640 | 2.4909595984 | 4.12% |\n| 12 | 2.5980762114 | 2.5923454825 | 2.5695951286 | 1.1% |\n| 13 | 2.8310873394 | 2.5952647734 | 2.5952116509 | 8.33% |\n| 14 | 2.8660257904 | 2.7635574528 | 2.7260236598 | 4.88% |\n| 15 | 2.8660257904 | 2.8302277422 | 2.8298986379 | 1.26% |\n| 18 | 3.0000004000 | ",
+  "archive": "https://github.com/user-attachments/files/35901993/pr3l2incub-batch.zip",
+  "archive_sha256": "6464aa4ec5ccd9c65a87b6d59966e193ff40771790c42eb272046c11e8634225"
+ },
+ "previous_record": {
+  "s_full": 2.2934518126526,
+  "found_by": "joegun",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3l2incub_n09"
+}

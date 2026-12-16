@@ -1,0 +1,158 @@
+{
+ "problem": "min/prism3_l2_in_cube",
+ "piece": "prism3_l2",
+ "container": "cube",
+ "n": 12,
+ "s_full": 2.5695951286278,
+ "pieces": [
+  [
+   0.09192569226214017,
+   -0.7074471450415207,
+   -0.28479734087891356,
+   0.6830127018952041,
+   0.18301270187117438,
+   0.6830127018995866,
+   0.18301270187462998
+  ],
+  [
+   0.28367434304819755,
+   0.7766097500485073,
+   0.707691587166607,
+   0.34460614678282475,
+   0.6174517014268824,
+   -0.34460614678243423,
+   -0.617451701434457
+  ],
+  [
+   0.28274174295635535,
+   -0.9961223296962072,
+   0.21520274573575157,
+   0.683012701894876,
+   0.18301270188412141,
+   -0.6830127018949874,
+   -0.18301270188007268
+  ],
+  [
+   0.2844344830811354,
+   -0.9961223297019468,
+   -0.784797427552674,
+   0.683012701894155,
+   -0.18301270188580654,
+   0.6830127018947333,
+   -0.18301270188202642
+  ],
+  [
+   0.2286370343733999,
+   0.7934084912523001,
+   0.13058565998562355,
+   0.010288173311750415,
+   -0.7070319324343636,
+   -0.010288173304861767,
+   0.707031932445831
+  ],
+  [
+   -0.28322733773101433,
+   -0.2074437493264602,
+   -0.9961140305900429,
+   0.6123695014749928,
+   -0.3535584727459002,
+   0.6123695014985918,
+   -0.35355847274138624
+  ],
+  [
+   0.28479746429539654,
+   0.7848022192698542,
+   -0.9826994378834257,
+   0.3535483083803827,
+   -0.61237536988284,
+   -0.35354830836090634,
+   0.6123753698977176
+  ],
+  [
+   -0.09939569259731172,
+   0.25282602123432035,
+   -0.11666505397330677,
+   0.3535483083999728,
+   -0.6123753698679426,
+   -0.3535483083913248,
+   0.6123753698837429
+  ],
+  [
+   0.2279188392475548,
+   -0.2713640965963482,
+   0.7074471450769041,
+   1.333241921494219e-11,
+   0.7071067811868742,
+   2.426692017336811e-11,
+   0.7071067811862208
+  ],
+  [
+   0.25248676342996096,
+   0.22863599008621133,
+   0.9961223296847465,
+   2.5259599072172507e-11,
+   0.7071067811861765,
+   -1.3696674705266798e-11,
+   -0.7071067811869185
+  ],
+  [
+   0.2807398977566219,
+   0.2848069242243698,
+   -0.6940159541289969,
+   0.35355847276801833,
+   0.6123695014840682,
+   0.3535584727652652,
+   0.6123695014629595
+  ],
+  [
+   0.028021786234421118,
+   -0.77136418326305,
+   0.9961223297173647,
+   0.353553390588298,
+   0.612372435693416,
+   0.35355339059694896,
+   0.6123724356989239
+  ]
+ ],
+ "s": 2.56959,
+ "s_plus": "2.56959+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr3l2incub_n12_submission_208_ed8f125d9918",
+ "title": "12 prism3 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/208",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.1822472719434427,
+ "density": 0.6125164783898356,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/208",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "bc1b59427eb141948dfb30db852f8adb8ceb543fb364ddfc52f4a359b283ee6a",
+  "method": "44 native records for pr3l2incub (triangular prism, base edge 1, height 2, in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 44 discovered / 44 certified / 44 improvements / 0 rejected.\n\nSupersedes the values from #195 for the 44 n below (43 improve on the value filed in #195, 1 not in #195). For every other n, #195's values stand. Either issue can be accepted first, since each candidate is re-checked against the archive at acceptance.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container edge.\n- Local step: a quadratic penalty method with the container edge s as a variable (separating-plane non-overlap between each pair of prisms, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; the n+1 packing with one prism deleted (the most central or the outermost) and the rest re-optimised; and rescaled packings of the same prism with another height (1, 1.5, 2, 3) as starting points.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | filed in #195 | new s_full | gain |\n|---:|---:|---:|---:|---:|\n| 9 | 2.3801400131 | 2.2934518127 | 2.2875099804 | 3.89% |\n| 11 | 2.5980762114 | 2.5043605640 | 2.4909595984 | 4.12% |\n| 12 | 2.5980762114 | 2.5923454825 | 2.5695951286 | 1.1% |\n| 13 | 2.8310873394 | 2.5952647734 | 2.5952116509 | 8.33% |\n| 14 | 2.8660257904 | 2.7635574528 | 2.7260236598 | 4.88% |\n| 15 | 2.8660257904 | 2.8302277422 | 2.8298986379 | 1.26% |\n| 18 | 3.0000004000 | ",
+  "archive": "https://github.com/user-attachments/files/35901993/pr3l2incub-batch.zip",
+  "archive_sha256": "6464aa4ec5ccd9c65a87b6d59966e193ff40771790c42eb272046c11e8634225"
+ },
+ "previous_record": {
+  "s_full": 2.5923454825395,
+  "found_by": "joegun",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3l2incub_n12"
+}
