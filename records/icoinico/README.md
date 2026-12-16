@@ -21,16 +21,16 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 16 | [3.12130+](icoinico_n16.json) | 3.121305114637 |  | 2.51984 | 0.5262 | ![](icoinico_n16.png) |
 | 17 | [3.19692+](icoinico_n17.json) | 3.196923639527 |  | 2.57128 | 0.5203 | ![](icoinico_n17.png) |
 | 18 | [3.19821+](icoinico_n18.json) | 3.198212717046 | (24 + 5√5)/11 | 2.62074 | 0.5502 | ![](icoinico_n18.png) |
-| 19 | [3.31147+](icoinico_n19.json) | 3.311471190958 |  | 2.66840 | 0.5232 | ![](icoinico_n19.png) |
+| 19 | [3.31136+](icoinico_n19.json) | 3.311363176435 |  | 2.66840 | 0.5233 | ![](icoinico_n19.png) |
 | 20 | [3.35370+](icoinico_n20.json) | 3.353709641291 |  | 2.71442 | 0.5302 | ![](icoinico_n20.png) |
 | 21 | [3.40705+](icoinico_n21.json) | 3.407051859262 |  | 2.75892 | 0.5310 | ![](icoinico_n21.png) |
 | 22 | [3.47954+](icoinico_n22.json) | 3.479548082474 |  | 2.80204 | 0.5222 | ![](icoinico_n22.png) |
-| 23 | [3.55296+](icoinico_n23.json) | 3.552963869213 |  | 2.84387 | 0.5128 | ![](icoinico_n23.png) |
-| 24 | [3.59398+](icoinico_n24.json) | 3.593988596198 |  | 2.88450 | 0.5170 | ![](icoinico_n24.png) |
+| 23 | [3.55294+](icoinico_n23.json) | 3.552941317618 |  | 2.84387 | 0.5128 | ![](icoinico_n23.png) |
+| 24 | [3.59119+](icoinico_n24.json) | 3.591199123141 |  | 2.88450 | 0.5182 | ![](icoinico_n24.png) |
 | 25 | [3.60901+](icoinico_n25.json) | 3.609018903550 |  | 2.92402 | 0.5318 | ![](icoinico_n25.png) |
-| 26 | [3.67328+](icoinico_n26.json) | 3.673285397278 | 50545/36502 + 37359√5/36502 | 2.96250 | 0.5246 | ![](icoinico_n26.png) |
+| 26 | [3.65180+](icoinico_n26.json) | 3.651800597166 |  | 2.96250 | 0.5339 | ![](icoinico_n26.png) |
 | 27 | [3.70095+](icoinico_n27.json) | 3.700954974989 |  | 3.00000 | 0.5326 | ![](icoinico_n27.png) |
-| 28 | [3.74070+](icoinico_n28.json) | 3.740699898775 |  | 3.03659 | 0.5349 | ![](icoinico_n28.png) |
+| 28 | [3.73848+](icoinico_n28.json) | 3.738484117309 |  | 3.03659 | 0.5359 | ![](icoinico_n28.png) |
 | 29 | [3.77348+](icoinico_n29.json) | 3.773486164608 |  | 3.07232 | 0.5397 | ![](icoinico_n29.png) |
 | 30 | [3.82215+](icoinico_n30.json) | 3.822156594316 |  | 3.10723 | 0.5373 | ![](icoinico_n30.png) |
 | 31 | [3.85695+](icoinico_n31.json) | 3.856958560588 |  | 3.14138 | 0.5403 | ![](icoinico_n31.png) |
@@ -44,9 +44,9 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 39 | [4.06965+](icoinico_n39.json) | 4.069652786730 |  | 3.39121 | 0.5786 | ![](icoinico_n39.png) |
 | 40 | [4.10751+](icoinico_n40.json) | 4.107510630284 |  | 3.41995 | 0.5772 | ![](icoinico_n40.png) |
 | 41 | [4.14141+](icoinico_n41.json) | 4.141410736306 |  | 3.44822 | 0.5772 | ![](icoinico_n41.png) |
-| 42 | [4.16978+](icoinico_n42.json) | 4.169788183685 |  | 3.47603 | 0.5793 | ![](icoinico_n42.png) |
-| 43 | [4.22138+](icoinico_n43.json) | 4.221381391331 |  | 3.50340 | 0.5716 | ![](icoinico_n43.png) |
-| 44 | [4.22140+](icoinico_n44.json) | 4.221400999279 |  | 3.53035 | 0.5849 | ![](icoinico_n44.png) |
+| 42 | [4.16860+](icoinico_n42.json) | 4.168600750129 |  | 3.47603 | 0.5798 | ![](icoinico_n42.png) |
+| 43 | [4.21735+](icoinico_n43.json) | 4.217355715808 |  | 3.50340 | 0.5733 | ![](icoinico_n43.png) |
+| 44 | [4.21735+](icoinico_n44.json) | 4.217355716002 |  | 3.53035 | 0.5866 | ![](icoinico_n44.png) |
 | 45 | [4.22518+](icoinico_n45.json) | 4.225185377516 |  | 3.55689 | 0.5966 | ![](icoinico_n45.png) |
 | 46 | [4.22883+](icoinico_n46.json) | 4.228837099008 |  | 3.58305 | 0.6083 | ![](icoinico_n46.png) |
 | 47 | [4.23471+](icoinico_n47.json) | 4.234712368389 |  | 3.60883 | 0.6189 | ![](icoinico_n47.png) |
@@ -70,8 +70,8 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 65 | [4.87083+](icoinico_n65.json) | 4.870835445163 |  | 4.02073 | 0.5625 | ![](icoinico_n65.png) |
 | 66 | [4.90551+](icoinico_n66.json) | 4.905510857099 |  | 4.04124 | 0.5591 | ![](icoinico_n66.png) |
 | 67 | [4.92427+](icoinico_n67.json) | 4.924270089439 |  | 4.06155 | 0.5611 | ![](icoinico_n67.png) |
-| 68 | [4.95617+](icoinico_n68.json) | 4.956179405317 |  | 4.08166 | 0.5586 | ![](icoinico_n68.png) |
-| 69 | [4.96011+](icoinico_n69.json) | 4.960117829342 |  | 4.10157 | 0.5654 | ![](icoinico_n69.png) |
+| 68 | [4.92431+](icoinico_n68.json) | 4.924311356354 |  | 4.08166 | 0.5695 | ![](icoinico_n68.png) |
+| 69 | [4.92431+](icoinico_n69.json) | 4.924311359626 |  | 4.10157 | 0.5778 | ![](icoinico_n69.png) |
 | 70 | [4.98423+](icoinico_n70.json) | 4.984234932593 |  | 4.12129 | 0.5653 | ![](icoinico_n70.png) |
 | 71 | [5.02102+](icoinico_n71.json) | 5.021022335560 |  | 4.14082 | 0.5609 | ![](icoinico_n71.png) |
 | 72 | [5.03865+](icoinico_n72.json) | 5.038651341049 |  | 4.16017 | 0.5628 | ![](icoinico_n72.png) |
@@ -92,7 +92,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 87 | [5.38046+](icoinico_n87.json) | 5.380464302079 |  | 4.43105 | 0.5585 | ![](icoinico_n87.png) |
 | 88 | [5.39474+](icoinico_n88.json) | 5.394745009328 |  | 4.44796 | 0.5605 | ![](icoinico_n88.png) |
 | 89 | [5.43465+](icoinico_n89.json) | 5.434658356004 |  | 4.46475 | 0.5545 | ![](icoinico_n89.png) |
-| 90 | [5.45086+](icoinico_n90.json) | 5.450860479131 |  | 4.48140 | 0.5557 | ![](icoinico_n90.png) |
+| 90 | [5.45084+](icoinico_n90.json) | 5.450841419685 |  | 4.48140 | 0.5557 | ![](icoinico_n90.png) |
 | 91 | [5.46105+](icoinico_n91.json) | 5.461057179155 |  | 4.49794 | 0.5587 | ![](icoinico_n91.png) |
 | 92 | [5.47950+](icoinico_n92.json) | 5.479509159611 |  | 4.51436 | 0.5592 | ![](icoinico_n92.png) |
 | 93 | [5.49320+](icoinico_n93.json) | 5.493201404765 |  | 4.53065 | 0.5611 | ![](icoinico_n93.png) |

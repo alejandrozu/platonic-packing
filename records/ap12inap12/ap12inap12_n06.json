@@ -3,100 +3,95 @@
  "piece": "antiprism12",
  "container": "antiprism12",
  "n": 6,
- "s": 2.15283,
- "s_plus": "2.15283+",
- "s_full": 2.15283594028,
+ "s": 2.15271,
+ "s_plus": "2.15271+",
+ "s_full": 2.1527148543823,
  "measure": "edge length of the container divided by the edge length of the pieces",
  "clearance": {
   "min_pair_gap_target": 1e-07,
   "wall_gap_target": 1e-07,
-  "min_pair_gap": 1.0000020086475059e-07,
-  "min_wall_gap": 1.0000001315901841e-07
+  "min_pair_gap": 1.0000020244943523e-07,
+  "min_wall_gap": 1.0000002825805154e-07
  },
  "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
  "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
- "date": "2026-10-14",
+ "date": "2026-12-16",
  "pieces": [
   [
-   -2.1565011200323623,
-   0.007692792352643264,
-   0.4268131035597237,
-   0.9239411421285214,
-   -0.0021694852258254123,
-   -0.0002856181484495869,
-   0.3825284010872548
+   -2.2250426842544777,
+   0.008460202711051292,
+   0.47924917900247305,
+   0.9658428196277209,
+   -0.0047112245687567405,
+   0.0008839063135837309,
+   0.2590842929362285
   ],
   [
-   1.1057841210268269,
-   -1.9312548713353337,
-   0.4810639847227687,
-   0.0003170485417276637,
-   0.0035590183063252206,
-   0.002480338818857271,
-   -0.9999905403493881
+   1.1134365746115167,
+   -1.928529056841783,
+   0.49769503978006224,
+   1.9896091461942057e-07,
+   -2.753790399147153e-07,
+   -3.397412898762892e-08,
+   -0.9999999999999418
   ],
   [
-   -1.579250967095422,
-   1.5679509824745086,
-   -0.481063984748026,
-   0.25912284213942455,
-   0.0024803388188448946,
-   0.0035590183063381902,
-   0.9658346307674135
+   -1.5793272018572753,
+   1.5673596660321691,
+   -0.4792798539376319,
+   0.25908691988545074,
+   0.002703397237347935,
+   0.003948872707231864,
+   0.9658421537663333
   ],
   [
-   -0.5507128938593226,
-   -2.0850111674056864,
-   -0.4268131035843984,
-   0.6086276260358827,
-   -0.002169485225848529,
-   0.0002856181484619354,
-   0.7934529756589572
+   -0.549367187367152,
+   -2.08117176393971,
+   -0.375773987182865,
+   0.6086368319812269,
+   -0.0023597427015514074,
+   0.00032618076741749356,
+   0.7934453553814184
   ],
   [
-   2.15122071864935,
-   0.5764178542917652,
-   -0.4977483838141509,
-   1.2908972349728578e-17,
-   -0.9914448613738103,
-   0.13052619222005254,
-   -2.9764507103664304e-17
+   2.15099471662236,
+   0.5763570876056894,
+   -0.497695190694193,
+   2.1101309639055767e-07,
+   0.9914448549850395,
+   -0.1305262407473696,
+   9.575666647450138e-08
   ],
   [
-   1.1135537843804275,
-   1.9287317315894137,
-   0.49774838378879654,
-   0.25881904510250947,
-   -1.8094371445475695e-14,
-   1.0275094025134791e-14,
-   0.9659258262890714
+   1.08315957503674,
+   1.860067889252922,
+   0.37578125557714925,
+   0.13068662247282384,
+   0.0023705547468643425,
+   0.00032365128351498866,
+   0.9914208402220949
   ]
  ],
  "record_id": "ap12inap12_n06",
  "title": "6 antiprism12s in a antiprism12",
  "family": "prisms",
  "source": {
-  "hash": "1f872a7f4c7d0b33",
+  "hash": "ed7f32f014ae6996",
   "clear": 1e-07,
   "cap": 2.3846016009286
  },
- "s_tight": 2.152835575676,
+ "s_tight": 2.152714643881,
  "closed_form_conjecture": null,
  "volume_lower_bound": 1.8171205928321397,
- "found_by": "Alejandro Zarzuelo",
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
  "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
  "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
  "search": {
-  "move": "hop",
-  "seed": 39585141,
-  "var": "gentle",
-  "minDiff": 0.02015718013474981,
-  "expand": 0.01294418585713428,
-  "rh": 0.10475857036871357,
-  "focus": 0,
-  "from": "best",
-  "raw": 2.1536950457061517,
-  "host": "laptop"
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/205",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/ap12inap12/ap12inap12_n06_submission_205_91712132137d.json"
  },
- "density": 0.6013377178990914
+ "density": 0.6014391957324455
 }

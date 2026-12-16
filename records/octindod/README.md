@@ -26,11 +26,11 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 21 | [1.27941+](octindod_n21.json) | 1.279411596388 | (-7 - 2√2 + 2√10 + 5√5)/6 | 1.08910 | 0.6168 | ![](octindod_n21.png) |
 | 22 | [1.32275+](octindod_n22.json) | 1.322754823910 |  | 1.10612 | 0.5848 | ![](octindod_n22.png) |
 | 23 | [1.38189+](octindod_n23.json) | 1.381898627437 |  | 1.12264 | 0.5362 | ![](octindod_n23.png) |
-| 24 | [1.42761+](octindod_n24.json) | 1.427618876377 |  | 1.13868 | 0.5074 | ![](octindod_n24.png) |
+| 24 | [1.42761+](octindod_n24.json) | 1.427613684054 |  | 1.13868 | 0.5074 | ![](octindod_n24.png) |
 | 25 | [1.45180+](octindod_n25.json) | 1.451802722654 |  | 1.15428 | 0.5026 | ![](octindod_n25.png) |
 | 26 | [1.45644+](octindod_n26.json) | 1.456449078030 |  | 1.16946 | 0.5177 | ![](octindod_n26.png) |
-| 27 | [1.48374+](octindod_n27.json) | 1.483740277670 |  | 1.18427 | 0.5085 | ![](octindod_n27.png) |
-| 28 | [1.50499+](octindod_n28.json) | 1.504995616944 |  | 1.19871 | 0.5053 | ![](octindod_n28.png) |
+| 27 | [1.48372+](octindod_n27.json) | 1.483723931341 |  | 1.18427 | 0.5085 | ![](octindod_n27.png) |
+| 28 | [1.50498+](octindod_n28.json) | 1.504988250968 |  | 1.19871 | 0.5053 | ![](octindod_n28.png) |
 | 29 | [1.51706+](octindod_n29.json) | 1.517064537383 |  | 1.21282 | 0.5109 | ![](octindod_n29.png) |
 | 30 | [1.52865+](octindod_n30.json) | 1.528656518989 |  | 1.22660 | 0.5166 | ![](octindod_n30.png) |
 | 31 | [1.54201+](octindod_n31.json) | 1.542016938316 |  | 1.24008 | 0.5201 | ![](octindod_n31.png) |
@@ -44,7 +44,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 39 | [1.66334+](octindod_n39.json) | 1.663347871095 |  | 1.33870 | 0.5213 | ![](octindod_n39.png) |
 | 40 | [1.67524+](octindod_n40.json) | 1.675245818647 |  | 1.35005 | 0.5234 | ![](octindod_n40.png) |
 | 41 | [1.67524+](octindod_n41.json) | 1.675245822499 |  | 1.36121 | 0.5365 | ![](octindod_n41.png) |
-| 42 | [1.68030+](octindod_n42.json) | 1.680300431406 |  | 1.37218 | 0.5446 | ![](octindod_n42.png) |
+| 42 | [1.67811+](octindod_n42.json) | 1.678119319041 |  | 1.37218 | 0.5467 | ![](octindod_n42.png) |
 | 43 | [1.68696+](octindod_n43.json) | 1.686964876132 |  | 1.38299 | 0.5510 | ![](octindod_n43.png) |
 | 44 | [1.70794+](octindod_n44.json) | 1.707948864351 |  | 1.39363 | 0.5433 | ![](octindod_n44.png) |
 | 45 | [1.71938+](octindod_n45.json) | 1.719387303115 |  | 1.40411 | 0.5446 | ![](octindod_n45.png) |

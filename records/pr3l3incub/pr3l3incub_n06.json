@@ -3,96 +3,95 @@
  "piece": "prism3_l3",
  "container": "cube",
  "n": 6,
- "s": 2.94506,
- "s_plus": "2.94506+",
- "s_full": 2.9450670738898,
+ "s": 2.83142,
+ "s_plus": "2.83142+",
+ "s_full": 2.8314269941466,
  "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
  "clearance": {
   "min_pair_gap_target": 1e-07,
   "wall_gap_target": 1e-07,
-  "min_pair_gap": 1.0000020105787682e-07,
-  "min_wall_gap": 1.0000004624366454e-07
+  "min_pair_gap": 1.0000020086558055e-07,
+  "min_wall_gap": 1.0000001138266157e-07
  },
  "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
  "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
- "date": "2026-10-13",
+ "date": "2026-12-16",
  "pieces": [
   [
-   0.8525668529267953,
-   0.2871982334454728,
-   -0.08383803477086137,
-   0.15024970416757505,
-   -0.10890033884382709,
-   0.2848408244087996,
-   0.9404421552372965
+   -0.0918845582532504,
+   0.20067674282195738,
+   -0.9217834442159448,
+   0.07705036635373358,
+   -0.5787178035414635,
+   -0.4063074006976497,
+   -0.7028963231140273
   ],
   [
-   0.28719823344547446,
-   0.08383803477086157,
-   0.8525668529267965,
-   0.6333161724849232,
-   0.4573756869199501,
-   0.5919668071611726,
-   -0.19822564390854658
+   0.09188485319825708,
+   0.18119301814339028,
+   0.49393000850194774,
+   0.40630741185433916,
+   0.7028963255418545,
+   -0.07705034422047878,
+   0.5787177957065892
   ],
   [
-   0.0838380347708612,
-   -0.8525668529267816,
-   0.28719823344546663,
-   0.742216511328745,
-   -0.30712598275238423,
-   -0.3484753480761165,
-   0.48306646831735145
+   0.044188854069711916,
+   1.0521060428149216,
+   -0.031784500933355206,
+   0.12656211080014573,
+   -0.8722914157205206,
+   -0.309189028109864,
+   0.35706002725953434
   ],
   [
-   -0.8525668529267892,
-   -0.2871982334454707,
-   0.08383803477086131,
-   0.2848408244087988,
-   0.9404421552372974,
-   -0.15024970416757027,
-   0.10890033884382848
+   -0.09188456545603513,
+   -0.200676727888546,
+   0.9217834290408926,
+   0.6412314382650999,
+   0.6472512462553218,
+   0.28472060730376625,
+   0.2980306067805434
   ],
   [
-   -0.28719823344547396,
-   -0.08383803477086121,
-   -0.8525668529267945,
-   0.591966807161174,
-   -0.19822564390854774,
-   -0.6333161724849218,
-   -0.4573756869199497
+   0.09188484599576456,
+   -0.18119293429125188,
+   -0.4939299933242663,
+   0.7043380198362303,
+   0.4181757361902201,
+   -0.5702008888685112,
+   0.06251362898204912
   ],
   [
-   -0.0838380347708612,
-   0.8525668529267969,
-   -0.2871982334454749,
-   0.34847534807612374,
-   -0.48306646831734623,
-   0.7422165113287496,
-   -0.3071259827523733
+   0.04418885007949255,
+   -1.0521060033231182,
+   0.03178449846129268,
+   0.8722914174802513,
+   0.1265621087171554,
+   -0.3570600284815519,
+   -0.3091890225866928
   ]
  ],
  "record_id": "pr3l3incub_n06",
  "title": "6 triangular prisms of height 3 in a cube",
  "family": "prisms",
  "source": {
-  "hash": "8ea7ed5c12cff4ca",
+  "hash": "25de7c90d1217184",
   "clear": 1e-07,
-  "cap": 3.0000002000001
+  "cap": 2.9928320694611
  },
- "s_tight": 2.945066675922,
+ "s_tight": 2.831426794147,
  "closed_form_conjecture": null,
  "volume_lower_bound": 1.982703228250094,
- "found_by": "Alejandro Zarzuelo",
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/210)",
  "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
  "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
  "search": {
-  "move": "symfresh",
-  "seed": 1685990278,
-  "var": "base",
-  "sym": "C6i+0",
-  "raw": 2.945066705886398,
-  "host": "laptop"
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/210",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr3l3incub/pr3l3incub_n06_submission_210_ba3732f6578c.json"
  },
- "density": 0.3051318697542427
+ "density": 0.3433658001883489
 }
