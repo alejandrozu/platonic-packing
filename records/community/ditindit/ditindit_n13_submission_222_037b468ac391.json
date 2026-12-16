@@ -1,0 +1,167 @@
+{
+ "problem": "min/deltoidal_icositetrahedron_in_deltoidal_icositetrahedron",
+ "piece": "deltoidal_icositetrahedron",
+ "container": "deltoidal_icositetrahedron",
+ "n": 13,
+ "s_full": 2.8841368797787,
+ "pieces": [
+  [
+   1.708309120109383,
+   -0.08327144429022222,
+   -1.7874311510335816,
+   0.6470056635618291,
+   -0.47711311941596235,
+   -0.41254845238651905,
+   -0.4284279601444973
+  ],
+  [
+   -1.8841500160854936,
+   0.03082350574848265,
+   -1.8462957379778526,
+   0.023303137909374213,
+   -0.3720147419389563,
+   0.021021061509365738,
+   -0.927696130484917
+  ],
+  [
+   -1.8135311688371016,
+   -0.11592784255209482,
+   1.8162715401052114,
+   0.45293955713194844,
+   0.4541110295431663,
+   0.750268939920464,
+   -0.16039154660699348
+  ],
+  [
+   -0.0009673204145371701,
+   0.022000510870213565,
+   0.018531816923580184,
+   0.02626623780557848,
+   -0.5232663870579369,
+   -0.8104908643985352,
+   0.2619292493277322
+  ],
+  [
+   0.10200946579454603,
+   1.8112755798653672,
+   -1.7984500002313828,
+   0.16986036048440092,
+   -0.43422598008684643,
+   0.8571819179669572,
+   -0.21871080372084015
+  ],
+  [
+   0.01740792950884607,
+   -1.8627639512818222,
+   1.885299305460238,
+   0.6437310231031624,
+   0.26632210623438757,
+   0.26624086305310607,
+   -0.6661821886437469
+  ],
+  [
+   -0.022755664718078678,
+   1.8585841930921285,
+   1.7681444320757285,
+   0.03877967786659909,
+   0.36747782565301573,
+   0.9280042846655054,
+   -0.04758394561570381
+  ],
+  [
+   -0.18798498386547327,
+   -1.8147556955631003,
+   -1.8263381968968846,
+   0.4556315704216078,
+   0.7370693503576221,
+   0.46240189085035166,
+   0.18791789732899838
+  ],
+  [
+   1.8841367960642388,
+   1.8841367984801285,
+   1.8315743640375922e-10,
+   3.936907058588704e-13,
+   0.3826834323644227,
+   0.9238795325115631,
+   2.9307224763425352e-12
+  ],
+  [
+   1.8842963372121917,
+   -2.6899408215223307e-05,
+   1.8837247301651006,
+   0.14646346463629134,
+   -0.8535512373840495,
+   0.35355249871884664,
+   -0.35355249869934724
+  ],
+  [
+   -1.798377634916981,
+   1.8250007233703773,
+   -0.09156294902478072,
+   0.32018321259174143,
+   0.9020312567738177,
+   -0.026694377283951406,
+   0.2882875862726332
+  ],
+  [
+   -1.8461907423196486,
+   -1.8767280651346827,
+   0.026883534711249876,
+   0.928179642919084,
+   -0.009640781413394518,
+   -0.04047346616478948,
+   -0.36979927574421867
+  ],
+  [
+   1.8033935809410386,
+   -1.8023329540242283,
+   0.03607051630569575,
+   0.4171464031422187,
+   -0.29413343339953146,
+   -0.5763841033218279,
+   -0.6381659401284322
+  ]
+ ],
+ "s": 2.88413,
+ "s_plus": "2.88413+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "ditindit_n13_submission_222_037b468ac391",
+ "title": "13 deltoidal icositetrahedra in a deltoidal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5418707997666083,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "8c63cd0e1f32e9e30eb3b136067d117b11595db6b9b7ec2c9fb78f0f3ba6bd10",
+  "method": "99 native records in 23 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 99 discovered / 99 certified / 99 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 5 | 20,36,44,70,72 | 0.0142% | 0.233% |\n| dhcindhc | 1 | 8 | 0.0662% | 0.0662% |\n| ditindit | 5 | 13,18,21,24,35 | 0.0755% | 0.128% |\n| idoinido | 2 | 13,21 | 0.0858% | 0.157% |\n| kthinkth | 4 | 13,16,53,56 | 0.0576% | 0.107% |\n| ktiinkti | 1 | 21 | 0.0259% | 0.0259% |\n| ktoinkto | 5 | 13,28,46,47,50 | 0.018% | 0.328% |\n| kttinktt | 10 | 12,19,26,30,33,35,36,49,57,72 | 0.322% | 0.559% |\n| phcinphc | 3 | 3,4,13 | 0.108% | 0.143% |\n| pitinpit | 2 | 9,15 | 0.171% | 0.264% |\n| rcoinrco | 8 | 21,22,23,25,26,28,47,54 | 0.0551% | 0.741% |\n| rdoinrdo | 5 | 14,28,31,65,66 | 0.128% | 1.71% |\n| ridinrid | 4 | 14,17,21,23 | 0.1",
+  "archive": "https://github.com/user-attachments/files/35926386/rec1206-archimedean-catalan-batch.zip",
+  "archive_sha256": "123bf30339f0f089e79379e8aafbf9fd21dd2a3174e0bff82e268607fa20dfac"
+ },
+ "previous_record": {
+  "s_full": 2.8878473293585,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "ditindit_n13"
+}

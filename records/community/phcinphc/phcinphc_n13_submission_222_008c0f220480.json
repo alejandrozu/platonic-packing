@@ -1,0 +1,167 @@
+{
+ "problem": "min/pentagonal_hexecontahedron_in_pentagonal_hexecontahedron",
+ "piece": "pentagonal_hexecontahedron",
+ "container": "pentagonal_hexecontahedron",
+ "n": 13,
+ "s_full": 2.8919607051677,
+ "pieces": [
+  [
+   3.479963793212177,
+   0.08157303334455594,
+   -2.160986832532251,
+   0.72781680583933,
+   -0.12130392833620891,
+   -0.43790505221418313,
+   -0.5136216694740717
+  ],
+  [
+   -0.024389698236428344,
+   -2.2351982525608687,
+   -3.4382288949819504,
+   0.8387511255901572,
+   0.02064150053399868,
+   0.4570129857897988,
+   -0.2953127301631993
+  ],
+  [
+   -0.0735056929569554,
+   2.2761351612660947,
+   3.418508387611601,
+   0.7859956927971997,
+   0.18172035879950188,
+   0.4184835517210687,
+   -0.4172049844392441
+  ],
+  [
+   -0.06922552769905205,
+   2.1092114788735734,
+   -3.5124875311211694,
+   0.8380564021888496,
+   0.1722578294717041,
+   0.28615650219720756,
+   -0.4313967584326964
+  ],
+  [
+   -2.250303280303832,
+   -3.4628861354313147,
+   -0.07342755426730023,
+   0.1385304643071742,
+   -0.10418527137872582,
+   -0.8409171633761972,
+   -0.5126529664655325
+  ],
+  [
+   0.002178686779204538,
+   -0.0030329720365073346,
+   0.000578644527074615,
+   0.35316498226314413,
+   0.22388680084069768,
+   0.7069743878494293,
+   0.5703826878835959
+  ],
+  [
+   -3.5036509698343847,
+   0.1562357513090541,
+   -2.106271093681056,
+   0.06770510384489539,
+   0.7773867099389689,
+   -0.41811780572183244,
+   0.4650413128550812
+  ],
+  [
+   -0.0286201468814182,
+   -2.0723781565495436,
+   3.543963392783091,
+   0.25931747166036573,
+   -0.3672239831800263,
+   -0.30608380838837834,
+   0.8391744141187444
+  ],
+  [
+   3.5061840392348986,
+   -0.06982172736885012,
+   2.144151174496795,
+   0.5046837732367127,
+   -0.5549496322925768,
+   -0.600843047678109,
+   -0.2762477632611166
+  ],
+  [
+   -3.4989080805399015,
+   -0.05933021200881468,
+   2.151519343987884,
+   0.8714632293436216,
+   0.23745664775831563,
+   -0.3709963064211807,
+   -0.2157033169870387
+  ],
+  [
+   -2.139555224057412,
+   3.5405188503354545,
+   -0.0098095230236087,
+   0.44726635744674587,
+   0.6690532944416173,
+   -0.5234715875293504,
+   0.27981778310650673
+  ],
+  [
+   2.1899193202102754,
+   3.4800374294176373,
+   -0.10984043582361011,
+   0.043872276690205256,
+   0.32528075514757443,
+   0.01678072309457599,
+   -0.9444501368526901
+  ],
+  [
+   2.164832230998933,
+   -3.4966459556064367,
+   -0.11619884550396038,
+   0.8861065987150157,
+   0.15756967881490722,
+   0.009887899944243606,
+   -0.4357626893924787
+  ]
+ ],
+ "s": 2.89196,
+ "s_plus": "2.89196+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "phcinphc_n13_submission_222_008c0f220480",
+ "title": "13 pentagonal hexecontahedra in a pentagonal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5374848029954183,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "1843d317a514b7c2308b1f14ba25804aa32bb171595e6413d04e05e7c8518cbd",
+  "method": "99 native records in 23 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 99 discovered / 99 certified / 99 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 5 | 20,36,44,70,72 | 0.0142% | 0.233% |\n| dhcindhc | 1 | 8 | 0.0662% | 0.0662% |\n| ditindit | 5 | 13,18,21,24,35 | 0.0755% | 0.128% |\n| idoinido | 2 | 13,21 | 0.0858% | 0.157% |\n| kthinkth | 4 | 13,16,53,56 | 0.0576% | 0.107% |\n| ktiinkti | 1 | 21 | 0.0259% | 0.0259% |\n| ktoinkto | 5 | 13,28,46,47,50 | 0.018% | 0.328% |\n| kttinktt | 10 | 12,19,26,30,33,35,36,49,57,72 | 0.322% | 0.559% |\n| phcinphc | 3 | 3,4,13 | 0.108% | 0.143% |\n| pitinpit | 2 | 9,15 | 0.171% | 0.264% |\n| rcoinrco | 8 | 21,22,23,25,26,28,47,54 | 0.0551% | 0.741% |\n| rdoinrdo | 5 | 14,28,31,65,66 | 0.128% | 1.71% |\n| ridinrid | 4 | 14,17,21,23 | 0.1",
+  "archive": "https://github.com/user-attachments/files/35926386/rec1206-archimedean-catalan-batch.zip",
+  "archive_sha256": "123bf30339f0f089e79379e8aafbf9fd21dd2a3174e0bff82e268607fa20dfac"
+ },
+ "previous_record": {
+  "s_full": 2.8923942854907,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "phcinphc_n13"
+}

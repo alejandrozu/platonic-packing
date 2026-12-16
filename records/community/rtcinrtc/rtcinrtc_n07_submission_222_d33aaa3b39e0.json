@@ -1,0 +1,113 @@
+{
+ "problem": "min/rhombic_triacontahedron_in_rhombic_triacontahedron",
+ "piece": "rhombic_triacontahedron",
+ "container": "rhombic_triacontahedron",
+ "n": 7,
+ "s_full": 2.5165036663629,
+ "pieces": [
+  [
+   1.3689933880810048,
+   -0.013906655620768413,
+   2.2112187368434846,
+   0.8091630336179282,
+   0.500091215000454,
+   0.3084831112966402,
+   0.0014600514874390234
+  ],
+  [
+   1.0741575935523555,
+   2.0794328799220927,
+   -0.00021466626549361924,
+   0.30901609272742536,
+   0.8090173389132478,
+   0.49999999977289245,
+   -5.569464662934086e-07
+  ],
+  [
+   1.0427908627673972,
+   -2.0905928217279364,
+   -0.011628456536328127,
+   0.5034654420262296,
+   0.3133574076138096,
+   0.805189212947008,
+   0.00012301489415331024
+  ],
+  [
+   -2.0045420860925893,
+   -1.4074375046610863,
+   -0.013911283550139925,
+   0.020677216414773714,
+   -0.43105028629019426,
+   -0.2066468102703548,
+   -0.8781031825563361
+  ],
+  [
+   -1.33453429679204,
+   1.2638876483278145,
+   1.4525085120069428,
+   0.8090167004102358,
+   -0.5000004756489158,
+   0.30901699436697755,
+   7.69606630118087e-07
+  ],
+  [
+   1.371690132107695,
+   -1.0978245919852833e-05,
+   -2.2194349866042726,
+   0.8090170484836015,
+   0.30901699416724965,
+   -1.4144409967629717e-07,
+   0.49999991257869253
+  ],
+  [
+   -1.3129935352831867,
+   1.2405186433200324,
+   -1.4747350459211535,
+   0.808745187134479,
+   -0.30885622335212387,
+   -0.00025166232933321965,
+   0.5005387020496535
+  ]
+ ],
+ "s": 2.5165,
+ "s_plus": "2.51650+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "rtcinrtc_n07_submission_222_d33aaa3b39e0",
+ "title": "7 rhombic triacontahedra in a rhombic triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.43924349408903923,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "bff2fd7d0a6bfd2133f51dc7cac7ef8f778f18fc2f6cb9b082c84c344e7f078c",
+  "method": "99 native records in 23 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 99 discovered / 99 certified / 99 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 5 | 20,36,44,70,72 | 0.0142% | 0.233% |\n| dhcindhc | 1 | 8 | 0.0662% | 0.0662% |\n| ditindit | 5 | 13,18,21,24,35 | 0.0755% | 0.128% |\n| idoinido | 2 | 13,21 | 0.0858% | 0.157% |\n| kthinkth | 4 | 13,16,53,56 | 0.0576% | 0.107% |\n| ktiinkti | 1 | 21 | 0.0259% | 0.0259% |\n| ktoinkto | 5 | 13,28,46,47,50 | 0.018% | 0.328% |\n| kttinktt | 10 | 12,19,26,30,33,35,36,49,57,72 | 0.322% | 0.559% |\n| phcinphc | 3 | 3,4,13 | 0.108% | 0.143% |\n| pitinpit | 2 | 9,15 | 0.171% | 0.264% |\n| rcoinrco | 8 | 21,22,23,25,26,28,47,54 | 0.0551% | 0.741% |\n| rdoinrdo | 5 | 14,28,31,65,66 | 0.128% | 1.71% |\n| ridinrid | 4 | 14,17,21,23 | 0.1",
+  "archive": "https://github.com/user-attachments/files/35926386/rec1206-archimedean-catalan-batch.zip",
+  "archive_sha256": "123bf30339f0f089e79379e8aafbf9fd21dd2a3174e0bff82e268607fa20dfac"
+ },
+ "previous_record": {
+  "s_full": 2.517595520080793,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "rtcinrtc_n07"
+}

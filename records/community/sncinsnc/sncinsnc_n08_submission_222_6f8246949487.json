@@ -1,0 +1,122 @@
+{
+ "problem": "min/snub_cube_in_snub_cube",
+ "piece": "snub_cube",
+ "container": "snub_cube",
+ "n": 8,
+ "s_full": 2.5798917373962,
+ "pieces": [
+  [
+   0.7193863752860301,
+   -0.9617478849621469,
+   1.6492414197169467,
+   0.3144300099816817,
+   -0.04538353101774993,
+   -0.28296180819463373,
+   -0.9049898999649134
+  ],
+  [
+   -1.477353650490299,
+   -1.1845718261460332,
+   0.5578340503157155,
+   0.1918073520064528,
+   0.10059972853754202,
+   0.619543284070788,
+   -0.7544903932438296
+  ],
+  [
+   -1.527879107442746,
+   1.0019375160647515,
+   -0.6548581538369589,
+   0.18615231500072088,
+   -0.747347952618632,
+   0.3711629725003279,
+   -0.518706469191712
+  ],
+  [
+   1.6428449351941816,
+   -1.0234504493340586,
+   -0.6314733197316394,
+   0.8584104018389056,
+   0.43023535623407927,
+   -0.007265963556422217,
+   0.27924241446187986
+  ],
+  [
+   -0.5531882709640225,
+   -1.0935038911414932,
+   -1.5809899709828608,
+   0.5311373964628316,
+   -0.10416513544338418,
+   -0.8407166573303321,
+   -0.015433493579208764
+  ],
+  [
+   -0.7098599946808208,
+   0.9593123021938526,
+   1.6026537820605185,
+   0.666043850385667,
+   0.6402809351987433,
+   0.34400207259235216,
+   0.16759620352688215
+  ],
+  [
+   1.5213788898624216,
+   1.164418450768308,
+   0.5304106165983826,
+   0.8220620963538032,
+   0.10456313704201046,
+   -0.559017156377711,
+   -0.027933474286274764
+  ],
+  [
+   0.5767087801020567,
+   1.0814983718894646,
+   -1.6003838930908607,
+   0.06874252074108514,
+   0.19628397795811411,
+   -0.0696174993280414,
+   0.9756538677350746
+  ]
+ ],
+ "s": 2.57989,
+ "s_plus": "2.57989+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "sncinsnc_n08_submission_222_6f8246949487",
+ "title": "8 snub cubes in a snub cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.0,
+ "density": 0.46589231011773286,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "f679fdbf4de8596c6d07cc24f7b2cbb6b9a4d81d986a572303a1670964817bfb",
+  "method": "99 native records in 23 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 99 discovered / 99 certified / 99 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 5 | 20,36,44,70,72 | 0.0142% | 0.233% |\n| dhcindhc | 1 | 8 | 0.0662% | 0.0662% |\n| ditindit | 5 | 13,18,21,24,35 | 0.0755% | 0.128% |\n| idoinido | 2 | 13,21 | 0.0858% | 0.157% |\n| kthinkth | 4 | 13,16,53,56 | 0.0576% | 0.107% |\n| ktiinkti | 1 | 21 | 0.0259% | 0.0259% |\n| ktoinkto | 5 | 13,28,46,47,50 | 0.018% | 0.328% |\n| kttinktt | 10 | 12,19,26,30,33,35,36,49,57,72 | 0.322% | 0.559% |\n| phcinphc | 3 | 3,4,13 | 0.108% | 0.143% |\n| pitinpit | 2 | 9,15 | 0.171% | 0.264% |\n| rcoinrco | 8 | 21,22,23,25,26,28,47,54 | 0.0551% | 0.741% |\n| rdoinrdo | 5 | 14,28,31,65,66 | 0.128% | 1.71% |\n| ridinrid | 4 | 14,17,21,23 | 0.1",
+  "archive": "https://github.com/user-attachments/files/35926386/rec1206-archimedean-catalan-batch.zip",
+  "archive_sha256": "123bf30339f0f089e79379e8aafbf9fd21dd2a3174e0bff82e268607fa20dfac"
+ },
+ "previous_record": {
+  "s_full": 2.5825640462514,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "sncinsnc_n08"
+}
