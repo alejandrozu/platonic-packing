@@ -1,6 +1,6 @@
 # Which records are optimal?
 
-_13 November 2026; updated 30 November 2026._ A record gives an upper bound: its packing fits in a container of scale s. It is **optimal**
+_13 November 2026; updated 16 December 2026._ A record gives an upper bound: its packing fits in a container of scale s. It is **optimal**
 when no packing of the same n pieces fits in a smaller container. This file tracks which low-n records are
 proven optimal in Lean, which are proven elsewhere with computer assistance, and which have strong numerical
 evidence.
@@ -388,6 +388,68 @@ radicals:
 - `octinoct_n02`: the polynomial of s0² has Galois group S₁₀.
 - `cubindod_n02`, `dodindod_n02`, `icoinico_n02`: over ℚ(√5) the Galois group contains an alternating group, by
   Jordan's theorem (`review/150/galois_q5.py`).
+
+### Hirotaka Nakano: two prisms or antiprisms in a cube, 21 cases (#232, external Lean proofs, 14 Dec 2026)
+
+These Lean proofs are external. They are by Hirotaka Nakano (konoha-ily2), in
+[packing-optimality-certificates v1.4.0](https://github.com/konoha-ily2/packing-optimality-certificates/tree/866435cc55ffbd5b1911cb8c1fe75e9faf2f47c3)
+(commit `866435cc55`, [doi:10.5281/zenodo.25184983](https://doi.org/10.5281/zenodo.25184983)), with the paper
+*Two prisms or antiprisms in a cube: the open cases of the centre argument, and twelve more*, submitted to the journal
+in [#232](https://github.com/alejandrozu/platonic-packing/issues/232). The paper is a
+[preprint of the Journal](https://polyhedrainpolyhedra.wiki/journal/articles/nakano-two-prisms-2026/) for Volume 1,
+Issue 1 (Q4 2026). It passed the editor's initial review ([review/232/REPORT.md](../review/232/REPORT.md)), and goes to
+independent reviewers when the issue closes. The proofs, code and text are AI-produced (the paper's Appendix E), and
+so is the editor's review. The Lean theorems stand on their own: the kernel checked them.
+
+Nine of the 21 are the cases that Paper II left open in its Section 9 (the centre argument seemed exact, or one piece
+already needs the record's side); the other twelve had not been proved in the catalogue. Each is the full statement
+`IsMinEdge K cube n s` of `PackLean.NS5L` (for `pr3l3incub_n02`: s is a root of P16 in the interval, and the only
+one). The lower bounds use the centre lemma in the box form of Paper II, facet by facet, with trees of rotation boxes
+checked in the kernel (`decide +kernel`) and separate lemmas near the optimal rotations; for `ap6incub_n02` and
+`ap8incub_n02` the width of one piece suffices. The upper bounds are exact placements with the records' sides.
+
+| Record | Pieces | s\* | Lean theorem (`PackLean.NS5L.`…) |
+|---|---|---|---|
+| `pr5incub_n02` | 2 pentagonal prisms (height 1) | 2 | `Pr5Main.lean`: `pr5incub_n02_holds` |
+| `pr8l15incub_n02` | 2 octagonal prisms (height 3/2) | 3 | `Pr8l15Main.lean`: `pr8l15incub_n02_holds` |
+| `pr8l2incub_n02` | 2 octagonal prisms (height 2) | 4 | `Pr8l2Main.lean`: `pr8l2incub_n02_holds` |
+| `pr12l3incub_n02` | 2 dodecagonal prisms (height 3) | 6 | `Pr12l3Main.lean`: `pr12l3incub_n02_holds` |
+| `pr6l15incub_n02` | 2 hexagonal prisms (height 3/2) | 3 | `Pr6l15Main.lean`: `pr6l15incub_n02_holds` |
+| `ap4incub_n02` | 2 square antiprisms | 2^(3/4) | `Ap4Main.lean`: `ap4incub_n02_holds` |
+| `ap5incub_n02` | 2 pentagonal antiprisms | √(2 + 2√5/5) | `Ap5Main.lean`: `ap5incub_n02_holds` |
+| `pr3l3incub_n02` | 2 triangular prisms (height 3) | the root of P16 in [2.67509, 2.67510] ≈ 2.6750939013 | `Pr3Main.lean`: `pr3l3incub_n02_holds` |
+| `pr3incub_n02` | 2 triangular prisms (height 1) | √6/2 | `Pr3l1Main.lean`: `pr3incub_n02_holds` |
+| `pr8l3incub_n02` | 2 octagonal prisms (height 3) | (4 + 3√2)/2 | `Pr8l3Main.lean`: `pr8l3incub_n02_holds` |
+| `pr6l3incub_n02` | 2 hexagonal prisms (height 3) | (√2 + 2√6)/2 | `Pr6l3Main.lean`: `pr6l3incub_n02_holds` |
+| `ap12incub_n02` | 2 dodecagonal antiprisms | 2R₁₂ cos(π/24) ≈ 3.8306487878 | `Ap12Main.lean`: `ap12incub_n02_holds` |
+| `ap6incub_n02` | 2 hexagonal antiprisms | (√2 + √6)/2 | `Ap6Main.lean`: `ap6incub_n02_holds` |
+| `ap8incub_n02` | 2 octagonal antiprisms | 2R₈ cos(π/16) ≈ 2.5629154477 | `Ap8Main.lean`: `ap8incub_n02_holds` |
+| `pr6l2incub_n02` | 2 hexagonal prisms (height 2) | (√2 + 2√6)/2 | `Pr6l2Main.lean`: `pr6l2incub_n02_holds` |
+| `pr5l2incub_n02` | 2 pentagonal prisms (height 2) | (√(650 + 290√5) − 15 − 5√5)/4 | `Pr5l2Main.lean`: `pr5l2incub_n02_holds` |
+| `pr5l15incub_n02` | 2 pentagonal prisms (height 3/2) | (√(650 + 290√5) − 15 − 5√5)/4 | `Pr5l15Main.lean`: `pr5l15incub_n02_holds` |
+| `pr5l3incub_n02` | 2 pentagonal prisms (height 3) | 3 | `Pr5l3Main.lean`: `pr5l3incub_n02_holds` |
+| `pr5l3incub_n03` | 3 pentagonal prisms (height 3) | 3 | `PlateauMain.lean`: `pr5l3incub_n03_holds` |
+| `ap12incub_n03` | 3 dodecagonal antiprisms | 2R₁₂ cos(π/24) | `PlateauMain.lean`: `ap12incub_n03_holds` |
+| `ap12incub_n04` | 4 dodecagonal antiprisms | 2R₁₂ cos(π/24) | `PlateauMain.lean`: `ap12incub_n04_holds` |
+
+R_m = 1/(2 sin(π/m)) is the circumradius of the regular m-gon with edge 1. `NS5L/All.lean` also states the two
+antiprism values in closed form: 2 · antiH 4 = 2^(3/4) and 2 · antiH 5 = √(2 + 2√5/5). No catalogue record
+is below a proved value, and each is above it by at most 2.2 × 10⁻⁷ relative, because its coordinates are rounded.
+
+**What was checked here** (16 December 2026; details in the [report](../review/232/REPORT.md)). All submitted code
+ran on GitHub-hosted runners with a read-only token.
+
+- **The Lean build.** From a fresh checkout of `866435cc` (source SHA-256 sums checked first), the pinned Lean
+  v4.36.0-rc2 compiled all 765 modules of the import closure of `PackLean.NS5L.All` in 20 shards. None failed, and
+  modules compiled in more than one shard gave identical `.olean` files. A file written for the review restates each
+  of the 21 claims as written in the statement files and proves it by the main theorem. It compiled, and
+  `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound` ([printouts](../review/232/lean_results/)).
+- **P16,** with independent exact computer algebra: the Lean polynomial is the one of #209, it is irreducible over Q,
+  it has exactly one root in [2.67509, 2.67510], and that root is its largest real root.
+- **The definitions** of the prism and the antiprism were read; `NS5L/AntiVert.lean` and `NS5L/HullEq.lean`, which are
+  in the build, prove that each piece is the convex hull of its unit-edge vertices. `cube`, `Fits` and `IsMinEdge` are
+  those of `Formal/Spec.lean`, read for #150.
+- **Not checked:** the arguments of the manuscript line by line, and the author's Python (no Lean theorem uses it).
 
 ## 2. Proven elsewhere, not in Lean (39 records)
 
