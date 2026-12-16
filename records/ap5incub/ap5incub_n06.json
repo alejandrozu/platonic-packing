@@ -3,99 +3,95 @@
  "piece": "antiprism5",
  "container": "cube",
  "n": 6,
- "s": 2.48924,
- "s_plus": "2.48924+",
- "s_full": 2.4892401034528,
+ "s": 2.48857,
+ "s_plus": "2.48857+",
+ "s_full": 2.488577197531,
  "measure": "edge length of the container divided by the edge length of the pieces",
  "clearance": {
   "min_pair_gap_target": 1e-07,
   "wall_gap_target": 1e-07,
-  "min_pair_gap": 1.0000020103896132e-07,
-  "min_wall_gap": 1.0000000472132342e-07
+  "min_pair_gap": 1.0000020122784373e-07,
+  "min_wall_gap": 1.0000001848808893e-07
  },
  "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
  "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
- "date": "2026-10-13",
+ "date": "2026-12-16",
  "pieces": [
   [
-   0.7984303325145548,
-   -0.4048802477763933,
-   -0.4270568501706655,
-   0.33071089734723347,
-   0.6359310389512726,
-   -0.3191605693654793,
-   -0.6199665692893817
+   0.7931804684718092,
+   -0.40716421147590165,
+   -0.42428147909593295,
+   0.3291536503855273,
+   0.6407902647757422,
+   -0.31690369024349363,
+   -0.6169422680580186
   ],
   [
-   0.3955121892069959,
-   -0.4356131007764678,
-   0.8162296192654939,
-   0.002122206626655225,
-   0.8102683890921399,
-   -0.5860547459773503,
-   -0.0006845396160232966
+   0.39410012248272125,
+   -0.42677923524975697,
+   0.8189274337114849,
+   1.4867671805920776e-05,
+   -0.7988787009395713,
+   0.601492161639675,
+   -2.1215238894597615e-05
   ],
   [
-   -0.4243381113321978,
-   -0.8023143701063115,
-   -0.40483947604377335,
-   0.13389764136988944,
-   0.142494941019443,
-   0.6857459768416201,
-   -0.7010842093964023
+   -0.42841686956426633,
+   -0.8167124763394252,
+   -0.3936202148098772,
+   0.12316790519177007,
+   0.1208878156637596,
+   -0.6962971112328834,
+   0.696696588224356
   ],
   [
-   0.4286228027970288,
-   0.8090068845872056,
-   0.39988551510259224,
-   0.12378964967434847,
-   -0.1288228294824542,
-   0.6910386219990345,
-   0.7003901942084227
+   0.4297629088290856,
+   0.8160337987388874,
+   0.3952576517160543,
+   0.10383632974828473,
+   -0.10518104376765909,
+   0.69799086927888,
+   0.7006880269133081
   ],
   [
-   -0.3949673930760832,
-   0.42382104379263347,
-   -0.8192945475503751,
-   0.5680155609760461,
-   -1.3279702484949777e-16,
-   9.403648296603907e-18,
-   -0.823017814199102
+   -0.3975495602511306,
+   0.42385607442573003,
+   -0.8136485327107975,
+   0.5648067795234394,
+   -0.0011035332468445661,
+   0.0036983779693618274,
+   -0.8252141576700741
   ],
   [
-   -0.8121336685485526,
-   0.3985745261755212,
-   0.4233239308083624,
-   0.09720258703925519,
-   0.7005577391935981,
-   0.09104664848138296,
-   0.7010570725191625
+   -0.8136777700015237,
+   0.39660648947885313,
+   0.4285135708781005,
+   0.10344853961805729,
+   0.7001143801229858,
+   0.09908682766058158,
+   0.6995141563828862
   ]
  ],
  "record_id": "ap5incub_n06",
  "title": "6 antiprism5s in a cube",
  "family": "prisms",
  "source": {
-  "hash": "ab2cef13ee613290",
+  "hash": "2faef3b26548dc43",
   "clear": 1e-07,
-  "cap": 2.8244884223141
+  "cap": 2.823505847003
  },
- "s_tight": 2.489239768662,
+ "s_tight": 2.488576997531,
  "closed_form_conjecture": null,
  "volume_lower_bound": 2.115839112112348,
- "found_by": "Alejandro Zarzuelo",
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
  "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
  "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
  "search": {
-  "move": "hop",
-  "seed": 1652961443,
-  "var": "gentle",
-  "minDiff": 0.035179978503488266,
-  "expand": 0.022518325539505477,
-  "rh": 0.12559479043742217,
-  "focus": 0,
-  "from": "best",
-  "raw": 2.489878142616447
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/205",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/ap5incub/ap5incub_n06_submission_205_a73f8ba5e6cf.json"
  },
- "density": 0.6141119599298425
+ "density": 0.6146028511598959
 }

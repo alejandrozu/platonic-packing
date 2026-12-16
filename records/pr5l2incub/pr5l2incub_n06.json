@@ -3,102 +3,95 @@
  "piece": "prism5_l2",
  "container": "cube",
  "n": 6,
- "s": 3.53884,
- "s_plus": "3.53884+",
- "s_full": 3.5388421159279,
+ "s": 3.45816,
+ "s_plus": "3.45816+",
+ "s_full": 3.4581618597918,
  "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
  "clearance": {
   "min_pair_gap_target": 1e-07,
   "wall_gap_target": 1e-07,
-  "min_pair_gap": 1.0000020183349275e-07,
-  "min_wall_gap": 1.0000000050247593e-07
+  "min_pair_gap": 1.0000020185259389e-07,
+  "min_wall_gap": 1.0000003491938969e-07
  },
  "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
  "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
- "date": "2026-10-14",
+ "date": "2026-12-16",
  "pieces": [
   [
-   0.9187701303652461,
-   0.7694209394938984,
-   -0.9020172579830679,
-   0.5720614028176745,
-   -0.5720614028176741,
-   -0.4156269377774673,
-   -0.415626937777467
+   1.040889869655437,
+   -6.122753320617118e-09,
+   -0.7290808140598597,
+   7.482367575495371e-13,
+   -0.9510565162951536,
+   0.30901699437494734,
+   -2.3020985264354944e-12
   ],
   [
-   0.9187701303652329,
-   -0.7694209202472349,
-   0.8194343090154443,
-   0.5720614028176864,
-   0.5720614028176866,
-   0.41562693777745063,
-   -0.4156269377774504
+   0.7290808140590063,
+   -0.9200638355164334,
+   1.0408898696519233,
+   0.7071067811874169,
+   -3.671399540980005e-12,
+   0.7071067811856782,
+   -4.6538217021439486e-12
   ],
   [
-   -0.9187701303652465,
-   -0.9604039371851919,
-   -0.769420939493898,
-   6.112774541139149e-17,
-   -0.5877852522924731,
-   -0.8090169943749475,
-   -1.487030988723155e-16
+   -0.7290808140589349,
+   0.9200638232708778,
+   -1.0408898696356501,
+   0.6724985119633292,
+   -0.21850801222765834,
+   0.6724985119619991,
+   -0.21850801222912306
   ],
   [
-   -0.7694209298705666,
-   0.7397209765616648,
-   -1.0812299977283624,
-   0.5720614028176848,
-   -0.4156269377774537,
-   -0.5720614028176841,
-   0.4156269377774529
+   -0.7290808140589348,
+   -0.9200638355163839,
+   -1.0408898696356506,
+   0.21850801222063257,
+   0.6724985119662155,
+   -0.21850801222022956,
+   -0.6724985119642852
   ],
   [
-   -0.769420929870567,
-   -0.9604039371851916,
-   1.0812299784816992,
-   0.41562693777745324,
-   0.5720614028176844,
-   -0.4156269377774536,
-   -0.5720614028176843
+   0.7290808140590063,
+   0.9200638232709273,
+   1.0408898696519235,
+   0.2185080122291077,
+   -0.6724985119619935,
+   0.21850801222763128,
+   -0.6724985119633485
   ],
   [
-   0.7694209298705619,
-   -1.0812299784816986,
-   -0.960403956431855,
-   0.6984011233337103,
-   0.1106158710412374,
-   0.6984011233337101,
-   0.11061587104123785
+   -1.0408898696553603,
+   -6.1227524086684766e-09,
+   0.7290808140761029,
+   2.3383633473313975e-12,
+   0.3090169943749474,
+   0.9510565162951536,
+   7.601081452931585e-13
   ]
  ],
  "record_id": "pr5l2incub_n06",
  "title": "6 pentagonal prisms of height 2 in a cube",
  "family": "prisms",
  "source": {
-  "hash": "eabc0ff2b0c257da",
+  "hash": "74ec91295d6879b8",
   "clear": 1e-07,
   "cap": 3.5388421159279
  },
- "s_tight": 3.538841768588,
- "closed_form_conjecture": "\u221a(2\u221a5 + 5)/2 + 2",
+ "s_tight": 3.458161659792,
+ "closed_form_conjecture": null,
  "volume_lower_bound": 2.743321703929492,
- "found_by": "Alejandro Zarzuelo",
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/213)",
  "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
  "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
  "search": {
-  "move": "monotone",
-  "from_n": 7,
-  "removed": 1
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/213",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr5l2incub/pr5l2incub_n06_submission_213_0e8dfb7c9b64.json"
  },
- "density": 0.4658505974216756,
- "closed_form_source": {
-  "name": "konoha-ily2 (Hirotaka Nakano)",
-  "work": "zerogap-packing (method); values from the issue",
-  "doi": "https://doi.org/10.5281/zenodo.23630728",
-  "issue": "https://github.com/alejandrozu/platonic-packing/issues/151",
-  "digits": 117,
-  "via": "issue table",
-  "exact_touching_check": false
- }
+ "density": 0.49922263523170013
 }

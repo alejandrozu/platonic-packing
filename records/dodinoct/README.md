@@ -25,12 +25,12 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 20 | [8.65621+](dodinoct_n20.json) | 8.656213964765 |  | 6.87618 | 0.5013 | ![](dodinoct_n20.png) |
 | 21 | [8.85905+](dodinoct_n21.json) | 8.859056007920 |  | 6.98892 | 0.4910 | ![](dodinoct_n21.png) |
 | 22 | [8.97977+](dodinoct_n22.json) | 8.979771604522 |  | 7.09814 | 0.4939 | ![](dodinoct_n22.png) |
-| 23 | [9.14997+](dodinoct_n23.json) | 9.149970242467 |  | 7.20410 | 0.4881 | ![](dodinoct_n23.png) |
+| 23 | [9.14986+](dodinoct_n23.json) | 9.149867571229 |  | 7.20410 | 0.4881 | ![](dodinoct_n23.png) |
 | 24 | [9.27968+](dodinoct_n24.json) | 9.279687382035 |  | 7.30703 | 0.4882 | ![](dodinoct_n24.png) |
 | 25 | [9.36475+](dodinoct_n25.json) | 9.364755356209 |  | 7.40714 | 0.4948 | ![](dodinoct_n25.png) |
-| 26 | [9.50870+](dodinoct_n26.json) | 9.508705787084 |  | 7.50461 | 0.4916 | ![](dodinoct_n26.png) |
-| 27 | [9.60874+](dodinoct_n27.json) | 9.608749623080 |  | 7.59962 | 0.4947 | ![](dodinoct_n27.png) |
-| 28 | [9.72164+](dodinoct_n28.json) | 9.721645894504 |  | 7.69231 | 0.4954 | ![](dodinoct_n28.png) |
+| 26 | [9.50866+](dodinoct_n26.json) | 9.508663188886 |  | 7.50461 | 0.4916 | ![](dodinoct_n26.png) |
+| 27 | [9.60873+](dodinoct_n27.json) | 9.608732896867 |  | 7.59962 | 0.4947 | ![](dodinoct_n27.png) |
+| 28 | [9.72161+](dodinoct_n28.json) | 9.721614075056 |  | 7.69231 | 0.4954 | ![](dodinoct_n28.png) |
 | 29 | [9.84228+](dodinoct_n29.json) | 9.842288360631 |  | 7.78281 | 0.4944 | ![](dodinoct_n29.png) |
 | 30 | [9.94502+](dodinoct_n30.json) | 9.945020124044 |  | 7.87126 | 0.4958 | ![](dodinoct_n30.png) |
 | 31 | [10.07527+](dodinoct_n31.json) | 10.075273290541 |  | 7.95777 | 0.4927 | ![](dodinoct_n31.png) |
@@ -68,7 +68,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 63 | [12.36291+](dodinoct_n63.json) | 12.362914975485 |  | 10.07977 | 0.5420 | ![](dodinoct_n63.png) |
 | 64 | [12.36291+](dodinoct_n64.json) | 12.362914975485 |  | 10.13283 | 0.5506 | ![](dodinoct_n64.png) |
 | 65 | [12.36291+](dodinoct_n65.json) | 12.362914975485 |  | 10.18533 | 0.5592 | ![](dodinoct_n65.png) |
-| 66 | [12.53928+](dodinoct_n66.json) | 12.539288710114 |  | 10.23730 | 0.5442 | ![](dodinoct_n66.png) |
+| 66 | [12.50514+](dodinoct_n66.json) | 12.505140366342 |  | 10.23730 | 0.5486 | ![](dodinoct_n66.png) |
 | 67 | [12.58535+](dodinoct_n67.json) | 12.585353607884 | 11·(√2 + √10)/4 | 10.28874 | 0.5464 | ![](dodinoct_n67.png) |
 | 68 | [12.58535+](dodinoct_n68.json) | 12.585353607884 | 11·(√2 + √10)/4 | 10.33968 | 0.5545 | ![](dodinoct_n68.png) |
 | 69 | [12.58535+](dodinoct_n69.json) | 12.585353607884 | 11·(√2 + √10)/4 | 10.39011 | 0.5627 | ![](dodinoct_n69.png) |

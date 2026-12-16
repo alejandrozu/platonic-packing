@@ -23,14 +23,14 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 18 | [5.16281+](icoinoct_n18.json) | 5.162810738770 | 7√2/4 + 17√10/20 | 4.36741 | 0.6054 | ![](icoinoct_n18.png) |
 | 19 | [5.16281+](icoinoct_n19.json) | 5.162810738770 | 7√2/4 + 17√10/20 | 4.44684 | 0.6390 | ![](icoinoct_n19.png) |
 | 20 | [5.68052+](icoinoct_n20.json) | 5.680522001439 |  | 4.52352 | 0.5050 | ![](icoinoct_n20.png) |
-| 21 | [5.77287+](icoinoct_n21.json) | 5.772873250231 |  | 4.59769 | 0.5052 | ![](icoinoct_n21.png) |
+| 21 | [5.77051+](icoinoct_n21.json) | 5.770516955975 |  | 4.59769 | 0.5058 | ![](icoinoct_n21.png) |
 | 22 | [5.87620+](icoinoct_n22.json) | 5.876204919332 |  | 4.66954 | 0.5018 | ![](icoinoct_n22.png) |
 | 23 | [5.92745+](icoinoct_n23.json) | 5.927451578545 |  | 4.73925 | 0.5111 | ![](icoinoct_n23.png) |
-| 24 | [6.03686+](icoinoct_n24.json) | 6.036864435340 |  | 4.80696 | 0.5049 | ![](icoinoct_n24.png) |
+| 24 | [6.03683+](icoinoct_n24.json) | 6.036834880141 |  | 4.80696 | 0.5049 | ![](icoinoct_n24.png) |
 | 25 | [6.11574+](icoinoct_n25.json) | 6.115742734778 |  | 4.87282 | 0.5058 | ![](icoinoct_n25.png) |
-| 26 | [6.18575+](icoinoct_n26.json) | 6.185755050934 |  | 4.93694 | 0.5084 | ![](icoinoct_n26.png) |
-| 27 | [6.26450+](icoinoct_n27.json) | 6.264505768928 |  | 4.99944 | 0.5083 | ![](icoinoct_n27.png) |
-| 28 | [6.31589+](icoinoct_n28.json) | 6.315891658916 |  | 5.06041 | 0.5143 | ![](icoinoct_n28.png) |
+| 26 | [6.18567+](icoinoct_n26.json) | 6.185677094580 |  | 4.93694 | 0.5084 | ![](icoinoct_n26.png) |
+| 27 | [6.26448+](icoinoct_n27.json) | 6.264483248237 |  | 4.99944 | 0.5083 | ![](icoinoct_n27.png) |
+| 28 | [6.31587+](icoinoct_n28.json) | 6.315873810310 |  | 5.06041 | 0.5143 | ![](icoinoct_n28.png) |
 | 29 | [6.38541+](icoinoct_n29.json) | 6.385413479312 |  | 5.11995 | 0.5155 | ![](icoinoct_n29.png) |
 | 30 | [6.46260+](icoinoct_n30.json) | 6.462608802094 |  | 5.17814 | 0.5144 | ![](icoinoct_n30.png) |
 | 31 | [6.52898+](icoinoct_n31.json) | 6.528984522083 |  | 5.23505 | 0.5155 | ![](icoinoct_n31.png) |
@@ -50,13 +50,13 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 45 | [7.21442+](icoinoct_n45.json) | 7.214426371692 |  | 5.92749 | 0.5546 | ![](icoinoct_n45.png) |
 | 46 | [7.27992+](icoinoct_n46.json) | 7.279920140079 |  | 5.97108 | 0.5518 | ![](icoinoct_n46.png) |
 | 47 | [7.35686+](icoinoct_n47.json) | 7.356861782013 |  | 6.01404 | 0.5463 | ![](icoinoct_n47.png) |
-| 48 | [7.44869+](icoinoct_n48.json) | 7.448695665942 |  | 6.05639 | 0.5375 | ![](icoinoct_n48.png) |
+| 48 | [7.44528+](icoinoct_n48.json) | 7.445284978844 |  | 6.05639 | 0.5383 | ![](icoinoct_n48.png) |
 | 49 | [7.51054+](icoinoct_n49.json) | 7.510547213668 |  | 6.09816 | 0.5353 | ![](icoinoct_n49.png) |
-| 50 | [7.59248+](icoinoct_n50.json) | 7.592481596302 |  | 6.13936 | 0.5287 | ![](icoinoct_n50.png) |
-| 51 | [7.61036+](icoinoct_n51.json) | 7.610365099509 |  | 6.18002 | 0.5355 | ![](icoinoct_n51.png) |
+| 50 | [7.58065+](icoinoct_n50.json) | 7.580657790929 |  | 6.13936 | 0.5312 | ![](icoinoct_n50.png) |
+| 51 | [7.58065+](icoinoct_n51.json) | 7.580657791039 |  | 6.18002 | 0.5418 | ![](icoinoct_n51.png) |
 | 52 | [7.67550+](icoinoct_n52.json) | 7.675503682829 |  | 6.22016 | 0.5322 | ![](icoinoct_n52.png) |
 | 53 | [7.68920+](icoinoct_n53.json) | 7.689209003795 |  | 6.25977 | 0.5395 | ![](icoinoct_n53.png) |
-| 54 | [7.73239+](icoinoct_n54.json) | 7.732398470247 |  | 6.29890 | 0.5406 | ![](icoinoct_n54.png) |
+| 54 | [7.73016+](icoinoct_n54.json) | 7.730161709280 |  | 6.29890 | 0.5410 | ![](icoinoct_n54.png) |
 | 55 | [7.76165+](icoinoct_n55.json) | 7.761650387492 |  | 6.33754 | 0.5444 | ![](icoinoct_n55.png) |
 | 56 | [7.79321+](icoinoct_n56.json) | 7.793212615713 |  | 6.37572 | 0.5476 | ![](icoinoct_n56.png) |
 | 57 | [7.81410+](icoinoct_n57.json) | 7.814107525498 |  | 6.41345 | 0.5529 | ![](icoinoct_n57.png) |

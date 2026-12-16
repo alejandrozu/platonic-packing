@@ -3,66 +3,68 @@
  "piece": "truncated_tetrahedron",
  "container": "truncated_tetrahedron",
  "n": 3,
- "s": 2.0,
- "s_plus": "2.00000+",
- "s_full": 2.0000002245367,
+ "s": 1.99976,
+ "s_plus": "1.99976+",
+ "s_full": 1.9997694489038,
  "measure": "edge length of the container divided by the edge length of the pieces",
  "clearance": {
   "min_pair_gap_target": 1e-07,
   "wall_gap_target": 1e-07,
-  "min_pair_gap": 1.0000020151032336e-07,
-  "min_wall_gap": 1.0000000871812631e-07
+  "min_pair_gap": 1.0000020123837537e-07,
+  "min_wall_gap": 1.0000001648968748e-07
  },
  "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
  "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
- "date": "2026-10-12",
+ "date": "2026-12-16",
  "pieces": [
   [
-   1.0606602367318563,
-   0.3535534122439533,
-   0.3535534122439545,
-   0.5000000000000012,
-   0.4999999999999999,
-   -0.4999999999999999,
-   0.499999999999999
+   0.5224982493142154,
+   0.881561859161227,
+   0.3523578307036962,
+   0.5016525244153036,
+   0.49553855902053334,
+   0.4994231565152802,
+   0.5033515590597895
   ],
   [
-   -0.4647897946571836,
-   -0.4707203786346358,
-   0.8322568879279464,
-   0.0156961855021008,
-   -0.9996303763301968,
-   0.01569618550210079,
-   0.015696185502100498
+   -1.008188962276242,
+   -0.328361757130726,
+   0.3805879625034833,
+   0.01882920502375637,
+   0.018829191375524152,
+   0.9994680492018423,
+   0.01882926485503815
   ],
   [
-   -0.28006871545598006,
-   0.28006871545597944,
-   -1.0606602367318572,
-   5.330056506494752e-16,
-   -2.5495741411804974e-16,
-   1.0,
-   -4.3252768899831677e-16
+   0.3533481686097685,
+   -0.35576851627777434,
+   -1.0567379826601526,
+   8.78948700489571e-05,
+   0.0006806600661783927,
+   -0.9999996905383642,
+   -0.00038457709491638637
   ]
  ],
  "record_id": "tteintte_n03",
  "title": "3 truncated tetrahedra in a truncated tetrahedron",
  "family": "archimedean",
  "source": {
-  "hash": "47bfcabdb70fd5c1",
+  "hash": "30bc56b79e6a22a7",
   "clear": 1e-07,
   "cap": 2.0000002449492
  },
- "s_tight": 2.0,
- "closed_form_conjecture": "2",
+ "s_tight": 1.999769307887,
+ "closed_form_conjecture": null,
  "volume_lower_bound": 1.4422495703074083,
- "found_by": "Alejandro Zarzuelo",
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
  "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
  "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
  "search": {
-  "move": "monotone",
-  "from_n": 4,
-  "removed": 3
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/tteintte/tteintte_n03_submission_222_7cdfccc844e0.json"
  },
- "density": 0.3749998736981347
+ "density": 0.3751297148963748
 }
