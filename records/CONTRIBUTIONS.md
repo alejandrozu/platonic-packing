@@ -10679,3 +10679,9 @@ Exactly certified, maintainer-accepted coordinate records.
 | 2026-12-16 | [tetincub_n34](community/tetincub/tetincub_n34_submission_229_fc70bf115127.json) | 1.92534686 | 1.9990512372682 | nondoli11 | [#229](https://github.com/alejandrozu/platonic-packing/issues/229) |
 | 2026-12-16 | [tetincub_n35](community/tetincub/tetincub_n35_submission_229_e3e2d6c71b8b.json) | 1.93977667 | 2.0255911038697 | nondoli11 | [#229](https://github.com/alejandrozu/platonic-packing/issues/229) |
 | 2026-12-16 | [tetincub_n36](community/tetincub/tetincub_n36_submission_229_21d65ee0829f.json) | 1.95814947 | 2.0495858068666 | nondoli11 | [#229](https://github.com/alejandrozu/platonic-packing/issues/229) |
+| 2026-12-16 | [tetincub_n37](community/tetincub/tetincub_n37_submission_230_ca3f0d087cfd.json) | 1.98388611 | 2.0495858094303 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-16 | [tetincub_n38](community/tetincub/tetincub_n38_submission_230_1c81b9b36bea.json) | 1.99819909 | 2.0582327134275 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-16 | [tetincub_n39](community/tetincub/tetincub_n39_submission_230_7d1fdf516eed.json) | 2.01709282 | 2.10476167705638 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-16 | [tetincub_n40](community/tetincub/tetincub_n40_submission_230_1daef02cd83b.json) | 2.03795705 | 2.1097358006635 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-16 | [tetincub_n41](community/tetincub/tetincub_n41_submission_230_80ebbed1702e.json) | 2.05175467 | 2.1097358006635 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-16 | [tetincub_n42](community/tetincub/tetincub_n42_submission_230_26b60bb4194c.json) | 2.07112995 | 2.1247405326534 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
