@@ -1,0 +1,86 @@
+{
+ "problem": "min/prism6_l2_in_cube",
+ "piece": "prism6_l2",
+ "container": "cube",
+ "n": 4,
+ "s_full": 3.5797080801222,
+ "pieces": [
+  [
+   -0.7898539341539693,
+   -0.7917181270486567,
+   0.8949269951029796,
+   0.1620748708504855,
+   -0.6882817273764026,
+   -0.1620748708479158,
+   0.6882817273749068
+  ],
+  [
+   -0.8949269951195061,
+   0.7917181155785509,
+   -0.7898539341551333,
+   1.2199111487704177e-12,
+   0.22920848049311254,
+   0.9733773535839215,
+   -1.9468507751596588e-12
+  ],
+  [
+   0.789853934153182,
+   -0.7917181270515254,
+   -0.8949269950462732,
+   0.16207487080795477,
+   0.6882817273864488,
+   -0.16207487080515898,
+   -0.6882817273849439
+  ],
+  [
+   0.894926995026469,
+   0.7917181155868015,
+   0.7898539341520356,
+   0.2881883100218873,
+   -1.3727291122922707e-13,
+   -2.175901564311807e-12,
+   0.9575737558886672
+  ]
+ ],
+ "s": 3.5797,
+ "s_plus": "3.57970+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.001735e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr6l2incub_n04_submission_201_dc0a69c4dda9",
+ "title": "4 prism6 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/201",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.7494592739972052,
+ "density": 0.45310519063610544,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/201",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "f67e99faa55646b1a1583cc376c090adbb3c2877bf4b1f21da00ffdc85334ccc",
+  "method": "30 native records for pr6l2incub (hexagonal prism, base edge 1, height 2, in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 30 discovered / 30 certified / 30 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container edge.\n- Local step: a quadratic penalty method with the container edge s as a variable (separating-plane non-overlap between each pair of prisms, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; the n+1 packing with one prism deleted (the most central or the outermost) and the rest re-optimised; and rescaled packings of the same prism with another height (1, 1.5, 2, 3) as starting points.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 4 | 3.7250025969 | 3.5797080801 | 3.901% |\n| 7 | 3.8519445376 | 3.8470545380 | 0.127% |\n| 10 | 4.6626071323 | 4.6410165194 | 0.463% |\n| 13 | 5.1091481567 | 5.0637875209 | 0.888% |\n| 17 | 5.4317186963 | 5.4282036215 | 0.065% |\n| 22 | 5.6632122250 | 5.6615955142 | 0.029% |\n| 23 | 5.7170982409 | 5.6873854419 | 0.520% |\n| 28 | 6.2958278022 | 6.0333214608 | 4.170% |\n| 37 | 6.8955874182 | 6.8807664567 | 0.215% |\n| 45 | 6.9711506908 | 6.9638175901 | 0.105% |\n| 46 | 7.0000007268 | 6.9884132039 | 0.166% |\n| 47 | 7.0000007268 | 6.9884132040 | 0.166% |\n| 48 | 7.0000007268 | 6.9884132039 | 0.166% |\n| 53 | 7.5000007768 | 7.4919589550 | 0.107% |\n| 54 | 7.70388",
+  "archive": "https://github.com/user-attachments/files/35898440/pr6l2incub-batch.zip",
+  "archive_sha256": "bb90faf6f8dcc49f57b11d64de4b137925dddcb50c65c08b4eb9065d4183f972"
+ },
+ "previous_record": {
+  "s_full": 3.725002596942192,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "pr6l2incub_n04"
+}
