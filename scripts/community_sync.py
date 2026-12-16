@@ -7,9 +7,10 @@ session, look also for contributions of others ... assign credit when they have 
 1. GitHub: open issues labelled `submission` that the submission workflow has already certified as better than the
    record (labels `certified` + `new-record`) get the `accepted` label; the workflow then re-checks them exactly,
    writes the immutable community record with the submitter's credit (records/community, docs/community_records.json)
-   and closes the issue. Other open contributions (new categories, other constructions, pull requests by other
+   and closes the issue. For an issue accepted preliminarily (label `preliminary`, 16 Dec 2026) this is the reviewers'
+   confirmation, which the weekly review does every Sunday (docs/WEEKLY_REVIEW.md). Other open contributions (new categories, other constructions, pull requests by other
    people) are only listed: they need a human decision.
-2. Archive: every community packing (docs/community_records.json) that is smaller than the search archive's best is
+2. Archive: every confirmed community packing (docs/community_records.json) that is smaller than the search archive's best is
    re-legalized here (as engine.harvest does) and becomes the archive's best with src move 'community' and its
    credit as lineage, so the search continues from it and every packing derived from it keeps the credit.
 Contributor data is only parsed as numbers; nothing from an issue or archive is executed.
@@ -79,7 +80,9 @@ def archive_pass():
     entries = []
     for kind, fn in (('community', 'community_records.json'), ('literature', 'external_records.json')):
         reg = os.path.join(ROOT, 'docs', fn)
-        if os.path.exists(reg): entries += [(kind, e) for e in json.load(open(reg)).get('entries', []) if e.get('file')]
+        # 16 Dec 2026 (#228): a preliminary acceptance enters the archive only when the reviewers confirm it
+        if os.path.exists(reg): entries += [(kind, e) for e in json.load(open(reg)).get('entries', [])
+                                            if e.get('file') and (e.get('review') or {}).get('status') != 'preliminary']
     for kind, e in entries:
         fn = os.path.join(ROOT, e.get('file', ''))
         p, n = e.get('problem'), e.get('n')

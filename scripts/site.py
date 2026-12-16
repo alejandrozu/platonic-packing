@@ -21,6 +21,8 @@ EXTERNAL_PATH = os.path.join(ROOT, 'docs', 'external_records.json')
 EXTERNAL = json.loads(Path(EXTERNAL_PATH).read_text(encoding='utf-8')) if os.path.exists(EXTERNAL_PATH) else {'entries': []}
 COMMUNITY_PATH = Path(ROOT, 'docs', 'community_records.json')
 COMMUNITY = json.loads(COMMUNITY_PATH.read_text(encoding='utf-8')) if COMMUNITY_PATH.exists() else {'entries': []}
+# 16 Dec 2026 (#228): witnesses accepted automatically, shown marked as preliminary until the weekly review confirms them
+PRELIM = {e['file'] for e in COMMUNITY['entries'] if (e.get('review') or {}).get('status') == 'preliminary'}
 # 28 Nov 2026 (#151, part 2): closed forms for rows shown from a community or published file with the record's scale,
 # each bound to that file by SHA-256 and checked against its own tight scale (docs/closed_forms_shown.json)
 ALG_PATH = Path(ROOT, 'docs', 'algebraic_values.json')           # 28 Nov: values with no radical form (#151 part 4)
@@ -174,7 +176,7 @@ def load():
                           'alg': alg_of(dict(r, _file=f)),
                           'den': round(r['density'], 4), 'vlb': round(r['volume_lower_bound'], 5),
                           'move': (r.get('search') or {}).get('move'), 'derived': r.get('derived_from'), 'who': display_credit(r),
-                          'issue': contribution.get('issue') or src.get('issue'), 'file': os.path.relpath(f, ROOT).replace(os.sep, '/'),
+                          'issue': contribution.get('issue') or src.get('issue'), 'file': os.path.relpath(f, ROOT).replace(os.sep, '/'), **({'prelim': True} if rel in PRELIM else {}),
                           'refined_by': r.get('certificate_refined_by'), 'contribution_kind': contribution.get('kind'),
                           'source_url': public_url(src.get('url')), 'source_author': src.get('author'),
                           'source_derivation': src.get('derivation'), 'container_center': r.get('container_center', [0, 0, 0]),

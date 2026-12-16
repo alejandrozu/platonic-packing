@@ -6,9 +6,16 @@
                                                                  beats (or fills) the record of a tracked problem,
                                                                  writes immutable records/community witnesses,
                                                                  registers them in docs/community_records.json,
-                                                                 and appends records/CONTRIBUTIONS.md
+                                                                 and appends records/CONTRIBUTIONS.md; a witness of
+                                                                 the same issue that was accepted preliminarily is
+                                                                 confirmed instead
+  python3 scripts/check_submission.py auto   EVENT.json OUTDIR   the check; if every candidate is certified and none
+                                                                 is rejected, the improvements are accepted
+                                                                 preliminarily (registry review status 'preliminary')
 Acceptance also requires SUBMISSION_CAN_ACCEPT=1, set by the workflow after repository-permission checks,
-an accepted-label event, the submitter's credit and their checked publication permission.
+an accepted-label event, the submitter's credit and their checked publication permission. Preliminary acceptance
+(16 Dec 2026, Alejandro, from #228) requires SUBMISSION_AUTO=1, set by the workflow for opened or edited issues, no
+`hold` label, the credit and the permission; the reviewers confirm preliminary records every Sunday, or sooner.
 
 EVENT.json is the GitHub event payload ($GITHUB_EVENT_PATH). Writes OUTDIR/comment.md (the reply to post) and
 OUTDIR/result.json ({"labels_add": [...], "labels_remove": [...], "accepted": bool, "record": path or null}).
@@ -131,6 +138,22 @@ def authorize_accept(event, fields):
         raise Bad('The publication permission checkbox must be checked before a packing can be accepted. No record was written.')
     if not fields.get('credit', '').strip():
         raise Bad('Fill in **Credit** before this packing can be accepted. No record was written.')
+
+
+def authorize_auto(event, fields):
+    """Why this submission may not be accepted preliminarily (None if it may). The certificate conditions (every
+    candidate certified, none rejected, at least one improvement) are checked by the runner after the checks."""
+    if os.environ.get('SUBMISSION_AUTO') != '1':
+        return 'automatic acceptance is not enabled for this run'
+    if event.get('action') not in ('opened', 'edited'):
+        return 'only a new or edited submission is accepted automatically'
+    if 'hold' in {label.get('name') for label in (event.get('issue') or {}).get('labels') or []}:
+        return 'the issue has the `hold` label'
+    if not re.search(r'^\s*-\s+\[[xX]\]\s+[^\n]*\bMIT\b[^\n]*\blicen[cs]e\b', fields.get('permission', ''), re.M | re.I):
+        return 'the publication permission checkbox is not checked'
+    if not fields.get('credit', '').strip():
+        return '**Credit** is empty'
+    return None
 
 
 def run(cmd, timeout):

@@ -32,9 +32,10 @@ def body(record, permission=True):
 
 
 class SubmissionTests(unittest.TestCase):
-    def evaluate(self, record=None, mode='check', authorized=False, permission=True, current=None, raw_body=None, external=None, reference=None):
+    def evaluate(self, record=None, mode='check', authorized=False, permission=True, current=None, raw_body=None, external=None, reference=None,
+                 auto=False, labels=(), root_dir=None):
         with tempfile.TemporaryDirectory(prefix='packing-submission-') as directory:
-            root = Path(directory)
+            root = Path(root_dir or directory)
             if current:
                 target = root / 'records/cubincub/cubincub_n02.json'
                 target.parent.mkdir(parents=True)
@@ -56,7 +57,7 @@ class SubmissionTests(unittest.TestCase):
             event = {
                 'action': 'labeled' if mode == 'accept' else 'opened', 'label': {'name': 'accepted'},
                 'sender': {'login': 'example-maintainer'},
-                'issue': {'number': 123, 'html_url': 'https://example.invalid/issues/123',
+                'issue': {'number': 123, 'html_url': 'https://example.invalid/issues/123', 'labels': [{'name': x} for x in labels],
                           'user': {'login': 'example-contributor'}, 'body': raw_body or body(record or RECORD, permission)}
             }
             event_file, output = root / 'event.json', root / 'out'
@@ -70,7 +71,7 @@ class SubmissionTests(unittest.TestCase):
 
             with patch.object(submission, 'ROOT', str(root)), patch.object(submission, 'run', real_certifier), \
                     patch.object(sys, 'argv', ['check_submission.py', mode, str(event_file), str(output)]), \
-                    patch.dict(os.environ, {'SUBMISSION_CAN_ACCEPT': '1' if authorized else ''}):
+                    patch.dict(os.environ, {'SUBMISSION_CAN_ACCEPT': '1' if authorized else '', 'SUBMISSION_AUTO': '1' if auto else ''}):
                 submission.main()
             result = json.loads((output / 'result.json').read_text(encoding='utf-8'))
             comment = (output / 'comment.md').read_text(encoding='utf-8')
@@ -78,6 +79,8 @@ class SubmissionTests(unittest.TestCase):
             accepted = json.loads(accepted_file.read_text(encoding='utf-8')) if result['accepted'] else None
             cert = accepted_file.with_suffix('.certify.txt').read_text(encoding='utf-8') if accepted else None
             log = (root / 'records/CONTRIBUTIONS.md').read_text(encoding='utf-8') if accepted else None
+            registry_file = root / 'docs/community_records.json'
+            self.registry = json.loads(registry_file.read_text(encoding='utf-8')) if registry_file.exists() else None
             return result, comment, accepted, cert, log
 
     def test_existing_record_is_exactly_certified_and_compared(self):
@@ -139,6 +142,58 @@ class SubmissionTests(unittest.TestCase):
         self.assertIn('CERTIFIED', cert)
         self.assertIn('Previous contributor', log)
         self.assertIn('Accepted and recorded', comment)
+
+    def better(self):
+        previous = copy.deepcopy(RECORD)
+        previous['s_full'] += 0.01
+        previous['found_by'] = 'Previous contributor'
+        return {key: RECORD[key] for key in ('piece', 'container', 'n', 's_full', 'pieces')}, previous
+
+    def test_fully_certified_submission_is_accepted_preliminarily(self):
+        # 16 Dec 2026 (#228): no maintainer label; shown at once, marked preliminary, confirmed at the weekly review
+        submitted, previous = self.better()
+        result, comment, record, cert, log = self.evaluate(submitted, mode='auto', auto=True, current=previous)
+        self.assertTrue(result['accepted'])
+        self.assertTrue(result['preliminary'])
+        self.assertIn('preliminary', result['labels_add'])
+        self.assertEqual(self.registry['entries'][-1]['review']['status'], 'preliminary')
+        self.assertIn('CERTIFIED', cert)
+        self.assertIn('(preliminary)', log)
+        self.assertIn('Accepted preliminarily', comment)
+        self.assertIn('every Sunday', comment)
+
+    def test_hold_label_or_missing_permission_stops_preliminary_acceptance(self):
+        submitted, previous = self.better()
+        for kwargs, reason in (({'labels': ('submission', 'hold')}, '`hold` label'), ({'permission': False}, 'permission')):
+            with self.subTest(reason=reason):
+                result, comment, record, *_ = self.evaluate(submitted, mode='auto', auto=True, current=previous, **kwargs)
+                self.assertFalse(result['accepted'])
+                self.assertIsNone(record)
+                self.assertIn('Not accepted automatically', comment)
+                self.assertIn(reason, comment)
+
+    def test_without_the_workflow_flag_nothing_is_accepted_automatically(self):
+        submitted, previous = self.better()
+        result, comment, record, *_ = self.evaluate(submitted, mode='auto', auto=False, current=previous)
+        self.assertFalse(result['accepted'])
+        self.assertIsNone(record)
+
+    def test_maintainer_acceptance_confirms_the_preliminary_witness(self):
+        submitted, previous = self.better()
+        with tempfile.TemporaryDirectory(prefix='packing-submission-shared-') as shared:
+            first, *_ = self.evaluate(submitted, mode='auto', auto=True, current=previous, root_dir=shared)
+            self.assertTrue(first['preliminary'])
+            result, comment, record, cert, log = self.evaluate(submitted, mode='accept', authorized=True, root_dir=shared)
+            self.assertTrue(result['accepted'])
+            self.assertEqual(result['records'], first['records'])
+            self.assertIn('preliminary', result['labels_remove'])
+            review = self.registry['entries'][-1]['review']
+            self.assertEqual(review['status'], 'accepted')
+            self.assertEqual(review['confirmed_by'], 'example-maintainer')
+            self.assertEqual(len(self.registry['entries']), 1)
+            self.assertIn('Confirmed', comment)
+            self.assertIn('(confirmed ', log)
+            self.assertNotIn(') (preliminary) |', log)
 
     def test_authorized_equal_record_is_not_overwritten(self):
         result, comment, accepted, *_ = self.evaluate(mode='accept', authorized=True, current=RECORD)

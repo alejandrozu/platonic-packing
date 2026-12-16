@@ -376,7 +376,7 @@ if (typeof document !== 'undefined') (async () => {
       tr.innerHTML = `<td class="n">${n}</td><td class="s">${r.s}</td><td class="cf"${r.cfby ? ` title="Closed form by ${escapeHTML(r.cfby)}"` : r.alg ? ` title="${escapeHTML(algText(r.alg))}"` : ''}>${r.cf ? fmtCF(r.cf) + (r.cfby ? '<sup>†</sup>' : '') : r.alg ? `algebraic, degree ${r.alg.deg}<sup>†</sup>` : ''}</td>` +
         (p.hasref ? `<td class="mut" title="${escapeHTML(r.refsrc || '')}">${r.ref != null ? r.ref.toFixed(5) + (r.refcode && !r.external ? ' ' + r.refcode : '') : ''}</td><td>${chip(r)}</td>` : '') +
         `<td class="mut">${r.den.toFixed(3)}</td><td class="mut">${r.vlb.toFixed(3)}</td>` +
-        `<td>${r.ok ? '<span class="tick" title="Exact certificate: CERTIFIED">✓ certified</span>' : r.source_only ? `<span class="mut" title="Source linked; no coordinates or local certificate">${r.author_report ? 'author report' : 'published source'}</span>` : r.ver ? '<span class="tick" title="Floating-point check passed; exact certificate pending">✓ float-checked</span>' : '<span class="cross">pending</span>'}</td>`;
+        `<td>${r.ok ? '<span class="tick" title="Exact certificate: CERTIFIED">✓ certified</span>' + (r.prelim ? ' <span class="mut" title="Accepted automatically after the exact check; the reviewers confirm it at the weekly review on Sunday, or sooner">· preliminary</span>' : '') : r.source_only ? `<span class="mut" title="Source linked; no coordinates or local certificate">${r.author_report ? 'author report' : 'published source'}</span>` : r.ver ? '<span class="tick" title="Floating-point check passed; exact certificate pending">✓ float-checked</span>' : '<span class="cross">pending</span>'}</td>`;
       const open = () => { selectRow(r, true); $('viewer').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }) };
       tr.onclick = open; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } };
       tb.appendChild(tr);
@@ -502,6 +502,7 @@ if (typeof document !== 'undefined') (async () => {
     else if (r.external) facts.push(['Import', r.source_derivation ?
       'Derived coordinates independently certified at the displayed scale; the linked source documents the original construction or bound.' :
       'Coordinates normalized to the common canonical solids and independently certified at the displayed scale.']);
+    if (r.prelim) facts.push(['Status', 'Preliminary: accepted automatically after the exact check. The reviewers confirm preliminary results every Sunday, and sometimes sooner.']);
     const issue = r.issue ? submissionIssue(r.issue) : null;
     if (issue) facts.push(['Submitted in', `<a href="${escapeHTML(issue.href)}" target="_blank" rel="noopener">${escapeHTML(issue.pathname.slice(1))}</a>`]);
     if (r.cert.length) facts.push(['Certificate', r.cert.join(' ')]);

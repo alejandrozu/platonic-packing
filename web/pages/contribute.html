@@ -16,6 +16,10 @@ the live <a href="{{ROOT}}">tables</a> show which cases have records.</p>
 preview. Passing this check enables <b>Submit on GitHub</b>, which opens a pre-filled issue for you to review and
 submit. The repository then runs an independent exact check. A browser pass is a useful diagnostic;
 the exact certificate establishes that the submitted coordinates fit.</p>
+<p class="note"><b>Results appear within minutes, and are accepted every Sunday.</b> A submission whose every
+candidate passes the exact check is accepted at once as <i>preliminary</i> and shown on the site. Every Sunday the
+reviewers accept results, from the preliminary ones and from new submissions, and they may accept them sooner during
+the week. <a href="#after">How it works</a>.</p>
 <p class="note">The local check sends nothing anywhere. Submission needs a GitHub account and an explicit issue
 submission. This browser tool supports 3D convex solids from the library, with 1–200 pieces.
 For dimensions 4–6, use the <a href="#higher">higher-dimensional route below</a>.</p>
@@ -67,12 +71,21 @@ scale, use <a href="#other">Share another construction</a>.</p>
   <a href="{{REPO}}/blob/main/certify_general.py"><code>certify_general.py</code></a>, and reports each candidate's
   result and comparison with the current certified coordinate record. Published bounds without available coordinates
   are reported separately.</li>
-  <li>A maintainer reviews certified improvements or missing cases. Applying <code>accepted</code> reruns the checks
-  against the current archive; an edited submission or a newer competing record can change the outcome.</li>
-  <li>Eligible improvements are stored as immutable community witnesses with source credit, exact certificates and
-  float-check logs. The site is rebuilt. Batches that still contain deferred or unresolved candidates remain open
-  for review.</li>
+  <li><b>Preliminary acceptance.</b> If every candidate of the submission is certified exactly and none is rejected,
+  and the credit and the publication permission are given, its improvements are accepted at once, with no maintainer
+  in the loop. They are stored as immutable community witnesses with source credit, exact certificates and
+  float-check logs, the site is rebuilt within minutes, and they are shown marked <i>preliminary</i>. The issue gets the
+  <code>preliminary</code> label and stays open. A maintainer can stop this for an issue with the <code>hold</code>
+  label.</li>
+  <li><b>The weekly review.</b> Every Sunday the reviewers accept results: they confirm the preliminary ones, and they
+  review the submissions that were not accepted automatically (rejected, deferred or untracked candidates, other
+  constructions, new categories). They may also accept results sooner during the week. Accepting applies the
+  <code>accepted</code> label, which reruns the checks against the current archive, so an edited submission or a newer
+  competing record can change the outcome. An accepted result loses the preliminary mark, enters the search archive and
+  the record tables with its credit, and its issue is closed.</li>
 </ol>
+<p>Until it is confirmed, a preliminary result counts like any other on the site: a later submission must beat it,
+and a better one replaces it.</p>
 <p>Acceptance requires a strictly smaller <code>s_full</code> than the current certified coordinate record
 (the comparison uses a 10<sup>−12</sup> tolerance), or a case without one. Equal-scale alternatives, symmetric
 arrangements, proofs, lower bounds and reconstructions remain useful: share those through the

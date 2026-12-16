@@ -120,7 +120,46 @@ def trusted_geometry_predecessor(api, row):
     return None, None
 
 
-def write_record(api, row, fields, issue):
+def witness_path(row, issue):
+    """Content-addressing also keeps a second accepted edit of the same issue immutable."""
+    rid = f'{row["pid"]}_n{row["rec"]["n"]:02d}'
+    return f'records/community/{row["pid"]}/{rid}_submission_{issue["number"]}_{row["digest"][:12]}.json'
+
+
+def preliminary_entry(api, row, issue):
+    """The registry entry of this very witness if it was accepted preliminarily (16 Dec 2026, #228), else None."""
+    registry_path = Path(api.ROOT) / 'docs/community_records.json'
+    if not registry_path.exists(): return None
+    relative = witness_path(row, issue)
+    for entry in api.load_json(registry_path).get('entries', []):
+        if entry.get('file') == relative and (entry.get('review') or {}).get('status') == 'preliminary':
+            return entry
+    return None
+
+
+def confirm_preliminary(api, row, issue, reviewer):
+    """A maintainer's acceptance of a witness that was accepted preliminarily: the registry entry becomes accepted
+    (the witness file itself stays as it was), and the CONTRIBUTIONS.md line says so."""
+    registry_path = Path(api.ROOT) / 'docs/community_records.json'
+    registry = api.load_json(registry_path); relative = witness_path(row, issue); today = datetime.date.today().isoformat()
+    credit = ''
+    for entry in registry['entries']:
+        if entry.get('file') == relative and (entry.get('review') or {}).get('status') == 'preliminary':
+            entry['review'] = {'status': 'accepted', 'preliminary_since': entry['review'].get('since'), 'confirmed_on': today,
+                               'confirmed_by': reviewer}
+            credit = entry.get('author', '')
+    api.save_json(registry_path, registry, indent=2)
+    log = Path(api.ROOT) / 'records/CONTRIBUTIONS.md'
+    if log.exists():
+        link = f'({Path(relative).relative_to("records").as_posix()})'
+        lines = log.read_text(encoding='utf-8').split('\n')
+        lines = [l.replace(' (preliminary)', f' (confirmed {today})') if link in l else l for l in lines]
+        api.save_text(log, '\n'.join(lines))
+    row['accepted_credit'] = credit
+    return relative
+
+
+def write_record(api, row, fields, issue, review=None):
     rec, pid, obj = row['rec'], row['pid'], row['object']
     n, s = rec['n'], rec['s_full']
     rid = f'{pid}_n{n:02d}'
@@ -201,8 +240,7 @@ def write_record(api, row, fields, issue):
         if padding:
             out['s_tight'] = predecessor.get('s_tight')
             out['closed_form_conjecture'] = predecessor.get('closed_form_conjecture')
-    # Content-addressing also keeps a second accepted edit of the same issue immutable.
-    relative = f'records/community/{pid}/{rid}_submission_{issue["number"]}_{row["digest"][:12]}.json'
+    relative = witness_path(row, issue)
     filename = Path(api.ROOT) / relative
     out['case_id'], out['record_id'] = rid, filename.stem
     row['accepted_credit'] = credit
@@ -214,23 +252,27 @@ def write_record(api, row, fields, issue):
     api.save_text(filename.with_suffix('.verify.txt'), row['vout'] + '\n')
     registry_path = Path(api.ROOT) / 'docs/community_records.json'
     registry = api.load_json(registry_path) if registry_path.exists() else {'schema_version': 1, 'entries': []}
-    registry['entries'].append({'problem': pid, 'n': n, 'kind': 'coordinates', 'file': relative,
-                                'author': credit, 'url': issue['html_url']})
+    entry = {'problem': pid, 'n': n, 'kind': 'coordinates', 'file': relative, 'author': credit, 'url': issue['html_url']}
+    if review == 'preliminary':
+        # 16 Dec 2026 (#228): shown on the site at once, marked preliminary; the reviewers confirm it every Sunday or
+        # sooner, and only then does it enter the archive (scripts/community_sync.py) and the record tables
+        entry['review'] = {'status': 'preliminary', 'since': today, 'by': 'automatic acceptance after the exact check'}
+    registry['entries'].append(entry)
     registry_path.parent.mkdir(parents=True, exist_ok=True)
     api.save_json(registry_path, registry, indent=2)
     log = Path(api.ROOT) / 'records/CONTRIBUTIONS.md'
     if not log.exists():
-        api.save_text(log, '# Contributed records\n\nExactly certified, maintainer-accepted coordinate records.\n\n| date | record | s | previous | credit | issue |\n|---|---|---|---|---|---|\n')
+        api.save_text(log, '# Contributed records\n\nExactly certified coordinate records, accepted by the reviewers. A row marked (preliminary) was accepted automatically\nafter the exact check; the reviewers confirm such rows every Sunday, or sooner.\n\n| date | record | s | previous | credit | issue |\n|---|---|---|---|---|---|\n')
     previous = repr(row['current']['s_full']) if row.get('current') else 'none'
     with log.open('a', encoding='utf-8') as stream:
         stream.write(f'| {today} | [{rid}]({Path(relative).relative_to("records").as_posix()}) | {s!r} | {previous} | '
-                     f'{escaped(credit)} | [#{issue["number"]}]({issue["html_url"]}) |\n')
+                     f'{escaped(credit)} | [#{issue["number"]}]({issue["html_url"]}){" (preliminary)" if review == "preliminary" else ""} |\n')
     return relative
 
 
 def main(api):
     mode, event_path, outdir = sys.argv[1:4]
-    if mode not in ('check', 'accept'): raise SystemExit('Mode must be check or accept.')
+    if mode not in ('check', 'accept', 'auto'): raise SystemExit('Mode must be check, accept or auto.')
     directory = Path(outdir); directory.mkdir(parents=True, exist_ok=True)
     event = api.load_json(event_path); issue = event['issue']; fields = api.sections(issue.get('body') or '')
     result = {'labels_add': [], 'labels_remove': [], 'accepted': False, 'record': None, 'records': [], 'complete': False,
@@ -291,6 +333,10 @@ def main(api):
         if winners[key] is not row:
             row['status'], row['message'] = 'superseded-in-batch', f'A smaller certified witness is candidate {winners[key]["index"]}.'
             continue
+        if mode == 'accept' and preliminary_entry(api, row, issue):
+            row['accepted_file'] = confirm_preliminary(api, row, issue, (event.get('sender') or {}).get('login', 'a maintainer'))
+            row['status'], row['confirmed'] = 'accepted', True; result['records'].append(row['accepted_file'])
+            continue
         current, filename, reference = api.comparison_records(*key)
         row['current'], row['current_file'], row['reference'] = current, filename, reference
         s = row['rec']['s_full']
@@ -300,6 +346,20 @@ def main(api):
         if mode == 'accept' and row['beats']:
             row['accepted_file'] = write_record(api, row, fields, issue)
             row['status'] = 'accepted'; result['records'].append(row['accepted_file'])
+    if mode == 'auto':
+        # 16 Dec 2026 (#228): accept preliminarily only a batch whose every candidate certifies and none is rejected
+        pre = Counter(row['status'] for row in rows)
+        reason = api.authorize_auto(event, fields)
+        if not reason and (pre['rejected'] or pre['not-certified']): reason = 'some candidates were rejected'
+        if not reason and (pre['untracked'] or pre['deferred']): reason = 'some candidates are untracked or deferred'
+        if not reason and not pre['improvement']: reason = 'no candidate improves a record'
+        result['auto_reason'] = reason
+        if not reason:
+            for row in active:
+                if row.get('status') == 'improvement':
+                    row['accepted_file'] = write_record(api, row, fields, issue, review='preliminary')
+                    row['status'], row['preliminary'] = 'accepted', True; result['records'].append(row['accepted_file'])
+            result['preliminary'] = bool(result['records'])
     result['accepted'] = bool(result['records']); result['record'] = result['records'][0] if result['records'] else None
     counts = Counter(row['status'] for row in rows)
     summary = {'discovered': len(rows), 'processed': len(rows) - counts['deferred'],
@@ -315,8 +375,10 @@ def main(api):
     if counts['not-certified']: labels.append('not-certified')
     if summary['improvements']: labels.append('new-record')
     if counts['rejected'] or counts['deferred']: labels.append('needs-fix')
+    if result.get('preliminary'): labels.append('preliminary')
     result['labels_add'] = labels
     result['labels_remove'] = [label for label in ('certified', 'not-certified', 'new-record', 'needs-fix') if label not in labels]
+    if mode == 'accept' and result['accepted']: result['labels_remove'].append('preliminary')
     lines = ['### Packing submission results', '',
              f'**{summary["discovered"]} candidates found; {summary["processed"]} processed; '
              f'{summary["certified"]} exactly certified; {summary["improvements"]} certified coordinate improvements; '
@@ -355,13 +417,29 @@ def main(api):
             lines += ['<details><summary>Float check</summary>', '', '```', row['vout'][-1500:], '```', '</details>']
         if row.get('cout'):
             lines += ['<details><summary>Exact certificate</summary>', '', '```', row['cout'][-2000:], '```', '</details>']
-        if row.get('accepted_file'):
+        if row.get('confirmed'):
+            lines += [f'**Confirmed:** [this coordinate record]({api.REPO}/blob/main/{row["accepted_file"]}), accepted '
+                      f'preliminarily before and credited to {escaped(row["accepted_credit"])}, is now accepted by the reviewers.']
+        elif row.get('preliminary'):
+            lines += [f'**Accepted preliminarily** as [this immutable coordinate record]({api.REPO}/blob/main/{row["accepted_file"]}), '
+                      f'credited to {escaped(row["accepted_credit"])}. '
+                      f'It appears on [the site]({api.SITE}#{row["pid"]}_n{rec["n"]:02d}), marked preliminary, after the rebuild.']
+        elif row.get('accepted_file'):
             lines += [f'**Accepted and recorded** as [this immutable coordinate record]({api.REPO}/blob/main/{row["accepted_file"]}), '
                       f'credited to {escaped(row["accepted_credit"])}. '
                       f'It appears on [the site]({api.SITE}#{row["pid"]}_n{rec["n"]:02d}) after the rebuild.']
     if summary['untracked']: lines += ['', f'[Propose the category]({api.REPO}/issues/new?template=new-category.yml) for untracked 3D convex polyhedra. 2D packings are outside this archive.']
     if not result['accepted'] and mode == 'accept': lines += ['', '**Not recorded:** only exactly certified improvements to tracked polyhedron-in-polyhedron cases can be accepted.']
     if mode == 'check' and summary['improvements']: lines += ['', 'A maintainer can accept all eligible improvements with the `accepted` label; each candidate is checked again against the then-current archive.']
+    if mode == 'auto' and result.get('preliminary'):
+        lines += ['', f'**Preliminary acceptance.** Every candidate certified and none was rejected, so the {summary["accepted"]} improvement'
+                  f'{"s are" if summary["accepted"] != 1 else " is"} accepted preliminarily and shown on the site, marked preliminary. '
+                  'The reviewers confirm preliminary results every Sunday, and sometimes sooner during the week; this issue is '
+                  'closed then. Until then, a better submission for the same case replaces it on the site as usual.']
+    elif mode == 'auto' and summary['improvements']:
+        lines += ['', f'**Not accepted automatically:** {escaped(result.get("auto_reason") or "")}. The reviewers look at every '
+                  'open submission at the weekly review on Sundays, and a maintainer can accept eligible improvements sooner '
+                  'with the `accepted` label; each candidate is checked again against the then-current archive.']
     if not result['complete']: lines += ['', 'This batch remains open: rejected, unsupported, untracked or deferred candidates require review. Positive clearance is required; no touching or overlapping packing is accepted.']
     result['entries'] = public_entries
     api.save_json(directory / 'result.json', result, indent=2)
