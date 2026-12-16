@@ -1,0 +1,205 @@
+{
+ "problem": "min/prism12_in_cube",
+ "piece": "prism12",
+ "container": "cube",
+ "n": 13,
+ "s": 6.6527,
+ "s_plus": "6.65270+",
+ "s_full": 6.6527078469365,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.000002018969326e-07,
+  "min_wall_gap": 1.0000003758392495e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   0.45804431162419906,
+   -2.5697605935813606,
+   1.3619246411068828,
+   0.35102380626143415,
+   0.29222662173806424,
+   0.6423237973749731,
+   -0.6154721994624032
+  ],
+  [
+   1.8257368949607526,
+   0.42154272299262063,
+   -1.3455714831237087,
+   0.2405672531449388,
+   0.6404620789375995,
+   -0.29968043582476983,
+   -0.6649265813163909
+  ],
+  [
+   2.826353823308071,
+   -1.4603279972878611,
+   -1.3950888984304286,
+   0.7010574236340454,
+   0.09229565959170047,
+   0.701057423624968,
+   0.09229565953201543
+  ],
+  [
+   -0.9450483216612157,
+   2.8263537061882644,
+   1.4603284196421566,
+   0.7010573846538596,
+   -0.7010573846537689,
+   0.09229595561218411,
+   0.09229595561205099
+  ],
+  [
+   1.3533987210096297,
+   0.0,
+   1.260011015954198,
+   0.6085188881070384,
+   -0.022392744277537263,
+   -0.017182557019065788,
+   0.793037254834211
+  ],
+  [
+   1.4603283024238605,
+   2.8262469509116768,
+   -1.4603281852916803,
+   0.2705980500635343,
+   0.2705980500579523,
+   -0.6532814824418944,
+   0.6532814824447176
+  ],
+  [
+   -0.7068980912459356,
+   -1.4602707872670464,
+   -1.475097475618481,
+   1.4608217766629422e-05,
+   -0.6088022187988623,
+   0.7933220393767494,
+   -3.361193421768222e-06
+  ],
+  [
+   -0.7219010917588582,
+   -1.3943217331127569,
+   -2.666467882350913,
+   0.9798859433142153,
+   0.001935599650706333,
+   -0.026328282224055446,
+   -0.197804482012752
+  ],
+  [
+   -0.4603245864732155,
+   1.8253782046873113,
+   -1.4404265263428555,
+   0.09230499897001954,
+   0.09228182077257326,
+   0.7009696835751031,
+   -0.7011457447839666
+  ],
+  [
+   1.398375060459637,
+   0.0,
+   2.5220121715507227,
+   0.0026956313064460755,
+   0.38268180344087094,
+   -0.9238755999403456,
+   -0.0011165670462872448
+  ],
+  [
+   -2.5248691795332863,
+   -1.4017734883809667,
+   1.4017734883809667,
+   0.6446415645264534,
+   0.26701927889626775,
+   0.6618086157479065,
+   0.2741301043381471
+  ],
+  [
+   -2.8263538234610484,
+   1.3328423738109887,
+   -1.460328184994229,
+   0.09229595584736439,
+   0.701057384624153,
+   -0.09229595584628562,
+   -0.7010573846216758
+  ],
+  [
+   -1.2631701236190402,
+   -0.2815494281232951,
+   1.4290842185576915,
+   0.4811055522688339,
+   0.3343746472751621,
+   0.6265324861098578,
+   0.5139923021648399
+  ]
+ ],
+ "record_id": "pr12incub_n13",
+ "title": "13 prism12s in a cube",
+ "family": "prisms",
+ "source": {
+  "hash": "9ae4a5986b4b9008",
+  "clear": 1e-07,
+  "cap": 6.7320514441802
+ },
+ "s_tight": 6.652707646936,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.260221736126027,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/225)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/225",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr12incub/pr12incub_n13_submission_225_e6c6e299b37f.json"
+ },
+ "density": 0.49432980782164415,
+ "symmetrized": {
+  "from": "records/pr12incub/pr12incub_n13.json",
+  "from_source_hash": "9ae4a5986b4b9008",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 4,
+   "stabilizer_sum": 4,
+   "stabilizers": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

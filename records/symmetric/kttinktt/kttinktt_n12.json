@@ -1,0 +1,194 @@
+{
+ "problem": "min/triakis_tetrahedron_in_triakis_tetrahedron",
+ "piece": "triakis_tetrahedron",
+ "container": "triakis_tetrahedron",
+ "n": 12,
+ "s": 2.76224,
+ "s_plus": "2.76224+",
+ "s_full": 2.7622420973184,
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020193856596e-07,
+  "min_wall_gap": 1.0000000161269895e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   -1.5744529431563417,
+   0.7909529443032787,
+   -0.07645514572220236,
+   0.12399238887293154,
+   -0.6406241543363757,
+   0.4055406426737206,
+   0.6401276181529532
+  ],
+  [
+   1.8691398950911715,
+   1.8691398950908622,
+   -1.8691398951023543,
+   0.4999999999998517,
+   0.49999999999896616,
+   0.5000000000010408,
+   0.5000000000001413
+  ],
+  [
+   -1.869139632385469,
+   1.8691396207673907,
+   1.869138948972105,
+   0.8660253964837642,
+   -0.2886751305279708,
+   0.28867511469790136,
+   0.28867518046058555
+  ],
+  [
+   1.8691398906830397,
+   -1.8691398906830408,
+   1.8691398906830397,
+   0.5000000000000002,
+   0.5000000000000001,
+   -0.49999999999999994,
+   0.49999999999999994
+  ],
+  [
+   1.4172293746565097,
+   -0.1581653358027244,
+   -1.1069521724439453,
+   0.5147337445620268,
+   -0.21406826257755415,
+   -0.2582504459031676,
+   -0.7890061206080703
+  ],
+  [
+   -0.4549260010088162,
+   0.4549261279986557,
+   1.8691398527624634,
+   0.2886751648317625,
+   0.28867511299396054,
+   0.28867516483098976,
+   -0.8660253908270126
+  ],
+  [
+   -1.193348441175006,
+   -1.1221222116645098,
+   0.8489202113507501,
+   0.5233960328046832,
+   -0.4341440351761737,
+   0.483701932220179,
+   0.5510063432772202
+  ],
+  [
+   -1.8691398950942029,
+   -1.8691398950952063,
+   -1.8691398950989382,
+   0.5773502691896836,
+   -1.2595405595811082e-14,
+   -0.5773502691897358,
+   0.5773502691894582
+  ],
+  [
+   1.3529310267853019,
+   0.1109109591507157,
+   1.0566021991746795,
+   0.9532665444511262,
+   -0.23027384723634367,
+   0.07307803990305603,
+   -0.18142891333276956
+  ],
+  [
+   0.4352274220647338,
+   1.7282956207236164,
+   -0.20265814458407733,
+   0.2577701339622113,
+   -0.18268661330721309,
+   -0.23815826419584846,
+   0.9184012198111808
+  ],
+  [
+   0.43268162310668457,
+   -1.59369494553204,
+   -0.10371040054438932,
+   0.6847338167595188,
+   -0.5484496612709282,
+   0.47552735258837486,
+   0.06493309000838832
+  ],
+  [
+   -0.5211065650646169,
+   -0.4088412018397109,
+   -1.6021563338228513,
+   0.3924724617035693,
+   0.8194740498627876,
+   0.28598364462953973,
+   0.3043698464208093
+  ]
+ ],
+ "record_id": "kttinktt_n12",
+ "title": "12 triakis tetrahedra in a triakis tetrahedron",
+ "family": "catalan",
+ "source": {
+  "hash": "ee9b45729f3c4787",
+  "clear": 1e-07,
+  "cap": 2.7777780597871
+ },
+ "s_tight": 2.762241993086,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/kttinktt/kttinktt_n12_submission_222_448411c4dd91.json"
+ },
+ "density": 0.5693718961227927,
+ "symmetrized": {
+  "from": "records/kttinktt/kttinktt_n12.json",
+  "from_source_hash": "ee9b45729f3c4787",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 5,
+   "stabilizer_sum": 17,
+   "stabilizers": [
+    6,
+    6,
+    6,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 5,
+   "stabilizer_sum": 21,
+   "stabilizers": [
+    6,
+    6,
+    6,
+    6,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

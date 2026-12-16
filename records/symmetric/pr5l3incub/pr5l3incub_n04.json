@@ -1,0 +1,106 @@
+{
+ "problem": "min/prism5_l3_in_cube",
+ "piece": "prism5_l3",
+ "container": "cube",
+ "n": 4,
+ "s": 3.10252,
+ "s_plus": "3.10252+",
+ "s_full": 3.1025253268255,
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020145284338e-07,
+  "min_wall_gap": 1.0000001759991051e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   -0.711084674085611,
+   -0.711084674085611,
+   -0.0,
+   2.9458086271786256e-21,
+   0.07845909572784493,
+   -0.996917333733128,
+   -1.9306274559578403e-21
+  ],
+  [
+   -0.793327143375401,
+   0.7110846721019531,
+   0.02340064586124342,
+   2.456709846070872e-13,
+   -0.38268343234837254,
+   0.9238795325182113,
+   -2.8744258342435144e-13
+  ],
+  [
+   0.7933271433735606,
+   0.7933271433527413,
+   0.051262563409689654,
+   0.9238795325172828,
+   -1.59300058158112e-13,
+   -2.8669682573182575e-13,
+   0.3826834323506139
+  ],
+  [
+   0.7110846720935243,
+   -0.7933271433516903,
+   0.04538788700486686,
+   0.9969173337341988,
+   -7.029656183905738e-14,
+   -2.2791143463257597e-14,
+   0.07845909571423963
+  ]
+ ],
+ "record_id": "pr5l3incub_n04",
+ "title": "4 pentagonal prisms of height 3 in a cube",
+ "family": "prisms",
+ "source": {
+  "hash": "dfc0aebe47d7be78",
+  "clear": 1e-07,
+  "cap": 3.5490351218444
+ },
+ "s_tight": 3.102525126825,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.743321703929492,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/196)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/196",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr5l3incub/pr5l3incub_n04_submission_196_cbd5a4d0475f.json"
+ },
+ "density": 0.6913281035359692,
+ "symmetrized": {
+  "from": "records/pr5l3incub/pr5l3incub_n04.json",
+  "from_source_hash": "dfc0aebe47d7be78",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 2,
+   "stabilizer_sum": 4,
+   "stabilizers": [
+    4,
+    2,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}
