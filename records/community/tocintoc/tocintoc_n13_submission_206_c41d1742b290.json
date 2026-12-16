@@ -1,0 +1,167 @@
+{
+ "problem": "min/truncated_octahedron_in_truncated_octahedron",
+ "piece": "truncated_octahedron",
+ "container": "truncated_octahedron",
+ "n": 13,
+ "s_full": 2.9109696982168,
+ "pieces": [
+  [
+   -1.1029895280609274,
+   -2.5347298305872865,
+   -0.05035838522142563,
+   0.46096671686505897,
+   -0.7733502394452061,
+   0.12292602943218744,
+   0.4175263876460124
+  ],
+  [
+   0.011302810056577193,
+   1.3638343619146969,
+   -2.187847819787725,
+   0.3584880685886913,
+   0.4810626341236441,
+   0.1856638275449362,
+   -0.7781991967812194
+  ],
+  [
+   2.4330658836769063,
+   -6.02831351830008e-09,
+   1.6207128276530105,
+   1.0336095660025962e-09,
+   1.0,
+   -1.1676501353038696e-09,
+   1.0877991206615794e-09
+  ],
+  [
+   -0.017212187182102347,
+   -0.02983849536858703,
+   0.0074459821994148296,
+   0.23577559881470417,
+   0.6288950130480438,
+   -0.043767455071851286,
+   0.7395845722048304
+  ],
+  [
+   -2.1453978914237064,
+   -0.04169990071973502,
+   1.3670139887018695,
+   0.7917091721360816,
+   -0.1754261944727509,
+   0.5196829980603415,
+   -0.268982933613685
+  ],
+  [
+   -1.2198419363259228e-11,
+   1.35125955925995,
+   2.7025191464582594,
+   8.936635190643291e-12,
+   -4.870616863894839e-12,
+   -6.11288402842407e-12,
+   1.0
+  ],
+  [
+   2.525861142242334,
+   -0.04245519396597718,
+   -1.134675627473946,
+   0.028637756081735594,
+   0.47369451438979965,
+   0.7378445706471282,
+   -0.47997789066807034
+  ],
+  [
+   1.4206201395843858,
+   -2.2419945030177812,
+   0.06291859347166916,
+   0.24774545235006834,
+   -0.8673865562190333,
+   0.19060621797062274,
+   0.3872105662314518
+  ],
+  [
+   4.0382688598239994e-11,
+   -1.351259577748686,
+   -2.702519127587413,
+   1.3517686210055147e-11,
+   -1.6504901458648158e-10,
+   0.7071067811956103,
+   -0.7071067811774848
+  ],
+  [
+   -0.014015620572008697,
+   -1.4830445944925186,
+   2.5525470177510066,
+   0.7037635523795185,
+   0.7104056761267216,
+   0.0009846440762623857,
+   -0.006298265248425956
+  ],
+  [
+   1.247703814352285,
+   2.3878269404030816,
+   0.05672472573771799,
+   0.7498579762721757,
+   0.15373949567550976,
+   0.19753524763871091,
+   -0.6124189814422397
+  ],
+  [
+   -2.7025191364852508,
+   -0.015474892263114062,
+   -1.3357846769748565,
+   0.4999999997631841,
+   -0.500000000712537,
+   -0.4999999997578656,
+   0.4999999997664134
+  ],
+  [
+   -1.4351996120329797,
+   2.2113476267656744,
+   -0.04150806831856652,
+   0.44429395621015266,
+   0.7787717599035756,
+   0.15862419277166392,
+   -0.41346800591987337
+  ]
+ ],
+ "s": 2.91096,
+ "s_plus": "2.91096+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "tocintoc_n13_submission_206_c41d1742b290",
+ "title": "13 truncated octahedra in a truncated octahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5270238852325151,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "640bd626cca08683eaa2cf20b553b58d3124490709ecc077e0ad7432b9d29888",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.9122631011873,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "tocintoc_n13"
+}

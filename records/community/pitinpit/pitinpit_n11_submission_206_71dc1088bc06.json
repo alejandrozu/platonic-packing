@@ -1,0 +1,149 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 11,
+ "s_full": 2.8854457530279,
+ "pieces": [
+  [
+   -1.0485732897341205,
+   2.007313013620003,
+   -0.03567663679277418,
+   0.6402532503503625,
+   0.43621074134490256,
+   0.6293528063605041,
+   0.06091805707082574
+  ],
+  [
+   -2.47880982517532,
+   0.04316893722495839,
+   -0.02295150151612231,
+   0.30153260620508493,
+   -0.13786743480532612,
+   0.7363827626404732,
+   0.58975510570181
+  ],
+  [
+   1.1125530754851476,
+   -1.0936288725040315,
+   1.6407945918573494,
+   0.30699821820763035,
+   0.04558326720315925,
+   -0.9117497093098956,
+   0.2690478160880452
+  ],
+  [
+   0.3689879581058779,
+   0.009124582497056498,
+   -2.3689473691765883,
+   0.5045577601348681,
+   0.5878433153924606,
+   0.6145056011148592,
+   0.14914613449416145
+  ],
+  [
+   -1.1791356266195723,
+   -1.657680477446777,
+   1.0311677225819724,
+   0.09472914309386057,
+   -0.32046639560421186,
+   -0.6022595548416818,
+   -0.7249904187912051
+  ],
+  [
+   -1.2146844770978518,
+   -1.4956188310501082,
+   -1.3898462948300303,
+   0.6906174168310065,
+   0.4987993644178071,
+   -0.5029248620624357,
+   -0.14599096117753155
+  ],
+  [
+   1.1184184710157274,
+   1.6825188953508352,
+   -0.9346286897758443,
+   0.43256175284168846,
+   -0.22500821408957086,
+   0.8588908529425089,
+   0.1567422607417586
+  ],
+  [
+   -1.077404126676181,
+   0.5142613812037125,
+   1.9548636681295508,
+   0.047619620779943896,
+   0.8623162571956103,
+   0.4831026652517578,
+   0.14406546817185734
+  ],
+  [
+   1.0878991899777855,
+   -1.8422044444711676,
+   -0.7413794278119181,
+   0.45956931699034664,
+   -0.8452797664463597,
+   -0.24986276427219584,
+   -0.10893465173061782
+  ],
+  [
+   1.117572333614918,
+   1.4095174567795425,
+   1.4918587205553022,
+   0.3106760246676972,
+   0.22657793416171582,
+   -0.023726869506545113,
+   -0.9228108598792631
+  ],
+  [
+   2.480321850448637,
+   -0.028858454728403735,
+   -0.0017543696373963395,
+   0.25599465699625307,
+   -0.4121924113126249,
+   -0.8736404855427351,
+   -0.03628296661394616
+  ]
+ ],
+ "s": 2.88544,
+ "s_plus": "2.88544+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pitinpit_n11_submission_206_71dc1088bc06",
+ "title": "11 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4578823925706712,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "d122691dd471e87713b979469a5624888d897b0db549e97fb8aa27f5e7488e84",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.8863982957919,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "pitinpit_n11"
+}

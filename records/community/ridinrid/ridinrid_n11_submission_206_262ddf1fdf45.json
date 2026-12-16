@@ -1,0 +1,149 @@
+{
+ "problem": "min/rhombicosidodecahedron_in_rhombicosidodecahedron",
+ "piece": "rhombicosidodecahedron",
+ "container": "rhombicosidodecahedron",
+ "n": 11,
+ "s_full": 2.840465936742,
+ "pieces": [
+  [
+   2.3833735770905755,
+   1.7899291589831763,
+   -2.7198263249247434,
+   0.5791485114772946,
+   -0.485506135943784,
+   0.254321545054488,
+   0.6034826802284122
+  ],
+  [
+   0.6039830833403182,
+   1.0329634891751682,
+   3.8437538750305253,
+   0.6890161713167541,
+   0.052128197681338424,
+   -0.6914280271611313,
+   -0.21087116902640496
+  ],
+  [
+   2.757825134499296,
+   -2.356463738284207,
+   -1.7410897115835018,
+   0.655087320913529,
+   -0.1269045341140056,
+   -0.6097966608601466,
+   0.42767262433251185
+  ],
+  [
+   1.7380772408644647,
+   -2.686377439997782,
+   2.435827637923462,
+   0.48737390792004515,
+   0.09747587569227882,
+   -0.8113019071086611,
+   -0.30782193401155855
+  ],
+  [
+   -2.3828574148424413,
+   -1.7384997868843408,
+   2.7516219117297984,
+   0.38896563328154893,
+   0.009782706529472378,
+   0.06640467501352641,
+   0.9188038168810522
+  ],
+  [
+   -2.758335144719414,
+   2.373462747311917,
+   1.7499907658910574,
+   0.9597393107332682,
+   0.14218782061310417,
+   0.2265804524323652,
+   -0.08569934467702624
+  ],
+  [
+   -0.609563574426324,
+   -1.082913226171294,
+   -3.8316862631659583,
+   0.27837692308211565,
+   -0.8700952743632974,
+   0.3419983921587352,
+   -0.22017629751367884
+  ],
+  [
+   1.0696250738817916,
+   3.83442130544376,
+   0.6186889444162711,
+   0.3948967514198519,
+   -0.21541634587276398,
+   -0.4387889629220451,
+   -0.7778924087987166
+  ],
+  [
+   -1.7640780953508737,
+   2.7337372552855443,
+   -2.385741350500421,
+   0.697589786974167,
+   -0.08595409572378084,
+   -0.32181236018252674,
+   -0.6343636081707361
+  ],
+  [
+   -1.0698091015711721,
+   -3.812390670684677,
+   -0.6467090056260105,
+   0.5533636143627251,
+   0.8046944286478301,
+   0.21490081511071682,
+   0.00855724647962388
+  ],
+  [
+   -3.846000000643084,
+   -0.5837825876951123,
+   -1.068961809245612,
+   0.14582031193011294,
+   -0.37372397820290243,
+   0.1595379413781663,
+   -0.9020058037538439
+  ]
+ ],
+ "s": 2.84046,
+ "s_plus": "2.84046+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "ridinrid_n11_submission_206_262ddf1fdf45",
+ "title": "11 rhombicosidodecahedra in a rhombicosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4799808699956828,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "cb18af457aad9d8810b88f3d0833ca2cf7d2f040da517008906cd19bb8984975",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.8411366047066,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "ridinrid_n11"
+}

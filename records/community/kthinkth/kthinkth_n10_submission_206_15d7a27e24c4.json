@@ -1,0 +1,140 @@
+{
+ "problem": "min/tetrakis_hexahedron_in_tetrakis_hexahedron",
+ "piece": "tetrakis_hexahedron",
+ "container": "tetrakis_hexahedron",
+ "n": 10,
+ "s_full": 2.6920361620681,
+ "pieces": [
+  [
+   -2.421178411798652,
+   0.10340272314519293,
+   0.5416690514217298,
+   1.0,
+   -1.2815894115820623e-10,
+   -3.820601512222717e-12,
+   7.140889796616e-11
+  ],
+  [
+   2.4209058376410044,
+   0.5422141998718731,
+   0.10449301987235615,
+   1.0,
+   1.2160845494839114e-10,
+   5.85799612151169e-11,
+   -6.368228373356631e-11
+  ],
+  [
+   -1.4161575747743012,
+   -1.2171994151664898,
+   -1.9819705709026816,
+   0.9999982691739117,
+   -0.0012373123299634127,
+   0.0012408993127698566,
+   0.0006252009874138144
+  ],
+  [
+   0.21866589360789174,
+   2.5016955663996954,
+   0.3806347424846884,
+   1.0,
+   -2.19534103181872e-12,
+   2.0870914109035556e-10,
+   9.65826652645156e-11
+  ],
+  [
+   -1.7946752916603685,
+   1.7946752916200661,
+   -1.7946752917855398,
+   1.0,
+   -5.826127924883927e-11,
+   2.6972331069665022e-11,
+   -4.034181089866624e-11
+  ],
+  [
+   -0.8240242391768818,
+   -2.2800008179616915,
+   0.6681130980893278,
+   1.0,
+   -2.104822347448147e-11,
+   -5.1793096190457625e-11,
+   -1.2995003047584896e-11
+  ],
+  [
+   -0.2192889202740817,
+   0.3803232293087148,
+   2.501851322917278,
+   1.0,
+   -2.1303934134135795e-11,
+   7.67760925897863e-11,
+   1.665909108887888e-10
+  ],
+  [
+   1.7946752917215685,
+   -1.7946752916963742,
+   1.7946752916007407,
+   1.0,
+   2.8157130010985502e-11,
+   -2.1733457023941063e-11,
+   1.8417876552900716e-11
+  ],
+  [
+   0.8249782487048173,
+   0.6700211176493788,
+   -2.2795238132535767,
+   1.0,
+   2.6586959622752257e-11,
+   -9.875132599542385e-12,
+   7.965956348435638e-12
+  ],
+  [
+   1.4170321886480821,
+   -1.9834937868950904,
+   -1.2225840431096349,
+   0.9999999999886247,
+   -2.6083415801191125e-06,
+   3.755623831098778e-06,
+   -1.357478184897222e-06
+  ]
+ ],
+ "s": 2.69203,
+ "s_plus": "2.69203+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "kthinkth_n10_submission_206_15d7a27e24c4",
+ "title": "10 tetrakis hexahedra in a tetrakis hexahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.154434690031884,
+ "density": 0.5125748952546751,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "ca51e3a557081a689e4b27a7d7aaafe8024966afe7c49b9a9e2ac057b3bbdf3b",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.6923077292818465,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "kthinkth_n10"
+}

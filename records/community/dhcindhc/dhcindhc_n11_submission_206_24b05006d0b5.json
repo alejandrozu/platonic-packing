@@ -1,0 +1,149 @@
+{
+ "problem": "min/deltoidal_hexecontahedron_in_deltoidal_hexecontahedron",
+ "piece": "deltoidal_hexecontahedron",
+ "container": "deltoidal_hexecontahedron",
+ "n": 11,
+ "s_full": 2.8253540162052,
+ "pieces": [
+  [
+   -0.04195532283432905,
+   -3.439663025651637,
+   -2.1941745373228247,
+   0.6086872233988293,
+   -0.24469301469504945,
+   0.7008616442313361,
+   0.28003240576015487
+  ],
+  [
+   -3.515715498576459,
+   -2.1610948178119544,
+   0.05807320672289963,
+   0.1753085119483557,
+   -0.8306799871753666,
+   -0.5280486538763494,
+   0.020057509420700396
+  ],
+  [
+   -2.1122022789661004,
+   0.0169293564421742,
+   3.501547222415353,
+   0.15044238366185617,
+   0.03502052219342094,
+   0.23600256296063485,
+   0.9593974371966243
+  ],
+  [
+   0.08029500119804431,
+   -3.4871819836007556,
+   2.1356171387417198,
+   0.1251999920282013,
+   0.8135574845210861,
+   -0.36071793726805224,
+   0.4385564400495594
+  ],
+  [
+   3.4920112587162677,
+   -2.1315517958653154,
+   -0.10062772015049097,
+   0.27098675837115394,
+   -0.47904829426598544,
+   -0.7819645770860163,
+   -0.2925923934948265
+  ],
+  [
+   2.2062905317138397,
+   0.041851476798539775,
+   3.490365689972857,
+   0.05316107693644722,
+   0.23417734228188236,
+   0.5889910197032758,
+   -0.771637512676546
+  ],
+  [
+   0.04527610296541438,
+   3.4913886828079446,
+   2.116834595391646,
+   0.1516834039696809,
+   0.05853749156504351,
+   0.16548073644475117,
+   -0.9727186812779665
+  ],
+  [
+   -3.4898509987533446,
+   2.1331714469872307,
+   0.036400396473216676,
+   0.5660337130619324,
+   0.7844169870778664,
+   0.1928535181602011,
+   -0.16463094057387082
+  ],
+  [
+   -0.06244819878703592,
+   3.507265816382359,
+   -2.1936855809201115,
+   0.5595960937421941,
+   0.25687879211348247,
+   0.784185779910457,
+   0.07692958219712322
+  ],
+  [
+   2.0427305881619433,
+   0.005046398141068256,
+   -3.532041996223527,
+   0.0403320615299265,
+   0.21638310783970854,
+   0.06214506938150325,
+   -0.973493536602038
+  ],
+  [
+   3.507952031498416,
+   2.1667207772530377,
+   -0.07739827891847394,
+   0.84794265531937,
+   -0.18380943821699683,
+   0.013419331665662991,
+   0.49701837516326824
+  ]
+ ],
+ "s": 2.82535,
+ "s_plus": "2.82535+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "dhcindhc_n11_submission_206_24b05006d0b5",
+ "title": "11 deltoidal hexecontahedra in a deltoidal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.48772393320190843,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "bc3f01706b32db80d23a41b7db926f3b3ae606551871a72fd0e707d305767923",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.8254436028286,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "dhcindhc_n11"
+}

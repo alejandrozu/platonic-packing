@@ -1,0 +1,158 @@
+{
+ "problem": "min/tetrakis_hexahedron_in_tetrakis_hexahedron",
+ "piece": "tetrakis_hexahedron",
+ "container": "tetrakis_hexahedron",
+ "n": 12,
+ "s_full": 2.8093335242939,
+ "pieces": [
+  [
+   -1.0593226727028848,
+   -2.3463405415428236,
+   -1.0423092452396872,
+   0.9999372211696075,
+   -0.003203183253646416,
+   -0.010610698218949591,
+   -0.0016451200422843682
+  ],
+  [
+   0.30821160566092115,
+   -0.018857967888805244,
+   2.7245217248927935,
+   0.9999697816384872,
+   0.0034766877598411787,
+   -4.120452212058729e-06,
+   0.0069533038995076004
+  ],
+  [
+   -1.04231054651379,
+   2.3463500492711553,
+   -1.0593089693939184,
+   0.9999373397733934,
+   -0.0016434653384648891,
+   0.010600639281817979,
+   -0.0032003117672458207
+  ],
+  [
+   1.9158429828753265,
+   1.9180929105624358,
+   -1.9170238961612576,
+   0.9999973181085874,
+   0.0010245263662706332,
+   0.0020008920440600306,
+   -0.0005572722725006741
+  ],
+  [
+   2.7245475435179056,
+   0.018841473600109602,
+   0.30816867738929404,
+   0.9999697933411316,
+   0.006951972635979782,
+   1.5085751819969398e-08,
+   0.003475986444597282
+  ],
+  [
+   1.0423221927255615,
+   2.3463414118567325,
+   1.059328824896143,
+   0.9999373377351084,
+   0.0016426512098650168,
+   0.010600643575844249,
+   0.003201352214972173
+  ],
+  [
+   -2.7245424548304906,
+   0.01885686228274141,
+   -0.30817888629102635,
+   0.9999697583023969,
+   -0.006956003488894928,
+   9.14590149695751e-11,
+   -0.0034780017407386567
+  ],
+  [
+   1.0593133009429694,
+   -2.3463467857046343,
+   1.0422899594475634,
+   0.9999372187056951,
+   0.003204439771497003,
+   -0.010610703409488017,
+   0.001644136863454372
+  ],
+  [
+   -1.9158485464569515,
+   1.9180589420998455,
+   1.916991997508444,
+   0.9999973028494693,
+   -0.0010227533601466655,
+   0.0020142538533002652,
+   0.0005394912100664402
+  ],
+  [
+   -1.9170015511179854,
+   -1.9180540117626388,
+   1.9158926375929897,
+   0.9999973628988105,
+   -0.0005231346027685415,
+   -0.0019957253320502582,
+   0.0010087645965654445
+  ],
+  [
+   1.9169969922459758,
+   -1.9180458187157663,
+   -1.9159035497862356,
+   0.9999973727944074,
+   0.0005157999545611633,
+   -0.0019944233083003396,
+   -0.001005301127666207
+  ],
+  [
+   -0.3082115048815324,
+   -0.018836024496357757,
+   -2.724516455924877,
+   0.999969820267563,
+   -0.0034744978394308824,
+   -9.135529639708433e-06,
+   -0.006948836979217904
+  ]
+ ],
+ "s": 2.80933,
+ "s_plus": "2.80933+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "kthinkth_n12_submission_206_2e1769cf0b1d",
+ "title": "12 tetrakis hexahedra in a tetrakis hexahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5412168893464232,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "ed88600c248041b5dc1b28fa8aeb92197f5e904699f3c8ca5c50268d0232f292",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.809523847655429,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "kthinkth_n12"
+}

@@ -1,0 +1,149 @@
+{
+ "problem": "min/rhombicuboctahedron_in_rhombicuboctahedron",
+ "piece": "rhombicuboctahedron",
+ "container": "rhombicuboctahedron",
+ "n": 11,
+ "s_full": 2.8615912475046,
+ "pieces": [
+  [
+   -1.8204889750029476,
+   -1.0138764785733931,
+   -1.274332565158013,
+   0.9999937820036989,
+   -0.0020130068190194646,
+   -0.002058924858708274,
+   -0.0020358256093069003
+  ],
+  [
+   0.9308825843300155,
+   -1.4500104100108302,
+   1.7276382574897258,
+   0.999999945814875,
+   1.024437105357843e-05,
+   -0.0002922484723422264,
+   0.00015118244079821065
+  ],
+  [
+   1.483451842959344,
+   1.694483057971508,
+   -0.9226532680190888,
+   0.9999999993578089,
+   2.5341503259507415e-05,
+   2.5341475991066207e-05,
+   -1.1275497883958815e-11
+  ],
+  [
+   0.35887450881898686,
+   -2.247103083532923,
+   -0.6904059812527671,
+   0.9999926666183135,
+   -3.623802646017958e-05,
+   -0.003829542581146235,
+   -1.387704816969264e-07
+  ],
+  [
+   0.7066189234380401,
+   -0.3904206813215442,
+   -2.247139318623501,
+   0.9999592473292205,
+   -1.1207088339328131e-11,
+   1.230794407330303e-11,
+   -0.009027938899818287
+  ],
+  [
+   2.2469416545344982,
+   -0.7224155910082831,
+   -0.371689824218545,
+   0.9999963377838231,
+   0.0026991721854165234,
+   -0.00019720155874563473,
+   2.491605529556682e-08
+  ],
+  [
+   -0.9307917810560089,
+   1.398744823331132,
+   -1.7791900704753707,
+   0.9999999999927217,
+   -5.014932493830469e-09,
+   2.6978565614121306e-06,
+   -2.6978270873001367e-06
+  ],
+  [
+   -1.484494047106909,
+   -1.4810204669940652,
+   1.1432159691216066,
+   0.9999936916696481,
+   -0.002050741383125747,
+   -0.002050741418016439,
+   0.0020507414085799308
+  ],
+  [
+   1.6528253612032298,
+   0.9643684817605059,
+   1.4915238542126232,
+   0.9999999995197412,
+   1.6299147628690405e-05,
+   2.534121551792324e-05,
+   7.257975869491123e-06
+  ],
+  [
+   -0.7613709416763486,
+   0.9303037549712979,
+   2.2471354062987836,
+   0.999999999966005,
+   -2.7941873296225528e-11,
+   3.91235339757728e-06,
+   7.258347375412095e-06
+  ],
+  [
+   -2.2471331285318583,
+   0.9307974828322871,
+   0.3186804179207411,
+   0.9999999999773495,
+   -4.980638094835708e-06,
+   3.9123282835867245e-06,
+   2.2777806168508925e-06
+  ]
+ ],
+ "s": 2.86159,
+ "s_plus": "2.86159+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "rcoinrco_n11_submission_206_cca580c1ca1e",
+ "title": "11 rhombicuboctahedra in a rhombicuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.469428970992512,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "83cf6e1966fc9b7730a97042f929973647a9e3f806253eb958dd9b0da910042a",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.861686003183,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/151; refinement of the packing by PingYou Ltd)",
+  "date": "2026-11-28"
+ },
+ "case_id": "rcoinrco_n11"
+}

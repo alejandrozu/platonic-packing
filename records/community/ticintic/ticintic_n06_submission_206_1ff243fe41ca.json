@@ -1,0 +1,104 @@
+{
+ "problem": "min/truncated_icosahedron_in_truncated_icosahedron",
+ "piece": "truncated_icosahedron",
+ "container": "truncated_icosahedron",
+ "n": 6,
+ "s_full": 2.3416408601953,
+ "pieces": [
+  [
+   0.6708204080444466,
+   -2.4270510366450275,
+   -2.170820441123481,
+   0.8090169943751498,
+   0.309016994375445,
+   -0.499999999999365,
+   -5.220181629866862e-13
+  ],
+  [
+   0.670820408044248,
+   2.4270510366513385,
+   -2.1708204411238605,
+   1.0,
+   1.284580760219018e-13,
+   6.075988187624994e-13,
+   -7.013047817539332e-15
+  ],
+  [
+   3.2562306616871552,
+   2.4478753944815494e-12,
+   0.6708204080512444,
+   0.8090169943748696,
+   -5.602278766414156e-13,
+   0.3090169943750355,
+   0.5000000000000716
+  ],
+  [
+   -0.6708204080421132,
+   -2.427051036644311,
+   2.1708204411276024,
+   0.5000000000002283,
+   -0.5000000000004339,
+   -0.5000000000002343,
+   -0.49999999999910355
+  ],
+  [
+   -3.2562306616819887,
+   5.2459076527953285e-12,
+   -0.6708204080503233,
+   0.3090169943753304,
+   7.139646163963772e-13,
+   -0.4999999999990927,
+   0.8090169943753619
+  ],
+  [
+   -0.670820408038034,
+   2.4270510366493787,
+   2.1708204411315917,
+   0.8090169943747034,
+   -0.5000000000007617,
+   -4.719169241396956e-13,
+   -0.3090169943743538
+  ]
+ ],
+ "s": 2.34164,
+ "s_plus": "2.34164+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "ticintic_n06_submission_206_1ff243fe41ca",
+ "title": "6 truncated icosahedra in a truncated icosahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.8171205928321397,
+ "density": 0.4672941964982668,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "adfe6f4fb11ee5d53286c31ae0bc13d94a0ce2af37f72acb9f29ca05f748cc60",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.3416624016727,
+  "found_by": "PingYou Ltd (community contribution, https://github.com/alejandrozu/platonic-packing/issues/20)",
+  "date": "2026-11-13"
+ },
+ "case_id": "ticintic_n06"
+}

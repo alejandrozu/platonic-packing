@@ -1,0 +1,158 @@
+{
+ "problem": "min/rhombic_dodecahedron_in_rhombic_dodecahedron",
+ "piece": "rhombic_dodecahedron",
+ "container": "rhombic_dodecahedron",
+ "n": 12,
+ "s_full": 2.8429199653128,
+ "pieces": [
+  [
+   1.9376856228043535,
+   0.017026002284781492,
+   0.017025961931349615,
+   0.5000000000091479,
+   -0.49999999999599615,
+   -0.4999999999930889,
+   -0.500000000001767
+  ],
+  [
+   0.005814212599834657,
+   -0.03029388589305423,
+   1.9244176988405126,
+   0.7070826592844542,
+   0.707082659276046,
+   -3.0311237646370783e-12,
+   -0.008259896509010252
+  ],
+  [
+   0.7763662446607907,
+   -1.004235201723792,
+   -0.765394221725437,
+   0.21165514035650987,
+   0.333787714809261,
+   -0.6746451724330705,
+   0.6234113844932815
+  ],
+  [
+   -0.7676377167568085,
+   0.9920788833719534,
+   0.76069994773114,
+   0.6749942075636972,
+   -0.6249182442336408,
+   0.23484496413959108,
+   0.31417805556352024
+  ],
+  [
+   -1.9486350765338523,
+   -0.00607654855772571,
+   -0.005058502510142856,
+   0.7074461433669919,
+   -0.0003395252072384939,
+   0.7067670929524347,
+   -0.0003395252096915927
+  ],
+  [
+   -0.007354274721879873,
+   0.02838523106344371,
+   -1.9263264344588844,
+   0.010015400178118956,
+   0.0100154001391616,
+   6.386330860836077e-12,
+   0.9998996867282861
+  ],
+  [
+   0.7656849415269665,
+   0.960498974773854,
+   -0.7601513055615307,
+   0.6594795334049897,
+   0.30793110477526886,
+   -0.2227302404248603,
+   -0.6485803109346625
+  ],
+  [
+   -0.7672080622157861,
+   -0.9701579311561473,
+   0.7507919679997613,
+   0.2380466081289356,
+   0.6679314425138169,
+   0.6414307803112452,
+   0.29286166449200557
+  ],
+  [
+   0.7746185170491368,
+   -0.9553806668159287,
+   0.7619337611162547,
+   0.012541918635423088,
+   0.3969095730306861,
+   -0.08388303423858952,
+   0.9139305923758481
+  ],
+  [
+   0.7372298308910981,
+   0.9868781293644968,
+   0.7516789835953284,
+   0.9192676006833591,
+   0.03410010323862527,
+   0.388196799186123,
+   0.055565334468752156
+  ],
+  [
+   -0.7403506074283664,
+   -0.9780089409970367,
+   -0.7619426538648504,
+   0.07465164511019841,
+   -0.38440178002784225,
+   0.0076309739864225574,
+   -0.9201109561513688
+  ],
+  [
+   -0.7648058487111188,
+   0.9680056400471218,
+   -0.7509607485981652,
+   0.9190676418433371,
+   0.0496736780316833,
+   0.39039938750667086,
+   0.02086896407942846
+  ]
+ ],
+ "s": 2.84291,
+ "s_plus": "2.84291+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "rdoinrdo_n12_submission_206_befb3aa10583",
+ "title": "12 rhombic dodecahedra in a rhombic dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5222606989162201,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "4f0ec3de616400bb10c2730168a8cfa2263f5b2f0e704d98bd7ef31408bb5fa6",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.8499970049188,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "rdoinrdo_n12"
+}

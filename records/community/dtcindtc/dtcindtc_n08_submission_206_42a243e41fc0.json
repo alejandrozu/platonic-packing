@@ -1,0 +1,122 @@
+{
+ "problem": "min/disdyakis_triacontahedron_in_disdyakis_triacontahedron",
+ "piece": "disdyakis_triacontahedron",
+ "container": "disdyakis_triacontahedron",
+ "n": 8,
+ "s_full": 2.6148117308507,
+ "pieces": [
+  [
+   3.094250035958636,
+   -0.2119603382708147,
+   5.6980208291455705,
+   0.9999998160246545,
+   -0.0005095731811673879,
+   -0.00032701043951354164,
+   3.67423819454035e-05
+  ],
+  [
+   -5.618376523549287,
+   0.6007124701251059,
+   -2.359325118390902,
+   0.9999992184679403,
+   0.0011267666041639532,
+   -0.000329036564449367,
+   0.0004303434299766344
+  ],
+  [
+   2.656651325442845,
+   -5.512741835493937,
+   0.2512029057125329,
+   0.9999556283753549,
+   -0.005002878205074814,
+   0.007940542494114468,
+   -0.0008125730819285463
+  ],
+  [
+   -3.5995460054330572,
+   -3.238083760292097,
+   3.8234195424911728,
+   0.9999997380235144,
+   0.00030934273266393293,
+   0.00050554643355822,
+   -0.00041555117598161985
+  ],
+  [
+   -0.0004704854823612063,
+   5.671737846547177,
+   -3.504775025167555,
+   0.9999998632819438,
+   8.462142118139522e-05,
+   -0.0004773786111956773,
+   0.00019592082696388513
+  ],
+  [
+   5.793677905379735,
+   1.4111165757340478,
+   -1.1848817030730603,
+   0.999999690210404,
+   -0.0007733995280638684,
+   -0.00010358408985680673,
+   0.00010345338273899395
+  ],
+  [
+   -2.6150619450309134,
+   4.242118601690084,
+   3.4799733135820694,
+   0.9999993553244706,
+   0.0005030120235337656,
+   -0.0008693628178664879,
+   -0.0005296582280019005
+  ],
+  [
+   0.7238248674436698,
+   -1.5261474066168912,
+   -5.83982357523723,
+   0.9999993090809605,
+   -1.6657881885770752e-05,
+   0.00024018579345720748,
+   0.0011505958897089883
+  ]
+ ],
+ "s": 2.61481,
+ "s_plus": "2.61481+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "dtcindtc_n08_submission_206_42a243e41fc0",
+ "title": "8 disdyakis triacontahedra in a disdyakis triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.0,
+ "density": 0.4474749343133623,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "ce78eecef6a3e86b212c513c9691900121c50a76d61957933d45e987c3e55985",
+  "method": "400 native records in 26 categories (Archimedean and Catalan solids in themselves), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 400 discovered / 400 certified / 400 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; and the n+1 packing with one piece deleted and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| cboincbo | 6 | 12,13,24,28,62,64 | 0.02% | 0.117% |\n| ddoinddo | 7 | 17,20,45,48,49,59,69 | 0.0014% | 0.0121% |\n| dhcindhc | 30 | 11,13,17,18,23,31,36,37,39,47,48,52,53,54,56,57,60,61,62,64,70,72,85,87,88,89,92,93,97,100 | 0.000411% | 0.0268% |\n| ditindit | 15 | 26,29,36,37,41,45,46,48,50,55,62,71,85,88,100 | 0.00103% | 0.0097% |\n| dtcindtc | 27 | 6,8,16,17,42,43,46,48,49,50,55,57,59,60,61,62,66,69,70,71,73,74,76,79,81,83,97 | 0.00029% | 0.0029% |\n| idoinido | 9 | 11,40,41,42,56,68,70,78,85 | 0.000605% | 0.0428% |\n| kthinkth | 16 | 9,10,12,15,17,18,23,24,35,47,48,65,76,77,82,94 | 0.00309% | 0.342% |\n| ktiinkti | 10 | 2,41,42,56,58,61,73,87,90,92 | 0.000261% | 0.0482% |\n| ktoinkto | 14 ",
+  "archive": "https://github.com/user-attachments/files/35899420/archimedean-catalan-batch.zip",
+  "archive_sha256": "419cffa7b8e52c9bb9fa857bf58d168513a822462d5b60346ad97db3a765a598"
+ },
+ "previous_record": {
+  "s_full": 2.6148737923279,
+  "found_by": "PingYou Ltd (community contribution, https://github.com/alejandrozu/platonic-packing/issues/25)",
+  "date": "2026-10-15"
+ },
+ "case_id": "dtcindtc_n08"
+}
