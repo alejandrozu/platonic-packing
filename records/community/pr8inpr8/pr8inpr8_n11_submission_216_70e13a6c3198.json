@@ -1,0 +1,149 @@
+{
+ "problem": "min/prism8_in_prism8",
+ "piece": "prism8",
+ "container": "prism8",
+ "n": 11,
+ "s_full": 2.6945810866299,
+ "pieces": [
+  [
+   -1.6445795957475298,
+   -1.0710721069950055,
+   0.05606765005944295,
+   0.3293344901295744,
+   0.5604966472944869,
+   -0.4310957067401019,
+   0.6257306078601118
+  ],
+  [
+   1.0063434478096989e-09,
+   -2.21407662703839,
+   0.6820063402189059,
+   5.058674783112888e-13,
+   5.717582000604992e-13,
+   -6.397164880111524e-13,
+   -1.0
+  ],
+  [
+   0.6354186541754908,
+   0.6726446578710262,
+   -0.6950128865910381,
+   4.2359609574563644e-11,
+   0.7007355792162588,
+   -0.7134210874514814,
+   -9.667136715178435e-12
+  ],
+  [
+   -2.0687740723513754,
+   -0.16547082790963452,
+   0.08439548370668207,
+   0.4904165535312544,
+   0.2329613948849135,
+   0.667629379589038,
+   -0.5094031841531401
+  ],
+  [
+   -1.7964429707777168,
+   1.0601466883019024,
+   0.13893634366223362,
+   0.2581432927360729,
+   0.5094049456520823,
+   -0.49041472382173973,
+   0.6583023928404211
+  ],
+  [
+   2.4874550641003066,
+   0.09205623606911581,
+   0.017181738463936436,
+   0.5983317204685499,
+   -0.4142756157887862,
+   0.574390835687162,
+   -0.37476663982079683
+  ],
+  [
+   1.2926910455614282,
+   2.2483678710477513,
+   0.009811464998933574,
+   0.504464888782201,
+   -0.26472722285659844,
+   0.6556824669802007,
+   0.49549487985180285
+  ],
+  [
+   0.6354186542426351,
+   0.6726446579266048,
+   0.7622254073128648,
+   0.7007355792170504,
+   -1.74557675357238e-11,
+   -3.4550687447819967e-12,
+   -0.713421087450704
+  ],
+  [
+   1.5823109957650305,
+   -1.5491635300345457,
+   0.14018366212240127,
+   0.006342754109792266,
+   0.6556824669595739,
+   0.26472722285627376,
+   0.7070783333343732
+  ],
+  [
+   1.008091729884364e-09,
+   -2.2140766270388648,
+   -0.6315800976749448,
+   1.0,
+   1.8545106238289436e-13,
+   -1.2455460466447509e-12,
+   1.0257497264250052e-12
+  ],
+  [
+   -1.2334623654956756,
+   2.4193021008995794,
+   -0.13410873405406393,
+   0.658302392832727,
+   -0.49041472383315066,
+   -0.5094049456500682,
+   -0.2581432927379903
+  ]
+ ],
+ "s": 2.69458,
+ "s_plus": "2.69458+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr8inpr8_n11_submission_216_70e13a6c3198",
+ "title": "11 octagonal prisms in an octagonal prism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/216",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.562236341407402,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/216",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "74b6b81f494d4fb634f2e5b26bb97e3d118589c1a5dd412e5d14035be250447f",
+  "method": "39 native records in 13 categories (prisms in a cube or in a prism), each more than 1e-6 relative below the archive's current certified s_full for its problem; every record names its own problem, piece and container. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 39 discovered / 39 certified / 39 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the container), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified record for the same n (several independent restarts); cold starts by soft-to-rigid compression; and the archive's n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| category | records | n | median gain | largest gain |\n|---|---:|---|---:|---:|\n| pr12inpr12 | 2 | 11,12 | 0.0161% | 0.0292% |\n| pr12l15incub | 1 | 25 | 0.253% | 0.253% |\n| pr12l2incub | 2 | 74,94 | 0.151% | 0.3% |\n| pr12l3incub | 2 | 9,28 | 0.185% | 0.342% |\n| pr5incub | 1 | 91 | 0.0483% | 0.0483% |\n| pr5inpr5 | 10 | 28,33,35,48,53,54,55,60,69,71 | 0.0356% | 0.455% |\n| pr6incub | 6 | 91,92,93,94,95,96 | 0.131% | 0.163% |\n| pr6inpr6 | 5 | 12,15,23,28,57 | 0.212% | 2.75% |\n| pr8incub | 1 | 51 | 0.23% | 0.23% |\n| pr8inpr8 | 4 | 11,31,66,70 | 0.386% | 0.865% |\n| pr8l15incub | 3 | 7,30,31 | 0.401% | 1.26% |\n| pr8l2incub | 1 | 89 | 0.0623% | 0.0623% |\n| pr8l3incub | 1 | 76 | 0.121% | 0.121% |",
+  "archive": "https://github.com/user-attachments/files/35917171/rec1205-prisms-batch.zip",
+  "archive_sha256": "eb64bc3fc63e6dff4fc65aebebb33b14cd68bbe107f9c106541d470471bac54e"
+ },
+ "previous_record": {
+  "s_full": 2.7060923559518,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "pr8inpr8_n11"
+}
