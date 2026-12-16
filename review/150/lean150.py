@@ -229,9 +229,9 @@ def plan(lean_dir, out, built_file=None):
     for m in heavy:
         if m in at: cost[m] = max(at[m][0], 30) / 3600   # the authors' hours of this module
         elif TIMES: cost[m] = min(cost[m], 1.0)            # not in the logs (A9q.RootP: about 30 s, lean/README.md)
-    # memory to reserve (MB): with Mathlib about 9 GB of the authors' peak is the shared, memory-mapped import
-    mem = {m: int(3500 + max(0.0, at[m][1] - 9.0) * 1100) if m in ml else int(at[m][1] * 1000)
-           for m in need if m in at and at[m][1]}
+    # memory to reserve (MB): the runners' peak, about 2.4 GB below the authors' (wave 1 of 16 Dec), plus a margin; the
+    # whole peak is reserved, not only the part above the Mathlib import (a runner of wave 1 was lost reserving less)
+    mem = {m: max(1000, int((at[m][1] - 2.0) * 1024)) for m in need if m in at and at[m][1]}
     # measured on runners (split.json): hours per theorem and processes per runner for the split modules
     measured = {}
     sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')
