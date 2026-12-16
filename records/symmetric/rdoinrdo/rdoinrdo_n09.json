@@ -1,0 +1,161 @@
+{
+ "problem": "min/rhombic_dodecahedron_in_rhombic_dodecahedron",
+ "piece": "rhombic_dodecahedron",
+ "container": "rhombic_dodecahedron",
+ "n": 9,
+ "s": 2.6,
+ "s_plus": "2.60000+",
+ "s_full": 2.6000002400583,
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020161937684e-07,
+  "min_wall_gap": 1.0000001382515222e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   0.48482766424080986,
+   0.48482766424080986,
+   1.064960028689512,
+   0.7071063186099437,
+   9.445093625580831e-17,
+   0.0011438373073322289,
+   0.7071063186099439
+  ],
+  [
+   -0.6363961455067152,
+   -1.0606602425022325,
+   -0.6363961455052948,
+   1.0,
+   4.154501786579328e-12,
+   1.993239235096124e-11,
+   2.8154480984934373e-12
+  ],
+  [
+   -0.63639614549637,
+   0.6363961455038154,
+   -1.06066024253067,
+   0.7071067811939159,
+   2.62536605941029e-12,
+   4.062427212090936e-12,
+   -0.7071067811791791
+  ],
+  [
+   -0.5880958507532512,
+   -0.5677057474323557,
+   1.108960537237684,
+   0.9999973736826812,
+   -0.0016205906051408082,
+   2.1216650385253047e-12,
+   0.0016205905808472911
+  ],
+  [
+   0.6363961454963537,
+   -0.2121320485060879,
+   -1.0606602425328462,
+   0.5000000000035517,
+   0.4999999999864595,
+   0.5000000000171502,
+   0.49999999999283884
+  ],
+  [
+   1.6874411535441183,
+   0.009615234462970584,
+   0.009615234433367804,
+   1.0,
+   -1.6639405450823786e-11,
+   8.912584737070739e-13,
+   -1.3569833575989971e-12
+  ],
+  [
+   0.6363961454926124,
+   -1.0606602425030283,
+   0.21213204850931813,
+   2.284682553938573e-11,
+   1.0,
+   -4.96461118320349e-12,
+   -1.3488302311499149e-11
+  ],
+  [
+   -1.6950337643367324,
+   0.002022623669389517,
+   0.002022623637569415,
+   0.7071067811861974,
+   1.2146074970081817e-11,
+   0.7071067811868976,
+   1.3234843836027652e-11
+  ],
+  [
+   -6.957590317161795e-06,
+   1.6970059619638707,
+   5.042602128860892e-05,
+   0.7071067811693477,
+   0.7071067811715551,
+   6.74734813539069e-06,
+   -9.511562234309077e-12
+  ]
+ ],
+ "record_id": "rdoinrdo_n09",
+ "title": "9 rhombic dodecahedra in a rhombic dodecahedron",
+ "family": "catalan",
+ "source": {
+  "hash": "92aa725e53c62f94",
+  "clear": 1e-07,
+  "cap": 2.72887230035
+ },
+ "s_tight": 2.600000106714,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/rdoinrdo/rdoinrdo_n09_submission_206_fe6422d160a3.json"
+ },
+ "density": 0.5120617607582695,
+ "symmetrized": {
+  "from": "records/rdoinrdo/rdoinrdo_n09.json",
+  "from_source_hash": "92aa725e53c62f94",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 4,
+   "stabilizer_sum": 4,
+   "stabilizers": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 5,
+   "stabilizer_sum": 5,
+   "stabilizers": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

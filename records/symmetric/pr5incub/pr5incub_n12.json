@@ -1,0 +1,194 @@
+{
+ "problem": "min/prism5_in_cube",
+ "piece": "prism5",
+ "container": "cube",
+ "n": 12,
+ "s": 3.10252,
+ "s_plus": "3.10252+",
+ "s_full": 3.1025253268232,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020128630993e-07,
+  "min_wall_gap": 1.0000004713184296e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   -0.7110846721015232,
+   -0.7933271433586606,
+   1.0511162698356886,
+   2.983300438889591e-14,
+   -0.07845909572844305,
+   -0.9969173337330809,
+   7.496703178511922e-14
+  ],
+  [
+   -0.7110846721017171,
+   -0.7933271433593687,
+   0.04572715343257454,
+   1.2259422725290352e-14,
+   0.07845909572933185,
+   0.996917333733011,
+   2.8830372912841256e-14
+  ],
+  [
+   -0.7110846721000499,
+   -0.7933271433543243,
+   -1.051099512905862,
+   9.73105082103482e-13,
+   0.07845909572264143,
+   0.9969173337335375,
+   2.348434559739884e-12
+  ],
+  [
+   -0.7933271433598234,
+   0.793327143361114,
+   1.05053554537675,
+   6.7406755252767e-14,
+   -0.23344536385595824,
+   0.9723699203976639,
+   -1.167504133324597e-13
+  ],
+  [
+   -0.7933271433592591,
+   0.7933271433615505,
+   0.04856663017837519,
+   1.8333337079416457e-13,
+   0.2334453638552525,
+   -0.9723699203978333,
+   -8.057965215480797e-14
+  ],
+  [
+   -0.7933271433638015,
+   0.7933271433570901,
+   -0.9883848005483138,
+   1.7633822769891781e-12,
+   -0.2334453638615199,
+   0.9723699203963287,
+   1.8662382053806537e-12
+  ],
+  [
+   0.7933271433641901,
+   0.7110846721042674,
+   -0.9720088885167415,
+   0.9723699203961904,
+   3.6198314120842884e-13,
+   -1.4734096938773231e-12,
+   0.23344536386209624
+  ],
+  [
+   0.7933271433597455,
+   0.7110846721027488,
+   0.042624613325929164,
+   0.9723699203976455,
+   -5.105046074776231e-14,
+   2.0902450802390935e-13,
+   0.23344536385603534
+  ],
+  [
+   0.7933271433600875,
+   0.7110846721029005,
+   1.0511339953559529,
+   0.9723699203975211,
+   1.594212535688533e-14,
+   -7.156205395054007e-14,
+   0.23344536385655318
+  ],
+  [
+   0.7106430857077569,
+   -0.7106430857077569,
+   -0.9873355015076672,
+   0.9969173326766266,
+   -2.9899564869020885e-05,
+   -3.500789255529053e-05,
+   -0.07845909564469648
+  ],
+  [
+   0.7096389253483972,
+   -0.7096389253483972,
+   0.050825600497330245,
+   0.9969173175807251,
+   -0.00011690912438956252,
+   -0.00013688299756690165,
+   -0.07845909445662327
+  ],
+  [
+   0.7077310615530901,
+   -0.7077310615530901,
+   1.0510903497900754,
+   0.9969173267739987,
+   -7.673743774336343e-05,
+   -8.984799568634023e-05,
+   -0.0784590951801496
+  ]
+ ],
+ "record_id": "pr5incub_n12",
+ "title": "12 prism5s in a cube",
+ "family": "prisms",
+ "source": {
+  "hash": "16317b96f2737c23",
+  "clear": 1e-07,
+  "cap": 3.4395366671981
+ },
+ "s_tight": 3.102525126823,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.743321703929492,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/211)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/211",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr5incub/pr5incub_n12_submission_211_ab987b7a9bbc.json"
+ },
+ "density": 0.6913281035375066,
+ "symmetrized": {
+  "from": "records/pr5incub/pr5incub_n12.json",
+  "from_source_hash": "16317b96f2737c23",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 3,
+   "stabilizer_sum": 3,
+   "stabilizers": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 6,
+   "stabilizer_sum": 6,
+   "stabilizers": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

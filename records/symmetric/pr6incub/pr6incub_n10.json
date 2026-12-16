@@ -1,0 +1,172 @@
+{
+ "problem": "min/prism6_in_cube",
+ "piece": "prism6",
+ "container": "cube",
+ "n": 10,
+ "s": 3.56637,
+ "s_plus": "3.56637+",
+ "s_full": 3.5663776961815,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020023159806e-07,
+  "min_wall_gap": 1.0000002959031917e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   -1.272361758709859,
+   -0.09352880821837654,
+   0.7660527624005489,
+   0.6152041742228561,
+   0.3547563901937736,
+   0.6105415112833149,
+   0.3505863526085161
+  ],
+  [
+   -0.19739211294623946,
+   1.2831887114692553,
+   0.8359229660214621,
+   0.703665530120361,
+   0.7036655301115645,
+   -0.06967655076247081,
+   0.06967655076915878
+  ],
+  [
+   1.2831887480709856,
+   0.7822849234243981,
+   0.8666848050543601,
+   0.6747616565696312,
+   -0.211415956856674,
+   0.6747616565804061,
+   -0.2114159568685639
+  ],
+  [
+   1.1840965240621375,
+   -0.7697276778098233,
+   -0.10238535392357069,
+   0.18230428601081458,
+   -0.6848733206505597,
+   -0.18341433724335357,
+   0.6812289357159929
+  ],
+  [
+   0.0,
+   -0.7696135650856685,
+   -0.10534091079861234,
+   0.18280997422203862,
+   -0.6830669903640035,
+   -0.1828099742220386,
+   0.6830669903640035
+  ],
+  [
+   -1.0096794324333223,
+   -0.9171633442659192,
+   -0.7753567814232574,
+   1.4956006216091966e-11,
+   -0.707139362748791,
+   -2.854113139906902e-11,
+   0.7070741981229649
+  ],
+  [
+   1.283184977238848,
+   0.7689131576068033,
+   -0.9062001339841907,
+   0.1825870025728785,
+   -0.6831273140130485,
+   -0.18258442663027602,
+   0.6831266255189171
+  ],
+  [
+   0.28318488003630904,
+   0.7696604980564573,
+   -0.917163262962065,
+   0.6830130469427758,
+   -0.18301398965211343,
+   -0.6830123568390465,
+   0.18301141413237884
+  ],
+  [
+   -1.2831887480627562,
+   0.8660254537282673,
+   -0.7896461218598549,
+   0.3181859688715521,
+   0.6314726353678572,
+   -0.3181859688849029,
+   -0.6314726353529666
+  ],
+  [
+   0.14859931085166883,
+   -0.8072008328893443,
+   1.2651091329105426,
+   0.78576295865816,
+   -0.0018027609987435141,
+   0.001042683500556296,
+   0.6185242401593278
+  ]
+ ],
+ "record_id": "pr6incub_n10",
+ "title": "10 prism6s in a cube",
+ "family": "prisms",
+ "source": {
+  "hash": "3b1262bfe9797838",
+  "clear": 1e-07,
+  "cap": 3.7250030797574
+ },
+ "s_tight": 3.566377496181,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.9617652193647284,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/199)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/199",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/pr6incub/pr6incub_n10_submission_199_d3ad29b08f4f.json"
+ },
+ "density": 0.5727563081995526,
+ "symmetrized": {
+  "from": "records/pr6incub/pr6incub_n10.json",
+  "from_source_hash": "3b1262bfe9797838",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 0,
+   "stabilizer_sum": 0,
+   "stabilizers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

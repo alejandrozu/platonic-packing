@@ -1,0 +1,227 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 15,
+ "s": 3.31805,
+ "s_plus": "3.31805+",
+ "s_full": 3.3180567625036,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020089773187e-07,
+  "min_wall_gap": 1.0000000516541263e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   0.815803789220739,
+   -1.2322851297594322,
+   0.8026184052485723,
+   0.525674828500665,
+   0.526649103088636,
+   0.47293193221676894,
+   -0.4718496417148637
+  ],
+  [
+   0.7980203472670588,
+   1.2324517423293868,
+   -0.8373045854158708,
+   0.4193267779440228,
+   -0.4192238710529692,
+   -0.5693375499636691,
+   -0.5694481130356077
+  ],
+  [
+   -0.7853988036522896,
+   0.787135734140897,
+   -0.38305194161805317,
+   0.8756482131467798,
+   2.297197261992541e-11,
+   -6.191649414957801e-11,
+   0.48294948681290867
+  ],
+  [
+   -0.7982810098257208,
+   -0.834070703253628,
+   0.38294209993239164,
+   6.8005834243767905e-06,
+   0.5993010065095755,
+   -0.8005237682190098,
+   -8.173066129973211e-06
+  ],
+  [
+   0.8566787518031405,
+   -1.1769589517358388,
+   -0.7907606609638371,
+   0.4539884150073555,
+   -0.47693673718644264,
+   -0.5040258144897747,
+   -0.5589130935028975
+  ],
+  [
+   0.8579446733273282,
+   1.1724812012702448,
+   0.794759028791915,
+   0.47455667575506194,
+   0.44927734507520106,
+   0.5641573160993438,
+   -0.5046507221733354
+  ],
+  [
+   0.8168849558423429,
+   0.02894238956419477,
+   -1.0807937519863577,
+   0.97749258698005,
+   -0.08304321067563308,
+   0.04981787050806304,
+   -0.1874306467410645
+  ],
+  [
+   0.8149810291384236,
+   -0.030587002960527153,
+   1.0249786975285338,
+   0.08398784671328162,
+   0.9776253998607145,
+   0.18566986237436506,
+   0.05216628564052299
+  ],
+  [
+   -0.36469334365792827,
+   0.8064984652156377,
+   0.8506509301479455,
+   0.3333229335797507,
+   -0.6170394189962043,
+   -0.329865484960079,
+   0.6319390312258515
+  ],
+  [
+   -0.3667462214789243,
+   -0.8034786177462182,
+   -0.8506758549016402,
+   0.6154153805546655,
+   0.33378379371292977,
+   -0.6324700432901351,
+   -0.331412028707371
+  ],
+  [
+   -0.7948256838850822,
+   0.8146748994016692,
+   -1.2337028500368088,
+   2.2456577217107983e-11,
+   -0.7714970602178036,
+   0.6362328866659495,
+   4.778374168970394e-12
+  ],
+  [
+   -0.8090106769209159,
+   -0.8090106769209159,
+   1.2336067383182014,
+   0.7604059655825446,
+   -5.3209022503491e-07,
+   6.7608473377877e-06,
+   0.6494480483152488
+  ],
+  [
+   -1.2171243231433102,
+   -0.7292137145471604,
+   -0.8506900314092154,
+   0.6324312692967057,
+   0.3314158897691511,
+   0.6154530507450506,
+   0.33378397198321225
+  ],
+  [
+   -1.2154066884531078,
+   0.7819243195912814,
+   0.8506509300594904,
+   0.4877043309991641,
+   -0.5150518815069429,
+   0.49514914408490684,
+   -0.5016905121614321
+  ],
+  [
+   0.8402217508690537,
+   0.0008043822400207414,
+   -0.10400479616431192,
+   0.0008592970920032796,
+   0.16275828804913559,
+   0.9854434992212378,
+   -0.04909288260455789
+  ]
+ ],
+ "record_id": "ap5incub_n15",
+ "title": "15 antiprism5s in a cube",
+ "family": "prisms",
+ "source": {
+  "hash": "bc36e90c876e6fd6",
+  "clear": 1e-07,
+  "cap": 3.4026037484082
+ },
+ "s_tight": 3.318056562504,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.8716354798991417,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/205",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/ap5incub/ap5incub_n15_submission_205_90f8e8a8a942.json"
+ },
+ "density": 0.6482410027618903,
+ "symmetrized": {
+  "from": "records/ap5incub/ap5incub_n15.json",
+  "from_source_hash": "bc36e90c876e6fd6",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 0,
+   "stabilizer_sum": 0,
+   "stabilizers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

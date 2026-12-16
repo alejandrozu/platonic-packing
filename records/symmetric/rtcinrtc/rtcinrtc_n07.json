@@ -1,0 +1,139 @@
+{
+ "problem": "min/rhombic_triacontahedron_in_rhombic_triacontahedron",
+ "piece": "rhombic_triacontahedron",
+ "container": "rhombic_triacontahedron",
+ "n": 7,
+ "s": 2.5165,
+ "s_plus": "2.51650+",
+ "s_full": 2.5165036663629,
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020256306641e-07,
+  "min_wall_gap": 1.0000009220689776e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   1.3716903879656666,
+   -0.0,
+   2.2194416697699775,
+   0.8090169943749476,
+   0.49999999999999994,
+   0.30901699437494745,
+   5.146166732332937e-17
+  ],
+  [
+   1.0741575935523555,
+   2.0794328799220927,
+   -0.00021466626549361943,
+   0.30901609272742536,
+   0.8090173389132478,
+   0.4999999997728924,
+   -5.569464662991291e-07
+  ],
+  [
+   1.0427908627673972,
+   -2.090592821727936,
+   -0.011628456536328127,
+   0.5034654420262292,
+   0.31335740761380965,
+   0.8051892129470081,
+   0.00012301489415326416
+  ],
+  [
+   -2.0045420860925893,
+   -1.4074375046610863,
+   -0.013911283550139923,
+   0.02067721641477371,
+   -0.43105028629019426,
+   -0.2066468102703548,
+   -0.8781031825563361
+  ],
+  [
+   -1.33453429679204,
+   1.2638876483278145,
+   1.4525085120069428,
+   0.8090167004102357,
+   -0.5000004756489159,
+   0.3090169943669776,
+   7.696066301071001e-07
+  ],
+  [
+   1.371690132107695,
+   -1.0978245919843277e-05,
+   -2.2194349866042726,
+   0.8090170484836013,
+   0.3090169941672497,
+   -1.414440996648698e-07,
+   0.4999999125786926
+  ],
+  [
+   -1.3129935352831867,
+   1.2405186433200324,
+   -1.4747350459211535,
+   0.8087451871344788,
+   -0.3088562233521239,
+   -0.00025166232933321943,
+   0.5005387020496536
+  ]
+ ],
+ "record_id": "rtcinrtc_n07",
+ "title": "7 rhombic triacontahedra in a rhombic triacontahedron",
+ "family": "catalan",
+ "source": {
+  "hash": "32361d9fd25318e2",
+  "clear": 1e-07,
+  "cap": 2.5599643439916
+ },
+ "s_tight": 2.516503598035,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/222",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/rtcinrtc/rtcinrtc_n07_submission_222_d33aaa3b39e0.json"
+ },
+ "density": 0.43924349408903923,
+ "symmetrized": {
+  "from": "records/rtcinrtc/rtcinrtc_n07.json",
+  "from_source_hash": "32361d9fd25318e2",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 2,
+   "stabilizer_sum": 10,
+   "stabilizers": [
+    10,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

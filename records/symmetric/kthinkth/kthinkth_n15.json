@@ -1,0 +1,227 @@
+{
+ "problem": "min/tetrakis_hexahedron_in_tetrakis_hexahedron",
+ "piece": "tetrakis_hexahedron",
+ "container": "tetrakis_hexahedron",
+ "n": 15,
+ "s": 2.97396,
+ "s_plus": "2.97396+",
+ "s_full": 2.9739665361292,
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020322920022e-07,
+  "min_wall_gap": 1.0000011929633956e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: a copy of the canonical piece solid (src/solids.json, 50-digit coordinates in src/solids_hp.json) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical container solid, centred at the origin, canonical orientation",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-16",
+ "pieces": [
+  [
+   -2.093707607781392,
+   -2.093707607781391,
+   2.0937076077813916,
+   1.019804966632889e-16,
+   0.816496580927726,
+   -0.4082482904638632,
+   0.408248290463863
+  ],
+  [
+   2.0937076030975157,
+   2.0937076145080886,
+   2.093702246524667,
+   0.2886751362203881,
+   -0.8660254028233202,
+   -0.288675134226813,
+   0.2886751362205931
+  ],
+  [
+   -0.02035751901201593,
+   -0.06436282278212463,
+   -2.831988768125054,
+   0.7162089899586144,
+   -0.4886196329040635,
+   -0.49310058424760533,
+   -0.07174504064971889
+  ],
+  [
+   -2.0937076107533548,
+   -2.0937075998561747,
+   -2.035023635061094,
+   0.40824829079677877,
+   -5.133404497117154e-10,
+   0.8164965810998907,
+   0.40824828978661826
+  ],
+  [
+   2.093707609471039,
+   -2.0937076018811505,
+   2.093707602725855,
+   0.4082482903782579,
+   3.035549423428384e-10,
+   0.8164965811001785,
+   -0.40824829020456327
+  ],
+  [
+   -2.093707613163224,
+   2.0937076021600554,
+   2.093674078149454,
+   0.28867513389895305,
+   -0.8660254040402711,
+   0.28867513452570137,
+   -0.2886751345922873
+  ],
+  [
+   -0.006959928838571024,
+   0.023851068869826447,
+   0.0761843360382328,
+   0.6580867557050175,
+   -0.6969453404235927,
+   0.10589538370393195,
+   0.26452822559735323
+  ],
+  [
+   2.0937076077813916,
+   2.0937076077813903,
+   -2.0937076077813908,
+   0.2886751345948128,
+   0.8660254037844387,
+   0.288675134594813,
+   0.288675134594813
+  ],
+  [
+   -3.060401576705821,
+   0.009742527111124388,
+   0.02739169560647756,
+   0.7619939522030315,
+   -0.64755947791194,
+   0.005000681214373725,
+   -0.002632975467447977
+  ],
+  [
+   0.01210473239539664,
+   3.075343537383591,
+   0.008903896096130692,
+   0.04902239421695418,
+   -0.7053808015709898,
+   -0.7057416847250372,
+   0.044310315748952035
+  ],
+  [
+   3.0434826413881924,
+   0.023442415987548496,
+   0.021764477119147606,
+   0.545308357685445,
+   0.44255479433221945,
+   -0.4512668612352541,
+   0.5505835713157919
+  ],
+  [
+   0.011157239929764078,
+   -3.0612334662703136,
+   0.02492835768421978,
+   0.5414573586970449,
+   -0.4611901313445394,
+   0.45499665280979695,
+   -0.5358223935177658
+  ],
+  [
+   4.0658540999630495e-10,
+   3.5758276587003855e-09,
+   3.093412081809074,
+   0.033009873951564433,
+   -0.0330098738637315,
+   -0.7063358607324635,
+   0.7063358608286376
+  ],
+  [
+   -2.0977403965075148,
+   2.085628020750333,
+   -2.061874904947177,
+   0.2897173941013742,
+   0.2897207439395999,
+   0.2960143069446107,
+   0.8628448598504227
+  ],
+  [
+   2.0979494404929055,
+   -2.0852231929301683,
+   -2.040190677047063,
+   0.28982733112144315,
+   -0.2898274380578607,
+   -0.2968120343903619,
+   0.8624979945048528
+  ]
+ ],
+ "record_id": "kthinkth_n15",
+ "title": "15 tetrakis hexahedra in a tetrakis hexahedron",
+ "family": "catalan",
+ "source": {
+  "hash": "db7acb81d3f85bcc",
+  "clear": 1e-07,
+  "cap": 3.1433893746127
+ },
+ "s_tight": 2.973966467048,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.46621207433047,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/206",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/kthinkth/kthinkth_n15_submission_206_67f2c8a03873.json"
+ },
+ "density": 0.5702732845939769,
+ "symmetrized": {
+  "from": "records/kthinkth/kthinkth_n15.json",
+  "from_source_hash": "db7acb81d3f85bcc",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 6,
+   "stabilizer_sum": 12,
+   "stabilizers": [
+    6,
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 7,
+   "stabilizer_sum": 21,
+   "stabilizers": [
+    6,
+    6,
+    6,
+    4,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}
