@@ -1,0 +1,95 @@
+{
+ "problem": "min/prism3_l3_in_cube",
+ "piece": "prism3_l3",
+ "container": "cube",
+ "n": 5,
+ "s_full": 2.8106806686373,
+ "pieces": [
+  [
+   0.020067217545583348,
+   -0.9155794338481841,
+   -0.05153613298875022,
+   0.6988472341614833,
+   0.21533623549746214,
+   0.31426435367705724,
+   0.6053765481042094
+  ],
+  [
+   -0.04739511071718903,
+   -0.04745769463950527,
+   -1.0067231852631857,
+   0.1919362487260283,
+   0.6168433071240922,
+   -0.34554035371894304,
+   0.6806369625820956
+  ],
+  [
+   -0.04544493807276033,
+   1.0125929871223875,
+   -0.04544505420453768,
+   0.29920786176008063,
+   -0.5759873645558491,
+   0.7223516778315785,
+   -0.23858177815346984
+  ],
+  [
+   -0.010177830171819108,
+   0.04922638086720869,
+   0.6902487197341891,
+   0.4447186707994702,
+   0.040493270354898074,
+   0.7397393006265517,
+   0.5033600758968255
+  ],
+  [
+   0.010178157269376572,
+   -0.04922639764098797,
+   0.12171892008108155,
+   0.13345762845902884,
+   0.4049378511744181,
+   0.6203863913149038,
+   0.658281948380485
+  ]
+ ],
+ "s": 2.81068,
+ "s_plus": "2.81068+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-16",
+ "record_id": "pr3l3incub_n05_submission_210_54649f5f4da7",
+ "title": "5 prism3 l3s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/210",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.865795172362064,
+ "density": 0.29252121933206066,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/210",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-16",
+  "witness_sha256": "1a7ba224397941317d0cb3644566a77aa0908a2d90110fab0b83166884c7e501",
+  "method": "56 native records for pr3l3incub (triangular prism, base edge 1, height 3, in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 56 discovered / 56 certified / 56 improvements / 0 rejected.\n\nSupersedes the values from #197 for the 56 n below (47 improve on the value filed in #197, 9 not in #197). For every other n, #197's values stand. Either issue can be accepted first, since each candidate is re-checked against the archive at acceptance.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container edge.\n- Local step: a quadratic penalty method with the container edge s as a variable (separating-plane non-overlap between each pair of prisms, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: cold starts by soft-to-rigid compression; warm starts from earlier packings including this archive's certified records; the n+1 packing with one prism deleted (the most central or the outermost) and the rest re-optimised; and rescaled packings of the same prism with another height (1, 1.5, 2, 3) as starting points.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | filed in #197 | new s_full | gain |\n|---:|---:|---:|---:|---:|\n| 5 | 2.8159458674 | 2.8131710382 | 2.8106806686 | 0.187% |\n| 6 | 2.9450670739 | - | 2.8314269941 | 3.86% |\n| 7 | 3.0000002000 | - | 2.9928320695 | 0.239% |\n| 17 | 3.0849368990 | 3.0046667706 | 3.0000002000 | 2.75% |\n| 18 | 3.3759311239 | 3.1259625527 | 3.0599350205 | 9.36% |\n| 19 | 3.4055272775 | 3.1303340013 | 3.1293411108 | 8.11% |\n| 20 | 3.4233826462 | 3.2776013425 | 3.2536",
+  "archive": "https://github.com/user-attachments/files/35902013/pr3l3incub-batch.zip",
+  "archive_sha256": "81aa06ecf6d8fb122a5979a3537a0b3ff34dad21433303f8ffa38926d8f70b77"
+ },
+ "previous_record": {
+  "s_full": 2.8131710381656,
+  "found_by": "joegun",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3l3incub_n05"
+}
