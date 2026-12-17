@@ -1,0 +1,77 @@
+PackLean.Formal.SpecSound.tetV_eq : PackLean.Formal.tetV =
+  Set.range (PackLean.Formal.SpecSound.P (√2 / 4) PackLean.Formal.SpecSound.tetA PackLean.Formal.SpecSound.tetB)
+PackLean.Formal.SpecSound.tetV_ncard : PackLean.Formal.tetV.ncard = 4
+PackLean.Formal.SpecSound.tetV_min_dist : ∀ x ∈ PackLean.Formal.tetV, ∀ y ∈ PackLean.Formal.tetV, x ≠ y → 1 ≤ dist x y
+PackLean.Formal.SpecSound.tetV_nbr : ∀ x ∈ PackLean.Formal.tetV, {y | y ∈ PackLean.Formal.tetV ∧ dist x y = 1}.ncard = 3
+PackLean.Formal.SpecSound.tetV_norm : ∀ x ∈ PackLean.Formal.tetV, ‖x‖ ^ 2 = 3 / 8
+PackLean.Formal.SpecSound.tetV_centroid : ∑ᶠ (x : PackLean.Formal.E3) (_ : x ∈ PackLean.Formal.tetV), x = 0
+PackLean.Formal.SpecSound.cubeV_eq : PackLean.Formal.cubeV =
+  Set.range (PackLean.Formal.SpecSound.P (1 / 2) PackLean.Formal.SpecSound.cubeA PackLean.Formal.SpecSound.cubeB)
+PackLean.Formal.SpecSound.cubeV_ncard : PackLean.Formal.cubeV.ncard = 8
+PackLean.Formal.SpecSound.cubeV_min_dist : ∀ x ∈ PackLean.Formal.cubeV,
+  ∀ y ∈ PackLean.Formal.cubeV, x ≠ y → 1 ≤ dist x y
+PackLean.Formal.SpecSound.cubeV_nbr : ∀ x ∈ PackLean.Formal.cubeV,
+  {y | y ∈ PackLean.Formal.cubeV ∧ dist x y = 1}.ncard = 3
+PackLean.Formal.SpecSound.cubeV_norm : ∀ x ∈ PackLean.Formal.cubeV, ‖x‖ ^ 2 = 3 / 4
+PackLean.Formal.SpecSound.cubeV_centroid : ∑ᶠ (x : PackLean.Formal.E3) (_ : x ∈ PackLean.Formal.cubeV), x = 0
+PackLean.Formal.SpecSound.octV_eq : PackLean.Formal.octV =
+  Set.range (PackLean.Formal.SpecSound.P (√2 / 2) PackLean.Formal.SpecSound.octA PackLean.Formal.SpecSound.octB)
+PackLean.Formal.SpecSound.octV_ncard : PackLean.Formal.octV.ncard = 6
+PackLean.Formal.SpecSound.octV_min_dist : ∀ x ∈ PackLean.Formal.octV, ∀ y ∈ PackLean.Formal.octV, x ≠ y → 1 ≤ dist x y
+PackLean.Formal.SpecSound.octV_nbr : ∀ x ∈ PackLean.Formal.octV, {y | y ∈ PackLean.Formal.octV ∧ dist x y = 1}.ncard = 4
+PackLean.Formal.SpecSound.octV_norm : ∀ x ∈ PackLean.Formal.octV, ‖x‖ ^ 2 = 1 / 2
+PackLean.Formal.SpecSound.octV_centroid : ∑ᶠ (x : PackLean.Formal.E3) (_ : x ∈ PackLean.Formal.octV), x = 0
+PackLean.Formal.SpecSound.icoV_eq : PackLean.Formal.icoV =
+  Set.range (PackLean.Formal.SpecSound.P (1 / 2) PackLean.Formal.SpecSound.icoA PackLean.Formal.SpecSound.icoB)
+PackLean.Formal.SpecSound.icoV_ncard : PackLean.Formal.icoV.ncard = 12
+PackLean.Formal.SpecSound.icoV_min_dist : ∀ x ∈ PackLean.Formal.icoV, ∀ y ∈ PackLean.Formal.icoV, x ≠ y → 1 ≤ dist x y
+PackLean.Formal.SpecSound.icoV_nbr : ∀ x ∈ PackLean.Formal.icoV, {y | y ∈ PackLean.Formal.icoV ∧ dist x y = 1}.ncard = 5
+PackLean.Formal.SpecSound.icoV_norm : ∀ x ∈ PackLean.Formal.icoV, ‖x‖ ^ 2 = (PackLean.Formal.φ + 2) / 4
+PackLean.Formal.SpecSound.icoV_centroid : ∑ᶠ (x : PackLean.Formal.E3) (_ : x ∈ PackLean.Formal.icoV), x = 0
+PackLean.Formal.SpecSound.dodV_eq : PackLean.Formal.dodV =
+  Set.range (PackLean.Formal.SpecSound.P (1 / 2) PackLean.Formal.SpecSound.dodA PackLean.Formal.SpecSound.dodB)
+PackLean.Formal.SpecSound.dodV_ncard : PackLean.Formal.dodV.ncard = 20
+PackLean.Formal.SpecSound.dodV_min_dist : ∀ x ∈ PackLean.Formal.dodV, ∀ y ∈ PackLean.Formal.dodV, x ≠ y → 1 ≤ dist x y
+PackLean.Formal.SpecSound.dodV_nbr : ∀ x ∈ PackLean.Formal.dodV, {y | y ∈ PackLean.Formal.dodV ∧ dist x y = 1}.ncard = 3
+PackLean.Formal.SpecSound.dodV_norm : ∀ x ∈ PackLean.Formal.dodV, ‖x‖ ^ 2 = 3 * PackLean.Formal.φ ^ 2 / 4
+PackLean.Formal.SpecSound.dodV_centroid : ∑ᶠ (x : PackLean.Formal.E3) (_ : x ∈ PackLean.Formal.dodV), x = 0
+PackLean.Formal.SpecSound.tet_interior : (interior PackLean.Formal.tet).Nonempty
+PackLean.Formal.SpecSound.cube_interior : (interior PackLean.Formal.cube).Nonempty
+PackLean.Formal.SpecSound.oct_interior : (interior PackLean.Formal.oct).Nonempty
+PackLean.Formal.SpecSound.ico_interior : (interior PackLean.Formal.ico).Nonempty
+PackLean.Formal.SpecSound.dod_interior : (interior PackLean.Formal.dod).Nonempty
+'PackLean.Formal.SpecSound.tetV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tetV_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tetV_min_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tetV_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tetV_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tetV_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_min_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cubeV_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_min_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.octV_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_min_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.icoV_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_min_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dodV_centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.tet_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.cube_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.oct_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.ico_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PackLean.Formal.SpecSound.dod_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
