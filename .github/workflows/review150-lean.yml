@@ -100,6 +100,18 @@ jobs:
       - name: Build (stops starting new modules after 5 h)
         run: |
           cd cert/lean
+          if [ "${{ inputs.mode }}" = final ]; then
+            # mode final: the build runs in a cgroup with a memory ceiling, so that a module that needs more is killed
+            # and logged as failed instead of starving the runner (two runners were lost this way on 16 Dec); a log of
+            # the memory in use every minute goes into the artifact
+            sudo mkdir -p /sys/fs/cgroup/leanbuild
+            echo "+memory" | sudo tee /sys/fs/cgroup/cgroup.subtree_control > /dev/null || true
+            echo 14G | sudo tee /sys/fs/cgroup/leanbuild/memory.max
+            echo 24G | sudo tee /sys/fs/cgroup/leanbuild/memory.swap.max
+            echo $$ | sudo tee /sys/fs/cgroup/leanbuild/cgroup.procs
+            export REVIEW150_MEM_BUDGET=13000
+            (while true; do echo "== $(date +%T) cgroup $(( $(cat /sys/fs/cgroup/leanbuild/memory.current) / 1048576 )) MB, swap $(( $(cat /sys/fs/cgroup/leanbuild/memory.swap.current) / 1048576 )) MB"; free -m | sed -n 2,3p; ps -eo rss=,etime=,args= --sort=-rss | head -4 | cut -c1-200; sleep 60; done) > ../../mem.log 2>&1 &
+          fi
           timeout 19500 python3 ../../pp/review/150/lean150.py build . ../../plan.json ${{ matrix.shard }} --deadline 17400 || echo "build incomplete"
       - name: Keep the compiled checks
         if: always()
@@ -120,6 +132,8 @@ jobs:
           print(len(ok), 'of', len(mods), 'built')
           EOF
           cp cert/lean/build_log.jsonl out/ 2>/dev/null || true
+          cp mem.log out/ 2>/dev/null || true
+          grep -h 'oom_kill \|oom ' /sys/fs/cgroup/leanbuild/memory.events 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'heavy-${{ github.run_id }}-${{ matrix.shard }}', path: out, retention-days: 30}

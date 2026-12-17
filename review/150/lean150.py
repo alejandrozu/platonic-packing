@@ -313,6 +313,7 @@ try:
     MEM_BUDGET = int(next(l for l in open('/proc/meminfo') if l.startswith('MemTotal')).split()[1]) // 1024 - 1200
 except Exception:
     MEM_BUDGET = 14800
+MEM_BUDGET = int(os.environ.get('REVIEW150_MEM_BUDGET') or MEM_BUDGET)   # mode final: the cgroup's ceiling, less a margin
 
 
 def build(lean_dir, plan_file, which, procs=3, deadline=None):
