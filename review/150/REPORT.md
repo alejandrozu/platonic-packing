@@ -333,3 +333,96 @@ editor engages independent reviewers for its preprints, and the papers they acce
 then every paper of the Journal is a preprint, the editor's own included. The papers of the Journal are cited
 accordingly, for example: "Preprint, Polyhedra in Polyhedra Journal, Volume 1, Issue 1 (Q4 2026), not yet peer
 reviewed".
+
+## 7. The final version (v1.3.1, 13 December 2026): the Lean of v1.2.0 and v1.3.0
+
+The final manuscript (v1.3.1, [doi:10.5281/zenodo.25145022](https://doi.org/10.5281/zenodo.25145022), 50 pages)
+describes Lean proofs added after the revision. They are in release v1.3.0 of the certificates repository (commit
+`22e5f870ff`, [doi:10.5281/zenodo.25143176](https://doi.org/10.5281/zenodo.25143176)). This section reports their
+build (17 December 2026).
+
+### 7.1 What changed
+
+Checked with `git diff v1.1.1 v1.3.0 -- lean`:
+* **No `.lean` file of v1.1.1 changed.** 2,581 files were added. Four were edited: `README.md`,
+  `SHA256SUMS_sources.txt`, `build.py` and `sources_vs_worktree.tsv`. `lean-toolchain` (v4.36.0-rc2), `lakefile.toml`
+  and `lake-manifest.json` are unchanged. So the builds of sections 2.2 and 6.2 still apply.
+* **The stored sources** match `SHA256SUMS_sources.txt`. The generated modules are stored, except those of A9q
+  (section 6.2) and E3i (section 2.2), which were reused from those builds.
+* **Code that runs while Lean compiles:** none in the build. Of the 2,555 added `.lean` files, only
+  `lean/tools/a15/tab_print.lean` has an `#eval`. It is outside `PackLean` and nothing imports it. The other matches
+  for `#eval` and `native_decide` are in comments.
+
+The new main theorems:
+* **v1.2.0:**
+  * `A9q.RootPMain.dodintet_n02_eq_root` and `dodintet_n02_eq_unique`. The dodintet minimum is the unique root in
+    [8.4777, 8.4778] of the degree-16 polynomial P of Table 2, without the closed form.
+  * `A15.tetintet_n02_eq_one` and `A15.tetintet_n02_eq`: the claims of `Formal/SpecEqTet.lean`. The tetintet minimum
+    is the unique root in [1.9535, 1.9536] of 576s⁵ − 2112s⁴ + 2528s³ − 1296s² + 231s + 19.
+  * `Formal/SpecSound.lean`: 35 sanity theorems on the five vertex sets of `Spec.lean`. For each set they prove:
+    * the number of points;
+    * that distinct points are at least 1 apart;
+    * that each point has exactly 3, 3, 4, 5 or 3 points at distance 1;
+    * that all points lie on one sphere about the origin and sum to 0;
+    * that the convex hull has nonempty interior.
+
+    Nothing imports this file.
+* **v1.3.0:** `Formal.Cases.EqS0.<case>_n02_eq_poly_proof` for cubindod, icoinico, dodindod and octinoct, the claims
+  `<case>_n02_eq_poly` of `Formal/SpecEqS0.lean`. Each states that there is s in the paper's interval with
+  `polyVal <case>F s = 0` and `IsMinEdge K C 2 s`, where `<case>F` is the coefficient list of the Table 2 polynomial.
+
+### 7.2 The build, on top of the builds of v1.0.0 and v1.1.0
+
+The new files were built on GitHub-hosted runners with a read-only token. The certificate repository was checked out
+without credentials. The workflows were `review150f-base`, then `review150-lean` and `review150-case` in mode
+`final`, with the pinned Lean v4.36.0-rc2 and Mathlib.
+* **The closure.** The new theorems import 1,993 modules (after the split of section 2.1). Of those, 851 had been
+  compiled in the earlier builds and were reused (run 49909850821), and 580 certificate modules were new.
+* **The waves.** The 580 were compiled in five waves (runs 49910949634, 49938585494, 49951597112, 49965734030 and
+  49976746214). The rest were compiled in the assembly (run 49981793634). No module failed.
+  * In the first wave, one runner was lost after 52 minutes, and so was its retry. This is the sign of a machine
+    starved of memory. Its modules were built again in a cgroup with a 14 GB ceiling, and every module then compiled.
+  * The jobs compiled 1,101 modules in about 25 compile hours, with a peak memory of 14.3 GB.
+  * 521 modules were compiled in more than one job, and each gave byte-identical `.olean` files.
+* **The split of section 2.1, again.** Fourteen far modules of icoinico that the earlier builds had not needed are in
+  the closure: `D44.Icoinico.KR.Far01`, `Far03`, `Far42`–`Far44`, `Far46`–`Far51`, `Far58`, `Far59` and `Far63`. Their
+  segment theorems kept their statements and were proved through the chunks, as in section 2.1.
+
+### 7.3 The check files and the axioms
+
+`lean150.py` wrote four check files, each loading only what its theorems need (`PackLean/Review150/Final*.lean`).
+* **`FinalRootP`** states, with P written out coefficient by coefficient:
+  * `review150_dodintet_root`: for s in [84777/10000, 84778/10000] with P(s) = 0, `IsMinEdge dod tet 2 s`;
+  * `review150_dodintet_unique`: the ∃! form.
+
+  It proves them by the authors' theorems. P is the polynomial of Table 2, checked in section 3.1: irreducible, with
+  one root in the interval, s0 = 8.47778973610….
+* **`FinalTet`** proves `tetintetP = fun s => 576 * s ^ 5 − … + 19` by `rfl`, with the coefficients taken from the
+  catalogue's polynomial of `tetintet_n02` (`docs/algebraic_values.json`). It then states the claims
+  `tetintet_n02_eq_one`, `tetintet_n02_eq_root` and `tetintet_n02_eq_unique` and proves them by the authors' theorems.
+* **`FinalEqS0`** proves that each of `cubindodF`, `icoinicoF`, `dodindodF` and `octinoctF` equals the catalogue's
+  coefficient list for that record, by `rfl`. It then states the four claims `<case>_n02_eq_poly` and proves them by
+  the authors' theorems. So the polynomials in the Lean claims are those of Table 2 and of the catalogue.
+* **`FinalSound`** prints the type and axioms of the 35 theorems of `SpecSound.lean`.
+
+All four compile. `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound` for every one of the 55
+theorems printed:
+* the two restated dodintet theorems and the authors' two;
+* the two tetintet claims and the authors' two;
+* the four claims of `SpecEqS0` and the authors' four;
+* the 35 of `SpecSound`.
+
+The printouts are in `review/150/lean_results/` (`Final*.out`).
+
+### 7.4 What this adds
+
+* **All 19 minima of the paper are now proved in Lean,** each as `IsMinEdge K C 2 s`:
+  * 13 for closed forms (section 2);
+  * dodintet for its closed form (section 6.2) and as the root of P (7.3);
+  * the other five as the root of their Table 2 polynomial in a rational interval.
+
+  For those five, the Python of the equality chains is no longer needed. The far regions came in v1.1.0, and the
+  rest of the proof (S̄ > C₀s₀, the local region, the upper bound) now comes in v1.3.0.
+* **Trusted, not checked:** Lean, Mathlib and the kernel, and that the claim files (`Spec.lean`, `SpecEq.lean`,
+  `SpecEqTet.lean`, `SpecEqS0.lean`) state the paper's problem. The new claim files were read for this section. They
+  use only `IsMinEdge` and the solids of `Spec.lean`, and a root of an explicit polynomial in a rational interval.
