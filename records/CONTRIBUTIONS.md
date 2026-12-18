@@ -10686,3 +10686,4 @@ after the exact check (since 16 Dec 2026, #228); the reviewers confirm such rows
 | 2026-12-16 | [tetincub_n40](community/tetincub/tetincub_n40_submission_230_1daef02cd83b.json) | 2.03795705 | 2.1097358006635 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
 | 2026-12-16 | [tetincub_n41](community/tetincub/tetincub_n41_submission_230_80ebbed1702e.json) | 2.05175467 | 2.1097358006635 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
 | 2026-12-16 | [tetincub_n42](community/tetincub/tetincub_n42_submission_230_26b60bb4194c.json) | 2.07112995 | 2.1247405326534 | nondoli11 | [#230](https://github.com/alejandrozu/platonic-packing/issues/230) |
+| 2026-12-18 | [cubincub_n38](community/cubincub/cubincub_n38_submission_249_596136140b36.json) | 3.970402 | 3.9807734596525037 | Stian | [#249](https://github.com/alejandrozu/platonic-packing/issues/249) (preliminary) |
