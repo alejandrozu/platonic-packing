@@ -25,7 +25,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 20 | [3.34969+](dodindod_n20.json) | 3.349698964161 |  | 2.71442 | 0.5321 | ![](dodindod_n20.png) |
 | 21 | [3.39148+](dodindod_n21.json) | 3.391485505499 | -6 + 21√(5)/5 | 2.75892 | 0.5383 | ![](dodindod_n21.png) |
 | 22 | [3.44428+](dodindod_n22.json) | 3.444286634785 |  | 2.80204 | 0.5384 | ![](dodindod_n22.png) |
-| 23 | [3.53928+](dodindod_n23.json) | 3.539283710958 |  | 2.84387 | 0.5188 | ![](dodindod_n23.png) |
+| 23 | [3.53928+](dodindod_n23.json) | 3.539283068209 |  | 2.84387 | 0.5188 | ![](dodindod_n23.png) |
 | 24 | [3.57860+](dodindod_n24.json) | 3.578599942831 |  | 2.88450 | 0.5237 | ![](dodindod_n24.png) |
 | 25 | [3.60237+](dodindod_n25.json) | 3.602375616426 |  | 2.92402 | 0.5348 | ![](dodindod_n25.png) |
 | 26 | [3.63718+](dodindod_n26.json) | 3.637181141214 |  | 2.96250 | 0.5404 | ![](dodindod_n26.png) |
@@ -43,7 +43,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 38 | [4.12050+](dodindod_n38.json) | 4.120500635173 |  | 3.36198 | 0.5432 | ![](dodindod_n38.png) |
 | 39 | [4.14221+](dodindod_n39.json) | 4.142216273526 |  | 3.39121 | 0.5487 | ![](dodindod_n39.png) |
 | 40 | [4.17626+](dodindod_n40.json) | 4.176265814256 |  | 3.41995 | 0.5492 | ![](dodindod_n40.png) |
-| 41 | [4.21499+](dodindod_n41.json) | 4.214991380631 |  | 3.44822 | 0.5475 | ![](dodindod_n41.png) |
+| 41 | [4.21499+](dodindod_n41.json) | 4.214991142768 |  | 3.44822 | 0.5475 | ![](dodindod_n41.png) |
 | 42 | [4.21759+](dodindod_n42.json) | 4.217595901445 |  | 3.47603 | 0.5598 | ![](dodindod_n42.png) |
 | 43 | [4.23606+](dodindod_n43.json) | 4.236068948320 | 2 + √5 | 3.50340 | 0.5657 | ![](dodindod_n43.png) |
 | 44 | [4.30776+](dodindod_n44.json) | 4.307768601522 |  | 3.53035 | 0.5504 | ![](dodindod_n44.png) |
@@ -54,20 +54,20 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 49 | [4.43648+](dodindod_n49.json) | 4.436488011673 |  | 3.65931 | 0.5611 | ![](dodindod_n49.png) |
 | 50 | [4.51901+](dodindod_n50.json) | 4.519013814061 |  | 3.68403 | 0.5418 | ![](dodindod_n50.png) |
 | 51 | [4.52822+](dodindod_n51.json) | 4.528227556279 |  | 3.70843 | 0.5493 | ![](dodindod_n51.png) |
-| 52 | [4.55249+](dodindod_n52.json) | 4.552489989449 |  | 3.73251 | 0.5511 | ![](dodindod_n52.png) |
+| 52 | [4.55248+](dodindod_n52.json) | 4.552489566506 |  | 3.73251 | 0.5511 | ![](dodindod_n52.png) |
 | 53 | [4.56601+](dodindod_n53.json) | 4.566011910265 |  | 3.75629 | 0.5568 | ![](dodindod_n53.png) |
 | 54 | [4.58195+](dodindod_n54.json) | 4.581956805313 |  | 3.77976 | 0.5614 | ![](dodindod_n54.png) |
 | 55 | [4.60857+](dodindod_n55.json) | 4.608574782555 |  | 3.80295 | 0.5619 | ![](dodindod_n55.png) |
 | 56 | [4.62072+](dodindod_n56.json) | 4.620722863278 |  | 3.82586 | 0.5676 | ![](dodindod_n56.png) |
 | 57 | [4.69385+](dodindod_n57.json) | 4.693858032552 |  | 3.84850 | 0.5512 | ![](dodindod_n57.png) |
-| 58 | [4.71488+](dodindod_n58.json) | 4.714885676809 |  | 3.87088 | 0.5534 | ![](dodindod_n58.png) |
-| 59 | [4.71510+](dodindod_n59.json) | 4.715103722957 |  | 3.89300 | 0.5628 | ![](dodindod_n59.png) |
+| 58 | [4.71488+](dodindod_n58.json) | 4.714885139535 |  | 3.87088 | 0.5534 | ![](dodindod_n58.png) |
+| 59 | [4.71510+](dodindod_n59.json) | 4.715103262379 |  | 3.89300 | 0.5628 | ![](dodindod_n59.png) |
 | 60 | [4.72419+](dodindod_n60.json) | 4.724199710207 |  | 3.91487 | 0.5691 | ![](dodindod_n60.png) |
 | 61 | [4.73770+](dodindod_n61.json) | 4.737700208924 |  | 3.93650 | 0.5736 | ![](dodindod_n61.png) |
 | 62 | [4.76995+](dodindod_n62.json) | 4.769953665858 |  | 3.95789 | 0.5713 | ![](dodindod_n62.png) |
 | 63 | [4.81786+](dodindod_n63.json) | 4.817862781665 |  | 3.97906 | 0.5633 | ![](dodindod_n63.png) |
 | 64 | [4.84671+](dodindod_n64.json) | 4.846718226468 |  | 4.00000 | 0.5621 | ![](dodindod_n64.png) |
-| 65 | [4.85833+](dodindod_n65.json) | 4.858338588830 |  | 4.02073 | 0.5668 | ![](dodindod_n65.png) |
+| 65 | [4.85833+](dodindod_n65.json) | 4.858338319504 |  | 4.02073 | 0.5668 | ![](dodindod_n65.png) |
 | 66 | [4.90373+](dodindod_n66.json) | 4.903737246958 |  | 4.04124 | 0.5597 | ![](dodindod_n66.png) |
 | 67 | [5.00000+](dodindod_n67.json) | 5.000001200000 | 5 | 4.06155 | 0.5360 | ![](dodindod_n67.png) |
 | 68 | [5.00000+](dodindod_n68.json) | 5.000001200000 | 5 | 4.08166 | 0.5440 | ![](dodindod_n68.png) |
@@ -78,7 +78,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 73 | [5.00000+](dodindod_n73.json) | 5.000001200000 | 5 | 4.17934 | 0.5840 | ![](dodindod_n73.png) |
 | 74 | [5.00000+](dodindod_n74.json) | 5.000001200000 | 5 | 4.19834 | 0.5920 | ![](dodindod_n74.png) |
 | 75 | [5.00000+](dodindod_n75.json) | 5.000001200000 |  | 4.21716 | 0.6000 | ![](dodindod_n75.png) |
-| 76 | [5.02285+](dodindod_n76.json) | 5.022850258963 |  | 4.23582 | 0.5997 | ![](dodindod_n76.png) |
+| 76 | [5.02280+](dodindod_n76.json) | 5.022809661992 |  | 4.23582 | 0.5998 | ![](dodindod_n76.png) |
 | 77 | [5.14006+](dodindod_n77.json) | 5.140066719165 |  | 4.25432 | 0.5670 | ![](dodindod_n77.png) |
 | 78 | [5.17892+](dodindod_n78.json) | 5.178924566571 |  | 4.27266 | 0.5615 | ![](dodindod_n78.png) |
 | 79 | [5.19271+](dodindod_n79.json) | 5.192713421081 |  | 4.29084 | 0.5642 | ![](dodindod_n79.png) |
@@ -101,5 +101,5 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 96 | [5.56828+](dodindod_n96.json) | 5.568289269632 |  | 4.57886 | 0.5560 | ![](dodindod_n96.png) |
 | 97 | [5.57860+](dodindod_n97.json) | 5.578607279726 |  | 4.59470 | 0.5587 | ![](dodindod_n97.png) |
 | 98 | [5.58441+](dodindod_n98.json) | 5.584414500879 |  | 4.61044 | 0.5627 | ![](dodindod_n98.png) |
-| 99 | [5.60539+](dodindod_n99.json) | 5.605394935777 |  | 4.62607 | 0.5621 | ![](dodindod_n99.png) |
+| 99 | [5.58845+](dodindod_n99.json) | 5.588450244978 |  | 4.62607 | 0.5672 | ![](dodindod_n99.png) |
 | 100 | [5.61800+](dodindod_n100.json) | 5.618003580621 |  | 4.64159 | 0.5640 | ![](dodindod_n100.png) |

@@ -34,7 +34,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 29 | [3.77348+](icoinico_n29.json) | 3.773486164608 |  | 3.07232 | 0.5397 | ![](icoinico_n29.png) |
 | 30 | [3.82215+](icoinico_n30.json) | 3.822156594316 |  | 3.10723 | 0.5373 | ![](icoinico_n30.png) |
 | 31 | [3.85695+](icoinico_n31.json) | 3.856958560588 |  | 3.14138 | 0.5403 | ![](icoinico_n31.png) |
-| 32 | [3.87762+](icoinico_n32.json) | 3.877628213794 |  | 3.17480 | 0.5488 | ![](icoinico_n32.png) |
+| 32 | [3.87674+](icoinico_n32.json) | 3.876744024435 |  | 3.17480 | 0.5492 | ![](icoinico_n32.png) |
 | 33 | [3.87762+](icoinico_n33.json) | 3.877628213796 |  | 3.20753 | 0.5660 | ![](icoinico_n33.png) |
 | 34 | [3.90016+](icoinico_n34.json) | 3.900159715990 |  | 3.23961 | 0.5731 | ![](icoinico_n34.png) |
 | 35 | [3.93597+](icoinico_n35.json) | 3.935976552531 |  | 3.27107 | 0.5740 | ![](icoinico_n35.png) |
@@ -84,10 +84,10 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 79 | [5.17569+](icoinico_n79.json) | 5.175694431712 |  | 4.29084 | 0.5698 | ![](icoinico_n79.png) |
 | 80 | [5.18772+](icoinico_n80.json) | 5.187723713489 |  | 4.30887 | 0.5730 | ![](icoinico_n80.png) |
 | 81 | [5.19372+](icoinico_n81.json) | 5.193729187264 |  | 4.32675 | 0.5782 | ![](icoinico_n81.png) |
-| 82 | [5.19485+](icoinico_n82.json) | 5.194854910338 |  | 4.34448 | 0.5849 | ![](icoinico_n82.png) |
+| 82 | [5.19485+](icoinico_n82.json) | 5.194854680043 |  | 4.34448 | 0.5849 | ![](icoinico_n82.png) |
 | 83 | [5.24040+](icoinico_n83.json) | 5.240402377302 |  | 4.36207 | 0.5767 | ![](icoinico_n83.png) |
 | 84 | [5.25857+](icoinico_n84.json) | 5.258579140092 |  | 4.37952 | 0.5777 | ![](icoinico_n84.png) |
-| 85 | [5.26024+](icoinico_n85.json) | 5.260240464529 |  | 4.39683 | 0.5840 | ![](icoinico_n85.png) |
+| 85 | [5.26024+](icoinico_n85.json) | 5.260240237662 |  | 4.39683 | 0.5840 | ![](icoinico_n85.png) |
 | 86 | [5.36695+](icoinico_n86.json) | 5.366951936956 |  | 4.41400 | 0.5563 | ![](icoinico_n86.png) |
 | 87 | [5.38046+](icoinico_n87.json) | 5.380464302079 |  | 4.43105 | 0.5585 | ![](icoinico_n87.png) |
 | 88 | [5.39474+](icoinico_n88.json) | 5.394745009328 |  | 4.44796 | 0.5605 | ![](icoinico_n88.png) |
