@@ -1,0 +1,226 @@
+{
+ "problem": "min/icosahedra_in_tetrahedron",
+ "piece": "icosahedron",
+ "container": "tetrahedron",
+ "n": 15,
+ "s": 8.50332,
+ "s_plus": "8.50332+",
+ "s_full": 8.5033258300163,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0500000080515548e-07,
+  "min_wall_gap": 1.0000001959831195e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: unit-edge copy of the canonical piece solid (solids.py) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical unit-edge container solid, centred at the origin, canonical orientation",
+ "method": "soft-to-rigid homotopy (inscribed balls hardened into the solid under inward pressure), then SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-20",
+ "pieces": [
+  [
+   1.6973625109415635,
+   1.6973625109415635,
+   1.6973625109415635,
+   0.7071067811865476,
+   2.6306827741328282e-17,
+   -6.548385806516378e-17,
+   0.7071067811865475
+  ],
+  [
+   -0.0695711118318323,
+   -0.06508429886835665,
+   1.6759894038937484,
+   0.0008890285483557742,
+   0.8083349686015071,
+   -0.50083012985715,
+   0.30945592447311654
+  ],
+  [
+   -0.5343248510654061,
+   0.5163959383309173,
+   -1.679433598207075,
+   0.5215828058425938,
+   1.0642826145616904e-16,
+   0.8048167079274386,
+   0.28323390208484445
+  ],
+  [
+   -1.6973625109415635,
+   1.6973625109415635,
+   -1.6973625109415635,
+   0.5,
+   -0.8090169943749475,
+   0.30901699437494734,
+   1.942890293094024e-16
+  ],
+  [
+   -1.3558422968666135,
+   0.7070686954868782,
+   -0.3932488833980643,
+   0.00893198518050575,
+   0.7941335991482043,
+   -0.507001629126814,
+   0.3349946184752988
+  ],
+  [
+   -0.06518165614549576,
+   1.676005590615247,
+   -0.0696997146482064,
+   0.0003071515459875096,
+   -0.8081793346975177,
+   0.5007016178988374,
+   -0.31007089263472026
+  ],
+  [
+   -0.39324888339806297,
+   -1.3558422968666115,
+   0.7070686954868788,
+   0.010345999350993014,
+   0.7924493619454277,
+   -0.5119511247213528,
+   0.33139555661815356
+  ],
+  [
+   -0.04799360280192564,
+   -0.04799360280192337,
+   -0.047993602801923455,
+   0.7962421920668646,
+   6.971641516152696e-17,
+   0.5546419530442972,
+   -0.24160023902256741
+  ],
+  [
+   0.8246844540698194,
+   0.8246844540698199,
+   0.8246844540698194,
+   0.4998744818150491,
+   -0.8090648435976231,
+   0.3090945105013412,
+   -0.00040603254303134083
+  ],
+  [
+   -1.697362510941564,
+   -1.6973625109415635,
+   1.6973625109415635,
+   0.8090169943749475,
+   -0.5,
+   -3.430777821555291e-17,
+   -0.30901699437494734
+  ],
+  [
+   -1.679433598207075,
+   -0.5343248510654065,
+   0.5163959383309179,
+   0.824377707864146,
+   -0.019560999936707558,
+   0.30279490202155274,
+   0.47784308027624633
+  ],
+  [
+   1.6760017822884428,
+   -0.06968342036412017,
+   -0.06517074642843199,
+   0.0007660860743383897,
+   0.5005021019579935,
+   0.3079598131332904,
+   -0.8091092710769454
+  ],
+  [
+   0.5163959383309175,
+   -1.6794335982070743,
+   -0.5343248510654065,
+   0.0,
+   0.8048167079274384,
+   -0.5215828058425941,
+   -0.2832339020848442
+  ],
+  [
+   0.7070686954868791,
+   -0.3932488833980624,
+   -1.3558422968666102,
+   0.48753629749011246,
+   -0.8135989307849056,
+   0.3155292868385976,
+   -0.028397316817207516
+  ],
+  [
+   1.6973625109415635,
+   -1.6973625109415635,
+   -1.6973625109415635,
+   3.430777821555291e-17,
+   0.8090169943749476,
+   -0.49999999999999994,
+   0.30901699437494745
+  ]
+ ],
+ "record_id": "icointet_n15",
+ "title": "15 unit icosahedra in a tetrahedron",
+ "source": {
+  "hash": "5dcdce6d278fb2de",
+  "clear": 1e-07,
+  "cap": 8.6347099249283
+ },
+ "s_tight": 8.503325340118,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 6.524048494505748,
+ "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by PolyPack (Michael Sinko using Opus 5.5) (starting from the packing of Berthold, Kamp, Mexi, Pokutta and P\u00f3lik))",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Platonic solids, basin-hopping search and exact certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "konoha-ily2 (Hirotaka Nakano)",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "record_file": "records/community/icointet/icointet_n15_submission_247_25e1d204455b.json"
+ },
+ "density": 0.45163238872925593,
+ "symmetrized": {
+  "from": "records/icointet/icointet_n15.json",
+  "from_source_hash": "5dcdce6d278fb2de",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 5,
+   "stabilizer_sum": 10,
+   "stabilizers": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 6,
+   "stabilizer_sum": 12,
+   "stabilizers": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}
