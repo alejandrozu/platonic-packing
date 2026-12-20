@@ -1,0 +1,176 @@
+{
+ "problem": "min/cube_in_icosahedron",
+ "piece": "cube",
+ "container": "icosahedron",
+ "n": 14,
+ "s_full": 2.3692458931762705,
+ "pieces": [
+  [
+   0.06980141296384428,
+   0.7402790807561815,
+   -1.1211581876753367,
+   0.10191726853296783,
+   -0.7537562284843191,
+   0.3108234839482115,
+   0.5699589285397412
+  ],
+  [
+   0.21218175842372874,
+   -0.10680211719784437,
+   -0.02566520883396357,
+   0.40390719215269605,
+   0.7848810030701993,
+   -0.4593646141508572,
+   0.09901990917425092
+  ],
+  [
+   -1.0867223823227607,
+   0.3348119301359926,
+   -0.256984514063458,
+   0.1696022574807062,
+   0.3714533784181252,
+   -0.5320935229746008,
+   -0.741710148729062
+  ],
+  [
+   0.6879602633057271,
+   1.1529579668273509,
+   0.039672483866332174,
+   0.22808912894157982,
+   0.6478268406000381,
+   0.6512527855960254,
+   -0.3227468715731595
+  ],
+  [
+   -0.1714168523984649,
+   -0.7760875244649702,
+   1.0382370922449242,
+   0.16468362126000788,
+   -0.5228728448088559,
+   0.5203486837875022,
+   0.6547675467910719
+  ],
+  [
+   0.7102338995873451,
+   0.47794588117025316,
+   0.82323878259297,
+   0.9127476957348196,
+   0.3791945065910454,
+   0.06106161377524347,
+   -0.13919284976288748
+  ],
+  [
+   -1.1446325579540293,
+   -0.026213011417534866,
+   0.7062417267867945,
+   0.1051940652529387,
+   0.735325869498014,
+   0.3136423688293601,
+   -0.5914884096562315
+  ],
+  [
+   -0.31420259318002525,
+   1.1993901265581348,
+   0.07663031568733081,
+   0.04094216546413519,
+   0.053006213738268776,
+   -0.2880068765354147,
+   0.9552832666076354
+  ],
+  [
+   0.856020208790685,
+   -0.7445490841133332,
+   0.4970744945591293,
+   0.3201867996934904,
+   0.8904648656607922,
+   0.2113809242043587,
+   -0.2446851879625312
+  ],
+  [
+   -0.4335611251506207,
+   -0.18303562445845495,
+   -1.1923838052637898,
+   0.6338272522038085,
+   -0.6859112179508322,
+   0.3408639201469181,
+   -0.10770609729746614
+  ],
+  [
+   -0.4660833185990527,
+   0.6991123814351604,
+   0.9693869871018137,
+   0.18660444652004696,
+   0.41214778378290445,
+   0.43710243015217465,
+   0.7773380541417296
+  ],
+  [
+   -0.7432820270731172,
+   -1.1199850184089484,
+   0.09198110210363288,
+   0.19211256358646434,
+   0.46335412412522287,
+   0.022766504799840926,
+   -0.8647990545945243
+  ],
+  [
+   1.0391139160548895,
+   0.08717260098084073,
+   -0.669120538629986,
+   0.7909551039212094,
+   0.37025811788547325,
+   -0.2855461186368525,
+   -0.39466740915905946
+  ],
+  [
+   0.13162203934520927,
+   -1.1994598693117342,
+   -0.47646523452781964,
+   0.5087973968086938,
+   0.7388852111865508,
+   -0.36389642556545543,
+   0.25050597827434723
+  ]
+ ],
+ "s": 2.36924,
+ "s_plus": "2.36924+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 3e-07,
+  "min_wall_gap": 2e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+ "date": "2026-12-20",
+ "record_id": "cubinico_n14_submission_247_368582be2630",
+ "title": "14 cubes in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.8582807743739411,
+ "density": 0.4825069705106172,
+ "found_by": "konoha-ily2 (Hirotaka Nakano)",
+ "credit": "konoha-ily2 (Hirotaka Nakano), submitted in https://github.com/alejandrozu/platonic-packing/issues/247",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "credit": "konoha-ily2 (Hirotaka Nakano)",
+  "kind": "construction",
+  "replayed_on": "2026-12-20",
+  "witness_sha256": "fa79a625ce71aff0156eea709e8ce5698a0b67db9d282332e3298087135cc480",
+  "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+  "archive": "https://github.com/user-attachments/files/36502257/packing_updates_648_with_sources_2026-12-17.zip",
+  "archive_sha256": "e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0"
+ },
+ "previous_record": {
+  "s_full": 2.3699406778952,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/146)",
+  "date": "2026-11-21"
+ },
+ "case_id": "cubinico_n14"
+}

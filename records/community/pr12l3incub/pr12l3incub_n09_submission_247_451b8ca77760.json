@@ -1,0 +1,131 @@
+{
+ "problem": "min/prism12_l3_in_cube",
+ "piece": "prism12_l3",
+ "container": "cube",
+ "n": 9,
+ "s_full": 8.557700160519,
+ "pieces": [
+  [
+   0.048202733840476,
+   -0.035460965269933295,
+   0.04371728111324132,
+   -0.6060927290462829,
+   -0.48211216879131213,
+   -0.03555463838686429,
+   -0.6318100485745513
+  ],
+  [
+   -2.412824017141536,
+   2.410728716916379,
+   2.7788495306127894,
+   -2.2990848911796877e-11,
+   -0.7933945641942134,
+   0.6087930612072686,
+   -7.619652769544531e-11
+  ],
+  [
+   -2.374892767219863,
+   -2.7788495306253473,
+   -2.4086097004758678,
+   0.6546498564869383,
+   -0.6546498564524671,
+   -0.2678858490259048,
+   -0.26788584914342795
+  ],
+  [
+   2.405705731881427,
+   2.778849530385286,
+   2.4057057318909676,
+   -0.0973407401734472,
+   -0.0973407401518373,
+   0.6997640743392753,
+   -0.6997640743098539
+  ],
+  [
+   -2.6319868592924784,
+   2.254564145563715,
+   -2.3908820708715024,
+   0.6471799948912413,
+   -0.26753856660394437,
+   -0.6576854323214771,
+   0.2775446661425715
+  ],
+  [
+   2.2172148756821914,
+   -2.332902775268423,
+   2.4098231233539833,
+   -0.6135995451403246,
+   0.06050753283407658,
+   0.027872186441989605,
+   -0.786802121182234
+  ],
+  [
+   2.397076075554563,
+   -2.397076075663112,
+   -2.7788495303696683,
+   2.3901019826250987e-11,
+   0.6232106953677145,
+   0.7845267168310448,
+   -4.026300149929338e-12
+  ],
+  [
+   2.4128240176229885,
+   2.4128240172511304,
+   -2.7788495304540386,
+   -0.9900381894131157,
+   1.0068875028430552e-11,
+   -3.918471582073462e-11,
+   0.13034099983330447
+  ],
+  [
+   -2.4128240169826976,
+   -2.778849530322933,
+   2.412824016859989,
+   -0.09223736248938696,
+   -0.09223736250825604,
+   0.7006123246295041,
+   -0.700612324629675
+  ]
+ ],
+ "s": 8.5577,
+ "s_plus": "8.55770+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.244995e-06,
+  "min_wall_gap": 5.493014e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Randomized packing search followed by numerical refinement and exact certification.",
+ "date": "2026-12-20",
+ "record_id": "pr12l3incub_n09_submission_247_451b8ca77760",
+ "title": "9 prism12 l3s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 6.711364949783015,
+ "density": 0.4823489848031772,
+ "found_by": "konoha-ily2 (Hirotaka Nakano)",
+ "credit": "konoha-ily2 (Hirotaka Nakano), submitted in https://github.com/alejandrozu/platonic-packing/issues/247",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "credit": "konoha-ily2 (Hirotaka Nakano)",
+  "kind": "construction",
+  "replayed_on": "2026-12-20",
+  "witness_sha256": "12ad1d1cb94f14db13145403187b08cb46eae51dc9e7fa91b061c774679f7da2",
+  "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+  "archive": "https://github.com/user-attachments/files/36502257/packing_updates_648_with_sources_2026-12-17.zip",
+  "archive_sha256": "e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0"
+ },
+ "previous_record": {
+  "s_full": 8.6466882286183,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/216)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr12l3incub_n09"
+}

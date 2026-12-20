@@ -1,0 +1,134 @@
+{
+ "problem": "min/antiprism5_in_antiprism5",
+ "piece": "antiprism5",
+ "container": "antiprism5",
+ "n": 9,
+ "s_full": 2.54411999534375,
+ "pieces": [
+  [
+   -0.40589583759193265,
+   1.2492189371646516,
+   -0.6567532611158544,
+   1.9931159104430535e-17,
+   -0.9510565162951536,
+   -0.30901699437494745,
+   -1.1016606308704416e-17
+  ],
+  [
+   -1.1015084870712042,
+   -0.6524628627269854,
+   0.4532828620809368,
+   5.151583691161275e-17,
+   -0.5877852522924731,
+   -0.8090169943749476,
+   -1.5423332262983127e-17
+  ],
+  [
+   -0.2801442152838515,
+   -1.2492189371646516,
+   -0.4532828620809373,
+   0.8090169943749476,
+   -6.907090840595971e-16,
+   -1.50885473677677e-16,
+   -0.5877852522924731
+  ],
+  [
+   0.6267950967226165,
+   0.8627094389689892,
+   -6.941799644754596e-16,
+   0.883827250031053,
+   0.11411940625795781,
+   0.3512234179123316,
+   -0.2871728816024547
+  ],
+  [
+   0.3430200264378913,
+   -1.2492189371646514,
+   0.5550180615983962,
+   1.0,
+   -7.210300234015976e-17,
+   8.495146507392867e-17,
+   8.65491245262487e-17
+  ],
+  [
+   -0.9100462994315999,
+   0.8829321861245899,
+   0.3515476625634793,
+   0.3090169943749473,
+   -2.4739208287505453e-16,
+   1.163536827991392e-17,
+   0.9510565162951538
+  ],
+  [
+   -1.2940768280500003,
+   -0.059798449915393806,
+   -0.5550180615983968,
+   2.0160343043820618e-18,
+   2.9306325229135445e-17,
+   -1.0,
+   3.1725493729362293e-17
+  ],
+  [
+   1.1209381812529127,
+   -0.592664412811592,
+   -0.35154766256348036,
+   0.8090169943749475,
+   -5.195480612272164e-16,
+   5.617606806350021e-16,
+   0.5877852522924732
+  ],
+  [
+   1.3135065222317088,
+   -1.0668710976154812e-16,
+   0.6567532611158543,
+   2.5465468659971773e-17,
+   0.5877852522924732,
+   -0.8090169943749475,
+   -6.253625402486984e-17
+  ]
+ ],
+ "s": 2.54411,
+ "s_plus": "2.54411+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 3.621007e-07,
+  "min_wall_gap": 2e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-20",
+ "record_id": "ap5inap5_n09_submission_247_a4df015ffbe5",
+ "title": "9 pentagonal antiprisms in a pentagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.5465497947917777,
+ "found_by": "konoha-ily2 (Hirotaka Nakano)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "credit": "konoha-ily2 (Hirotaka Nakano)",
+  "kind": "construction",
+  "replayed_on": "2026-12-20",
+  "witness_sha256": "77ca642d519fd2c43bdb69dd74113a8401b4e17d55b30761157fe8b0e6162804",
+  "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+  "archive": "https://github.com/user-attachments/files/36502257/packing_updates_648_with_sources_2026-12-17.zip",
+  "archive_sha256": "e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0"
+ },
+ "refined_by": "konoha-ily2 (Hirotaka Nakano)",
+ "refinement_credit": "konoha-ily2 (Hirotaka Nakano)",
+ "refinement": "Refinement or seeded search from catalogue record ap5inap5_n09. https://github.com/alejandrozu/platonic-packing/blob/1a849b37/records/ap5inap5/ap5inap5_n09.json",
+ "previous_record": {
+  "s_full": 2.5504427987006,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by Alejandro Zarzuelo)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap5inap5_n09"
+}

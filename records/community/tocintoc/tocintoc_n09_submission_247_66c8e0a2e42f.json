@@ -1,0 +1,134 @@
+{
+ "problem": "min/truncated_octahedron_in_truncated_octahedron",
+ "piece": "truncated_octahedron",
+ "container": "truncated_octahedron",
+ "n": 9,
+ "s_full": 2.615359979987333,
+ "pieces": [
+  [
+   -0.05067787953429679,
+   2.275666147409565,
+   -0.9670288006032276,
+   0.5147648569265927,
+   -0.47760368910512657,
+   0.4781561072044727,
+   -0.5275211800198957
+  ],
+  [
+   -1.0550889296491188,
+   -0.007954202736932496,
+   -2.151796981568321,
+   0.7001759327888295,
+   0.12404231807971663,
+   -0.7023479909889445,
+   0.03277904852946023
+  ],
+  [
+   -1.6507171466480994,
+   -1.7759784946609647,
+   3.9943945512165274e-17,
+   0.4999999999999999,
+   0.5000000000000001,
+   -0.5000000000000001,
+   -0.5000000000000001
+  ],
+  [
+   1.5848322513109854,
+   0.07542830850656398,
+   -1.4547266900514162,
+   0.17061341400642016,
+   0.3295973909942535,
+   -0.3255916396079186,
+   0.8696244632186254
+  ],
+  [
+   1.1539874069310536e-16,
+   -1.3053746613533184,
+   2.1213209799557458,
+   7.563887922646204e-17,
+   8.657357526055123e-17,
+   -1.6001938904242206e-18,
+   -1.0
+  ],
+  [
+   -2.1180142888467968,
+   0.8928183391251397,
+   0.07323782299345873,
+   0.8836513892350473,
+   -0.30998616987831956,
+   -0.021023575091780062,
+   -0.3501811046837064
+  ],
+  [
+   2.2077082745060794,
+   4.601741039370318e-16,
+   1.2189873668029847,
+   0.7071067811865475,
+   0.7071067811865476,
+   3.6071203932654296e-16,
+   1.932940464188998e-16
+  ],
+  [
+   -0.11922788469430305,
+   1.4191339607833666,
+   1.6635296917305906,
+   0.45409406120137646,
+   0.4554058586520049,
+   -0.0035329881373059382,
+   -0.7657621076299691
+  ],
+  [
+   1.1777108266262284,
+   -2.248984814682836,
+   -5.005658578377716e-17,
+   -1.0104273337287157e-16,
+   4.012299539478951e-17,
+   -1.0,
+   1.4482182650413388e-16
+  ]
+ ],
+ "s": 2.61535,
+ "s_plus": "2.61535+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 7.348469e-07,
+  "min_wall_gap": 2e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "generalized soft-to-rigid homotopy (r-rounding of the solid hardened under inward pressure), basin hopping, then sequential-LP / SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-20",
+ "record_id": "tocintoc_n09_submission_247_66c8e0a2e42f",
+ "title": "9 truncated octahedra in a truncated octahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.503092783454614,
+ "found_by": "konoha-ily2 (Hirotaka Nakano)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Archimedean, Catalan, prism and antiprism solids, basin-hopping search and certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "credit": "konoha-ily2 (Hirotaka Nakano)",
+  "kind": "construction",
+  "replayed_on": "2026-12-20",
+  "witness_sha256": "165e63e5c22597d3e82b37bbc967e23587ea785dbe8e52614aab68e1122e4b1d",
+  "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+  "archive": "https://github.com/user-attachments/files/36502257/packing_updates_648_with_sources_2026-12-17.zip",
+  "archive_sha256": "e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0"
+ },
+ "refined_by": "konoha-ily2 (Hirotaka Nakano)",
+ "refinement_credit": "konoha-ily2 (Hirotaka Nakano)",
+ "refinement": "Refinement or seeded search from catalogue record tocintoc_n09. https://github.com/alejandrozu/platonic-packing/blob/1a849b37/records/tocintoc/tocintoc_n09.json",
+ "previous_record": {
+  "s_full": 2.6156873046363,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by Alejandro Zarzuelo)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tocintoc_n09"
+}

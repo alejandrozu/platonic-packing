@@ -1,0 +1,140 @@
+{
+ "problem": "min/triakis_tetrahedron_in_triakis_tetrahedron",
+ "piece": "triakis_tetrahedron",
+ "container": "triakis_tetrahedron",
+ "n": 10,
+ "s_full": 2.58393194465,
+ "pieces": [
+  [
+   1.6800129989729422,
+   0.23491880088701256,
+   -0.23491880188740724,
+   0.5770936045196151,
+   -0.5770936041700233,
+   -7.881627300365804e-10,
+   0.5770936045659227
+  ],
+  [
+   -0.024404994286936682,
+   -1.6567611002751965,
+   -0.030123139726570488,
+   0.01036702048707981,
+   0.017476555309386313,
+   0.02134778480283586,
+   -1.0001150151662683
+  ],
+  [
+   1.6777889946199598,
+   -1.6776907300433899,
+   1.6747676299982057,
+   -0.28889829528061817,
+   -0.8660764687970389,
+   0.28844001611946357,
+   0.2883419096018226
+  ],
+  [
+   -0.09912233073279868,
+   0.14721420934956467,
+   -1.5044908350146275,
+   0.9215286368226874,
+   -0.21001473935476037,
+   -0.19585851082681316,
+   -0.2557975929919753
+  ],
+  [
+   1.6243201456895646,
+   1.655546197411012,
+   -1.6517800805143596,
+   0.29485921817575134,
+   0.2937732071203093,
+   -0.29086780891705905,
+   0.8618398042402322
+  ],
+  [
+   -1.6362317343471697,
+   -0.10599196674543852,
+   -0.05043882964307938,
+   0.2827565388521817,
+   -0.2755493707212076,
+   -0.19002886917420683,
+   -0.8990890130044928
+  ],
+  [
+   0.1026511960277863,
+   -0.09174238229456322,
+   1.6260490943349861,
+   -0.3096058299181083,
+   0.3341141443668151,
+   0.8276241033806744,
+   -0.3292770371952847
+  ],
+  [
+   -1.6420154405830427,
+   1.645723199436379,
+   1.6644357632184383,
+   -0.2820906911231136,
+   0.8751740201279872,
+   -0.28083501991343346,
+   0.27515413499034364
+  ],
+  [
+   -1.5904201943047593,
+   -1.5827716640200864,
+   -1.6279990393872301,
+   0.2905865907215944,
+   -0.2837334657892347,
+   0.30124509132741206,
+   -0.8619262821679543
+  ],
+  [
+   -0.2536616026878077,
+   1.6553851236929031,
+   0.22557148068631025,
+   0.29524296653212473,
+   -0.8555531417778008,
+   0.2976168696294434,
+   0.3037543172850387
+  ]
+ ],
+ "s": 2.58393,
+ "s_plus": "2.58393+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 5.956719e-07,
+  "min_wall_gap": 4.777961e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Randomized packing search followed by numerical refinement and exact certification.",
+ "date": "2026-12-20",
+ "record_id": "kttinktt_n10_submission_247_aaea01907ee7",
+ "title": "10 triakis tetrahedra in a triakis tetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.154434690031884,
+ "density": 0.5796379166078314,
+ "found_by": "konoha-ily2 (Hirotaka Nakano)",
+ "credit": "konoha-ily2 (Hirotaka Nakano), submitted in https://github.com/alejandrozu/platonic-packing/issues/247",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/247",
+  "submitted_by": "konoha-ily2",
+  "credit": "konoha-ily2 (Hirotaka Nakano)",
+  "kind": "construction",
+  "replayed_on": "2026-12-20",
+  "witness_sha256": "845df73b8a225a74d20ebd2af181b55acb762e5fb1fd5c9abdb994c0e03bbc1b",
+  "method": "Batch of 648 full-precision witnesses in 72 problems: 338 Platonic cases and 310 other 3D polyhedral cases. The archive includes `MANIFEST.json`, `records/<record_id>.json`, and `SUMMARY.tsv` (one row per witness, with both scales, percentage decrease and available provenance).\n\n**Record comparison.** The baseline is catalogue commit [`f4eb511`](https://github.com/alejandrozu/platonic-packing/tree/f4eb511ca1b548109db0dc22465e307a39fefab5/records), checked on 17 December 2026. The batch keeps one improving witness per problem and piece count. 308 improve by more than 0.1%, and 65 by more than 1%.\n\n| Record | Catalogue scale | Submitted scale | Decrease |\n|---|---:|---:|---:|\n| `rdoinrdo_n10` | 2.72887230035 | 2.600001643817 | 4.72% |\n| `pr3inpr3_n10` | 2.6423281050599 | 2.52046813146 | 4.61% |\n| `pr8inpr8_n22` | 3.2752453955199 | 3.147594817489 | 3.90% |\n\n**Method and attribution.** The batch combines numerical search, including randomized and GPU searches, with local refinements. `SUMMARY.tsv` distinguishes known starting record IDs from confirmed starting revisions. For 89 witnesses, the original author or credit fields available in the starting record were carried over; my refinements are credited separately. Where the source could not be verified, the corresponding fields are left blank or marked unverified.\n\n**Verification.** All 648 full-precision placements passed `certify_general.py` locally. The supplemented ZIP changes only metadata; coordinates, rotations and container scales are unchanged. This is a submission of feasible packings, not a claim of optimality.\n\nZIP SHA-256: `e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0`.",
+  "archive": "https://github.com/user-attachments/files/36502257/packing_updates_648_with_sources_2026-12-17.zip",
+  "archive_sha256": "e74433a1934c0036cfb3fc5ab34b6d45d6576009a3dd22c694f9ccda35d01ff0"
+ },
+ "previous_record": {
+  "s_full": 2.599523379657,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/218)",
+  "date": "2026-12-16"
+ },
+ "case_id": "kttinktt_n10"
+}
