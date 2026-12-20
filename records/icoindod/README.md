@@ -49,7 +49,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 44 | [2.83485+](icoindod_n44.json) | 2.834858486874 |  | 2.32245 | 0.5499 | ![](icoindod_n44.png) |
 | 45 | [2.85389+](icoindod_n45.json) | 2.853893303814 |  | 2.33992 | 0.5512 | ![](icoindod_n45.png) |
 | 46 | [2.88399+](icoindod_n46.json) | 2.883997226645 |  | 2.35712 | 0.5460 | ![](icoindod_n46.png) |
-| 47 | [2.89596+](icoindod_n47.json) | 2.895965541421 |  | 2.37408 | 0.5509 | ![](icoindod_n47.png) |
+| 47 | [2.89596+](icoindod_n47.json) | 2.895965323227 |  | 2.37408 | 0.5509 | ![](icoindod_n47.png) |
 | 48 | [2.91933+](icoindod_n48.json) | 2.919332022133 |  | 2.39080 | 0.5493 | ![](icoindod_n48.png) |
 | 49 | [2.93582+](icoindod_n49.json) | 2.935820242298 |  | 2.40729 | 0.5513 | ![](icoindod_n49.png) |
 | 50 | [2.94823+](icoindod_n50.json) | 2.948232341939 |  | 2.42355 | 0.5555 | ![](icoindod_n50.png) |
@@ -81,7 +81,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 76 | [3.37954+](icoindod_n76.json) | 3.379548980280 |  | 2.78655 | 0.5606 | ![](icoindod_n76.png) |
 | 77 | [3.37954+](icoindod_n77.json) | 3.379548980280 |  | 2.79872 | 0.5679 | ![](icoindod_n77.png) |
 | 78 | [3.41045+](icoindod_n78.json) | 3.410458425898 |  | 2.81079 | 0.5598 | ![](icoindod_n78.png) |
-| 79 | [3.48703+](icoindod_n79.json) | 3.487032861819 |  | 2.82275 | 0.5305 | ![](icoindod_n79.png) |
+| 79 | [3.46779+](icoindod_n79.json) | 3.467792690341 |  | 2.82275 | 0.5393 | ![](icoindod_n79.png) |
 | 80 | [3.48703+](icoindod_n80.json) | 3.487032864646 |  | 2.83461 | 0.5372 | ![](icoindod_n80.png) |
 | 81 | [3.48764+](icoindod_n81.json) | 3.487644155494 |  | 2.84637 | 0.5436 | ![](icoindod_n81.png) |
 | 82 | [3.49988+](icoindod_n82.json) | 3.499881551228 |  | 2.85803 | 0.5446 | ![](icoindod_n82.png) |

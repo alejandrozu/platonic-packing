@@ -40,7 +40,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 35 | [6.01397+](dodinico_n35.json) | 6.013971460311 |  | 4.97233 | 0.5652 | ![](dodinico_n35.png) |
 | 36 | [6.14069+](dodinico_n36.json) | 6.140695561885 |  | 5.01924 | 0.5461 | ![](dodinico_n36.png) |
 | 37 | [6.21295+](dodinico_n37.json) | 6.212956929974 |  | 5.06529 | 0.5419 | ![](dodinico_n37.png) |
-| 38 | [6.25365+](dodinico_n38.json) | 6.253656929159 |  | 5.11052 | 0.5457 | ![](dodinico_n38.png) |
+| 38 | [6.25229+](dodinico_n38.json) | 6.252291820279 |  | 5.11052 | 0.5461 | ![](dodinico_n38.png) |
 | 39 | [6.30736+](dodinico_n39.json) | 6.307365601947 |  | 5.15496 | 0.5459 | ![](dodinico_n39.png) |
 | 40 | [6.32472+](dodinico_n40.json) | 6.324721135065 |  | 5.19865 | 0.5553 | ![](dodinico_n40.png) |
 | 41 | [6.34609+](dodinico_n41.json) | 6.346094696578 |  | 5.24162 | 0.5635 | ![](dodinico_n41.png) |

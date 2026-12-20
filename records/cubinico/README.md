@@ -16,11 +16,11 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 11 | [2.18110+](cubinico_n11.json) | 2.181101845746 |  | 1.71475 | 0.4859 | ![](cubinico_n11.png) |
 | 12 | [2.21000+](cubinico_n12.json) | 2.210004791548 |  | 1.76521 | 0.5096 | ![](cubinico_n12.png) |
 | 13 | [2.25336+](cubinico_n13.json) | 2.253366438132 |  | 1.81294 | 0.5208 | ![](cubinico_n13.png) |
-| 14 | [2.36994+](cubinico_n14.json) | 2.369940545578 |  | 1.85828 | 0.4821 | ![](cubinico_n14.png) |
+| 14 | [2.36924+](cubinico_n14.json) | 2.369245643871 |  | 1.85828 | 0.4825 | ![](cubinico_n14.png) |
 | 15 | [2.41484+](cubinico_n15.json) | 2.414848713199 |  | 1.90151 | 0.4882 | ![](cubinico_n15.png) |
 | 16 | [2.47104+](cubinico_n16.json) | 2.471049135559 |  | 1.94286 | 0.4861 | ![](cubinico_n16.png) |
 | 17 | [2.51468+](cubinico_n17.json) | 2.514687873998 |  | 1.98252 | 0.4900 | ![](cubinico_n17.png) |
-| 18 | [2.57889+](cubinico_n18.json) | 2.578899792461 |  | 2.02066 | 0.4810 | ![](cubinico_n18.png) |
+| 18 | [2.57889+](cubinico_n18.json) | 2.578899464753 |  | 2.02066 | 0.4810 | ![](cubinico_n18.png) |
 | 19 | [2.61913+](cubinico_n19.json) | 2.619135281245 |  | 2.05741 | 0.4847 | ![](cubinico_n19.png) |
 | 20 | [2.65513+](cubinico_n20.json) | 2.655135914661 |  | 2.09288 | 0.4898 | ![](cubinico_n20.png) |
 | 21 | [2.69252+](cubinico_n21.json) | 2.692526604339 |  | 2.12720 | 0.4931 | ![](cubinico_n21.png) |
@@ -34,16 +34,16 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 29 | [2.95472+](cubinico_n29.json) | 2.954723939226 |  | 2.36883 | 0.5153 | ![](cubinico_n29.png) |
 | 30 | [2.96877+](cubinico_n30.json) | 2.968778345195 |  | 2.39576 | 0.5255 | ![](cubinico_n30.png) |
 | 31 | [3.01825+](cubinico_n31.json) | 3.018257342392 |  | 2.42208 | 0.5168 | ![](cubinico_n31.png) |
-| 32 | [3.02908+](cubinico_n32.json) | 3.029080422918 |  | 2.44785 | 0.5277 | ![](cubinico_n32.png) |
+| 32 | [3.02907+](cubinico_n32.json) | 3.029076670952 |  | 2.44785 | 0.5277 | ![](cubinico_n32.png) |
 | 33 | [3.06455+](cubinico_n33.json) | 3.064558249868 |  | 2.47309 | 0.5256 | ![](cubinico_n33.png) |
-| 34 | [3.07220+](cubinico_n34.json) | 3.072202527089 |  | 2.49782 | 0.5374 | ![](cubinico_n34.png) |
-| 35 | [3.13198+](cubinico_n35.json) | 3.131980451411 |  | 2.52208 | 0.5222 | ![](cubinico_n35.png) |
+| 34 | [3.07201+](cubinico_n34.json) | 3.072016609193 |  | 2.49782 | 0.5375 | ![](cubinico_n34.png) |
+| 35 | [3.11302+](cubinico_n35.json) | 3.113026182273 |  | 2.52208 | 0.5318 | ![](cubinico_n35.png) |
 | 36 | [3.16382+](cubinico_n36.json) | 3.163820950131 |  | 2.54587 | 0.5210 | ![](cubinico_n36.png) |
 | 37 | [3.18724+](cubinico_n37.json) | 3.187243953390 |  | 2.56923 | 0.5238 | ![](cubinico_n37.png) |
 | 38 | [3.21623+](cubinico_n38.json) | 3.216232169036 |  | 2.59217 | 0.5235 | ![](cubinico_n38.png) |
 | 39 | [3.21623+](cubinico_n39.json) | 3.216232179311 |  | 2.61471 | 0.5373 | ![](cubinico_n39.png) |
-| 40 | [3.25324+](cubinico_n40.json) | 3.253243438893 |  | 2.63687 | 0.5325 | ![](cubinico_n40.png) |
-| 41 | [3.27909+](cubinico_n41.json) | 3.279099696488 |  | 2.65866 | 0.5330 | ![](cubinico_n41.png) |
+| 40 | [3.23258+](cubinico_n40.json) | 3.232587513078 |  | 2.63687 | 0.5428 | ![](cubinico_n40.png) |
+| 41 | [3.26936+](cubinico_n41.json) | 3.269361534327 |  | 2.65866 | 0.5378 | ![](cubinico_n41.png) |
 | 42 | [3.27909+](cubinico_n42.json) | 3.279099719545 |  | 2.68010 | 0.5460 | ![](cubinico_n42.png) |
 | 43 | [3.36184+](cubinico_n43.json) | 3.361841044396 |  | 2.70121 | 0.5187 | ![](cubinico_n43.png) |
 | 44 | [3.36884+](cubinico_n44.json) | 3.368848359770 |  | 2.72199 | 0.5275 | ![](cubinico_n44.png) |
@@ -66,8 +66,8 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 61 | [3.66219+](cubinico_n61.json) | 3.662199222358 |  | 3.03514 | 0.5693 | ![](cubinico_n61.png) |
 | 62 | [3.66741+](cubinico_n62.json) | 3.667411276813 |  | 3.05163 | 0.5761 | ![](cubinico_n62.png) |
 | 63 | [3.68338+](cubinico_n63.json) | 3.683381094360 |  | 3.06795 | 0.5778 | ![](cubinico_n63.png) |
-| 64 | [3.70180+](cubinico_n64.json) | 3.701809770797 |  | 3.08410 | 0.5783 | ![](cubinico_n64.png) |
-| 65 | [3.73233+](cubinico_n65.json) | 3.732336586222 |  | 3.10008 | 0.5730 | ![](cubinico_n65.png) |
+| 64 | [3.70162+](cubinico_n64.json) | 3.701627483880 |  | 3.08410 | 0.5784 | ![](cubinico_n64.png) |
+| 65 | [3.73143+](cubinico_n65.json) | 3.731439355971 |  | 3.10008 | 0.5734 | ![](cubinico_n65.png) |
 | 66 | [3.76224+](cubinico_n66.json) | 3.762241349272 |  | 3.11590 | 0.5681 | ![](cubinico_n66.png) |
 | 67 | [3.78492+](cubinico_n67.json) | 3.784923630426 |  | 3.13156 | 0.5664 | ![](cubinico_n67.png) |
 | 68 | [3.79480+](cubinico_n68.json) | 3.794800620091 |  | 3.14706 | 0.5704 | ![](cubinico_n68.png) |
@@ -85,17 +85,17 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 80 | [3.96949+](cubinico_n80.json) | 3.969491037648 |  | 3.32225 | 0.5863 | ![](cubinico_n80.png) |
 | 81 | [4.00438+](cubinico_n81.json) | 4.004386038750 |  | 3.33603 | 0.5782 | ![](cubinico_n81.png) |
 | 82 | [4.00455+](cubinico_n82.json) | 4.004554445442 |  | 3.34971 | 0.5853 | ![](cubinico_n82.png) |
-| 83 | [4.03444+](cubinico_n83.json) | 4.034442865197 | -21/2 + 13√5/2 | 3.36327 | 0.5793 | ![](cubinico_n83.png) |
+| 83 | [4.03157+](cubinico_n83.json) | 4.031571716640 |  | 3.36327 | 0.5806 | ![](cubinico_n83.png) |
 | 84 | [4.04257+](cubinico_n84.json) | 4.042573486278 | 51 - 21√5 | 3.37672 | 0.5828 | ![](cubinico_n84.png) |
-| 85 | [4.04759+](cubinico_n85.json) | 4.047598489580 | -97/2 + 47√5/2 | 3.39007 | 0.5875 | ![](cubinico_n85.png) |
-| 86 | [4.04759+](cubinico_n86.json) | 4.047598489760 | -97/2 + 47√5/2 | 3.40331 | 0.5944 | ![](cubinico_n86.png) |
+| 85 | [4.04757+](cubinico_n85.json) | 4.047570808316 |  | 3.39007 | 0.5875 | ![](cubinico_n85.png) |
+| 86 | [4.04757+](cubinico_n86.json) | 4.047570812023 |  | 3.40331 | 0.5945 | ![](cubinico_n86.png) |
 | 87 | [4.10332+](cubinico_n87.json) | 4.103326596489 | -79/2 + 39√5/2 | 3.41645 | 0.5772 | ![](cubinico_n87.png) |
 | 88 | [4.10613+](cubinico_n88.json) | 4.106135623599 | 129/8 - 43√5/8 | 3.42949 | 0.5826 | ![](cubinico_n88.png) |
 | 89 | [4.11476+](cubinico_n89.json) | 4.114760908661 |  | 3.44243 | 0.5855 | ![](cubinico_n89.png) |
 | 90 | [4.11518+](cubinico_n90.json) | 4.115185788035 |  | 3.45528 | 0.5919 | ![](cubinico_n90.png) |
 | 91 | [4.13776+](cubinico_n91.json) | 4.137768399718 | -54 + 26√5 | 3.46803 | 0.5888 | ![](cubinico_n91.png) |
 | 92 | [4.14226+](cubinico_n92.json) | 4.142261301417 |  | 3.48068 | 0.5933 | ![](cubinico_n92.png) |
-| 93 | [4.18034+](cubinico_n93.json) | 4.180340882849 | -7 + 5√5 | 3.49325 | 0.5835 | ![](cubinico_n93.png) |
+| 93 | [4.17946+](cubinico_n93.json) | 4.179462191141 |  | 3.49325 | 0.5839 | ![](cubinico_n93.png) |
 | 94 | [4.18034+](cubinico_n94.json) | 4.180340939107 | -7 + 5√5 | 3.50573 | 0.5898 | ![](cubinico_n94.png) |
 | 95 | [4.19349+](cubinico_n95.json) | 4.193496506807 | -45 + 22√5 | 3.51811 | 0.5905 | ![](cubinico_n95.png) |
 | 96 | [4.19349+](cubinico_n96.json) | 4.193496550583 | -45 + 22√5 | 3.53041 | 0.5967 | ![](cubinico_n96.png) |
