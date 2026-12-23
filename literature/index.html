@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-root="../" data-repo="https://github.com/alejandrozu/platonic-packing" data-records-version="136dbc659e8acbc6">
+<html lang="en" data-root="../" data-repo="https://github.com/alejandrozu/platonic-packing" data-records-version="b18cba6a98cc7801">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -42,10 +42,14 @@ same problems is Berthold, Kamp, Mexi, Pokutta and Pólik (2026), which treats a
 global optimization solvers. No published container values were found for the 4–6-dimensional problems.</p>
 
 <h2 id="project">This project's write-ups</h2>
-<p>By Alejandro Zarzuelo Urdiales, developed with Claude (Anthropic) as a tool; October 2026. All are in the repository.</p>
+<p>Project reports and preprints by Alejandro Zarzuelo Urdiales. Their sources are in the repository, and the
+<a href="../journal/#papers">Journal collection</a> records their publication and review status.</p>
 <ul>
   <li><a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/FINAL_REPORT.md">Polyhedra in polyhedra: the complete record of the project</a> (9–13 October 2026): the generalized soft-to-rigid method, the nine original problems, every idea that did and did not work.</li>
   <li><a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/MATH.md">Mathematical notes</a>: what the records are, what is proven about them, what is only conjectured, and how the constructions work.</li>
+  <li><a href="../journal/articles/cube-centre-2026-11-10/">Paper I: the cube centre lemma</a>: side 2 is optimal for 2 to 2<sup>d</sup> unit cubes in dimensions 3, 4 and 5, with proofs checked in Lean. Journal preprint.</li>
+  <li><a href="../journal/articles/width-ball-2026-11-10/">Paper II: width, facet and ball bounds</a>: thirty optimal packings, including prism and tetrahedron cases and four-dimensional pairs, with proofs checked in Lean. Journal preprint.</li>
+  <li><a href="../journal/articles/all-dimensions-2026-11-10/">Paper IV: two cubes in every dimension</a>: formal reductions, failed approaches and numerical evidence. The arbitrary-dimensional two-cube conjecture remains open. Journal preprint.</li>
   <li><a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/HIGHER_DIM.md">Regular polytopes in dimensions 4–6</a>: the d-dimensional method, its cost against 3D, nested packings.</li>
   <li><a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/LARGE_N_REVIEW.md">Large n (41–100)</a>: where the time goes and how to mass-produce packings (crystal cuts, faster tightening, the perturbation move).</li>
   <li><a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/SEARCH_METHODS_REVIEW.md">How to search much more efficiently</a>: a literature review, 69,000 logged attempts and a bake-off of search moves.</li>
@@ -57,7 +61,7 @@ global optimization solvers. No published container values were found for the 4�
 <h2 id="sources">Where the project starts, and what it compares against</h2>
 <ul>
   <li><b>Y. Nakajima (2026).</b> <a href="https://github.com/yoheinakajima/soft-to-rigid-packing">soft-to-rigid-packing</a>: the soft-to-rigid method for packing unit cubes in a cube (12 cubes in a cube of side 2.9315), which this project generalizes.</li>
-  <li><b>E. Friedman.</b> <a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a>: catalogue values for cubes in a cube (n = 2–33) and octahedra in a cube (n = 2–30), with constructions by E. Friedman, R. Walsh, H. Lin and others; the only Platonic problems with a catalogue.</li>
+  <li><b>E. Friedman.</b> <a href="https://erich-friedman.github.io/packing/">Erich's Packing Center</a>: historical catalogue values for cubes in a cube (n = 2–33) and octahedra in a cube (n = 2–30), with constructions by E. Friedman, R. Walsh, H. Lin and others.</li>
   <li><b>T. Berthold, D. Kamp, G. Mexi, S. Pokutta, I. Pólik (2026).</b> <a href="https://arxiv.org/abs/2605.04850">Out-of-the-box global optimization for packing problems: new models and improved solutions</a>, arXiv:2605.04850, with a <a href="https://github.com/DominikKamp/Packing">coordinate supplement</a>: all 25 Platonic pairs for n ≤ 30 with the global solvers SCIP and FICO Xpress; non-overlap through Farkas multipliers (the dual form of a separating plane); feasible solutions for 429 of 750 instances, and lower bounds above the volume bound only for n ≤ 2. Sizes there are outer circumradii with unit-circumradius pieces; this site's s = R · ρ<sub>piece</sub>/ρ<sub>container</sub>, ρ = circumradius ÷ edge.</li>
   <li><b>Tencent Hunyuan.</b> <a href="https://github.com/Tencent-Hunyuan/Hyra-results">Hyra-results</a>: published coordinates for cubes and octahedra in a cube.</li>
   <li><b>R. Xu.</b> <a href="https://github.com/ry-xu/square_packing">square_packing</a>: constructions for 34–36 cubes in a cube.</li>
@@ -129,15 +133,17 @@ constraints stay smooth. This is exactly the per-pair constraint of this project
 
 <h2 id="proofs">Proofs, certification and complexity</h2>
 <ul>
-  <li><b>M. Cs. Markót, T. Csendes (2005).</b> <a href="https://doi.org/10.1137/S1052623403425617">A new verified optimization technique for the "packing circles in a unit square" problems</a>. SIAM Journal on Optimization 16(1), 193–219; and <b>M. Cs. Markót (2021)</b>, <a href="https://doi.org/10.1007/s10898-021-01086-z">Improved interval methods for solving circle packing problems in the unit square</a>, Journal of Global Optimization 81(3), 773–803. <i>Interval proofs of optimality reach 33 circles in a square; this site proves that each packing is valid, not that it is optimal.</i></li>
+  <li><b>M. Cs. Markót, T. Csendes (2005).</b> <a href="https://doi.org/10.1137/S1052623403425617">A new verified optimization technique for the "packing circles in a unit square" problems</a>. SIAM Journal on Optimization 16(1), 193–219; and <b>M. Cs. Markót (2021)</b>, <a href="https://doi.org/10.1007/s10898-021-01086-z">Improved interval methods for solving circle packing problems in the unit square</a>, Journal of Global Optimization 81(3), 773–803. <i>Interval proofs of optimality reach 33 circles in a square. In this catalogue, coordinate certificates establish feasibility; the separate optimality proofs below supply lower bounds.</i></li>
+  <li><b>H. Nakano (2026).</b> <a href="../journal/articles/nakano-two-platonic-2026/">Two Platonic solids in a Platonic container</a>, Journal preprint, <a href="https://github.com/alejandrozu/platonic-packing/issues/150">#150</a>. Nineteen two-piece minima complete the 25 ordered Platonic pairs together with earlier results. The later Lean releases prove fifteen values exactly and prove that each of the other four minima is a polynomial root in a stated interval; identifying the unique root there remains a computer-assisted step outside Lean. The <a href="https://github.com/alejandrozu/platonic-packing/blob/main/review/150/REPORT.md">technical report</a> records the verification scope.</li>
+  <li><b>H. Nakano (2026).</b> <a href="../journal/articles/nakano-two-prisms-2026/">Two prisms or antiprisms in a cube</a>, Journal preprint, <a href="https://github.com/alejandrozu/platonic-packing/issues/232">#232</a>. Twenty-one minima are checked in Lean, including three plateau cases with three or four pieces. Polynomial irreducibility and largest-root identification are exact computations outside Lean. See the <a href="https://github.com/alejandrozu/platonic-packing/blob/main/review/232/REPORT.md">technical report</a>.</li>
   <li><b>H. Nakano (2026).</b> <a href="https://doi.org/10.5281/zenodo.23630728">zerogap-packing</a>. <i>Rigidity of the records from their contact equations (whether the contacts fix s), exact verification of touching configurations in multi-quadratic fields, and first-order local-optimality certificates from non-negative contact forces (Farkas' lemma): 44 strict local minima and 18 local minima up to sliding pieces (v1.4.0).</i></li>
   <li><b>M. Abrahamsen, T. Miltzow, N. Seiferth (2020).</b> <a href="https://doi.org/10.1109/FOCS46700.2020.00098">Framework for ∃ℝ-completeness of two-dimensional packing problems</a>. FOCS 2020, 1014–1021. <i>Optimal packings with rotations may need algebraic numbers of unbounded degree: the reason the certificates use a small positive clearance in a fixed number field.</i></li>
 </ul>
 
 <h2 id="open">Open ground</h2>
 <ul>
-  <li>Published values exist only for cubes and octahedra in a cube (n ≤ 33 and n ≤ 30) and, from Berthold et al., for the 25 Platonic pairs with n ≤ 30. For n up to 100, for the Archimedean, Catalan and prism families and for the regular polytopes in dimensions 4–6, the values on this site appear to be the first published.</li>
-  <li>No optimality is known for n ≥ 3 beyond trivial grids (for example k<sup>3</sup> cubes in a cube of side k).</li>
+  <li>Historical finite-packing sources include Friedman's catalogues and Berthold et al.'s 25 Platonic pairs. The current catalogue extends the numerical search to n ≤ 100 in 3D and to regular polytopes in dimensions 4–6, with continuing community improvements and source attribution.</li>
+  <li>Optimality is known in selected cases beyond complete grids. Paper I proves the side-2 cube plateau for 2 ≤ n ≤ 2<sup>d</sup> in dimensions 3–5, and Nakano's <a href="https://github.com/alejandrozu/platonic-packing/issues/232">#232</a> includes three- and four-piece prism/antiprism plateaus. Many other entries remain upper bounds. Consult the <a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/OPTIMALITY.md">optimality guide</a> and <a href="https://github.com/alejandrozu/platonic-packing/blob/main/docs/optimality.json">record-level proof metadata</a> for the precise cases, sources and verification scope.</li>
   <li>Better packings, missing references and corrections are welcome: <a href="../contribute/">contribute</a> or open an <a href="https://github.com/alejandrozu/platonic-packing/issues">issue</a>.</li>
 </ul>
 </article>
@@ -148,7 +154,7 @@ constraints stay smooth. This is exactly the per-pair constraint of this project
 <footer class="foot"><div class="in">
   <p>Certified coordinate constructions and attributed published values, not optimality claims. Generalized packing method by Alejandro Zarzuelo Urdiales, building on Yohei Nakajima's soft-to-rigid cube-packing method. Code, records and certificates: <a href="https://github.com/alejandrozu/platonic-packing">github.com/alejandrozu/platonic-packing</a>. Project code: MIT license; external constructions retain their source attribution.</p>
   <p>This site is updated and maintained by Alejandro Zarzuelo Urdiales.</p>
-  <p>Built 2026-12-20 20:09 UTC+00</p>
+  <p>Built 2026-12-23 03:24 UTC+00</p>
 </div></footer>
 
 </body>
