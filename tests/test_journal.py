@@ -97,6 +97,30 @@ class JournalTests(unittest.TestCase):
                 self.assertFalse(item['accepted_by_journal'])
                 self.assertIn('small revisions', item['version_note'])
 
+    def test_received_manuscripts_do_not_become_issue_preprints(self):
+        data = journal.load_catalogue(ROOT)
+        received = [p for p in data['papers'] if p['group'] == 'submissions']
+        self.assertTrue(received)
+        def page(path, title, desc, body, active, **kwargs):
+            return '<html><head></head><body>' + body + '</body></html>'
+        def fill(body, values, root):
+            return body.replace('{{ROOT}}', root).replace('{{REPO}}', 'https://github.com/alejandrozu/platonic-packing').replace('{{TOC}}', '')
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            journal.build_journal(ROOT, out, 'https://github.com/alejandrozu/platonic-packing',
+                                  'https://polyhedrainpolyhedra.wiki/', page, fill)
+            index = (out/'journal/index.html').read_text(encoding='utf8')
+            issue = (out/'journal/issues/2026-q4/index.html').read_text(encoding='utf8')
+            for item in received:
+                with self.subTest(manuscript=item['id']):
+                    self.assertFalse(item['accepted_by_journal'])
+                    self.assertIn('articles/' + item['id'] + '/', index)
+                    self.assertNotIn('articles/' + item['id'] + '/', issue)
+                    detail = (out/'journal/articles'/item['id']/'index.html').read_text(encoding='utf8')
+                    self.assertIn(journal.RECEIVED_NOTE, detail)
+                    self.assertNotIn(journal.PREPRINT_NOTE, detail)
+                    self.assertIn('Submission and discussion', detail)
+
     def test_journal_and_issue_pages_open_with_the_revision_disclaimer(self):
         def page(path, title, desc, body, active, **kwargs):
             return '<html><head></head><body>' + body + '</body></html>'

@@ -1,21 +1,20 @@
 # platonic-packing
 
-**How small can a Platonic solid be and still hold n unit copies of a Platonic solid?** This repository answers that,
-with proofs of validity, for nine problems — each Platonic solid in a copy of itself, and the dual pairs (cubes in an
-octahedron, octahedra in a cube, dodecahedra in an icosahedron, icosahedra in a dodecahedron) — for n = 2 to 40, using Yohei Nakajima's
-*soft-to-rigid* method: start every piece as its inscribed sphere, then sharpen it into the solid while inward
-pressure shrinks the container. Every packing is **certified in exact arithmetic** (over Q(√2, √3, √5, √7) for the Platonic records; record numbers may be given exactly in that field, see `multiquad.py`).
+**How small a convex container can hold n copies of a polyhedron or higher-dimensional polytope?** The catalogue
+currently covers **10,404 cases in 140 problems, in dimensions 3–6**. Its 10,400 selected coordinate constructions
+are certified in exact arithmetic. Four better published values have source links instead of downloadable coordinates;
+their certified coordinate alternatives remain available. A feasible construction gives an upper bound. Separate
+optimality proofs and their verification scopes are tracked in [docs/OPTIMALITY.md](docs/OPTIMALITY.md).
 
-**Website: [https://alejandrozu.github.io/platonic-packing/](https://alejandrozu.github.io/platonic-packing/)** (moving to polyhedrainpolyhedra.wiki): every record in 3D, the method, the
-certificates, and a page to [check and submit your own packings](https://alejandrozu.github.io/platonic-packing/contribute/)
+**Website: [polyhedrainpolyhedra.wiki](https://polyhedrainpolyhedra.wiki/)**: interactive 3D packings and slices of higher-dimensional constructions, methods,
+certificates, and a page to [check and submit your own packings](https://polyhedrainpolyhedra.wiki/contribute/)
 (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-**Since 12 Oct 2026 the project also covers every Archimedean and Catalan solid packed in itself, and the regular
-prisms and antiprisms (triangular to dodecagonal) packed in themselves and in a cube**: 55 problems and 2,145 cases in
-all, every one with a packing certified exactly by `certify_general.py` (number fields, rational rotations, interval
-arithmetic). Their tables are in [records/families.md](records/families.md); the method is described on the
-[website](https://alejandrozu.github.io/platonic-packing/method/). The rest of this README describes the original nine Platonic
-problems.
+**3D families, n = 2–100:** all 25 ordered Platonic-solid pairs, all 13 Archimedean and 13 Catalan self-packings,
+and 35 prism, antiprism and elongated-prism problems, including self-packings and cube containers. Their 86 problems
+have 8,514 table entries. Family tables are in [records/families.md](records/families.md); the method and exact
+certification are described on the [website](https://polyhedrainpolyhedra.wiki/method/). The result tables below
+show the original nine Platonic problems.
 
 **Since 15 Oct 2026: the 25 Platonic problems go to n = 100** like the other families (n = 41–100 were first filled by
 nested packings, `scripts/compose3d.py`: a packing of one solid inside each piece of another, scales multiply, then
@@ -29,9 +28,9 @@ orthoplex in 5D and 6D (9 problems each, n ≤ 32 and n ≤ 24): 54 problems, 1,
 (`certify_nd.py`), the cost study against 3D and the chosen n ranges are in [docs/HIGHER_DIM.md](docs/HIGHER_DIM.md);
 tables in [records/higher.md](records/higher.md); the website draws each packing as 3D slices.
 
-It generalizes [`yoheinakajima/soft-to-rigid-packing`](https://github.com/yoheinakajima/soft-to-rigid-packing)
-(unit cubes in a cube; his 12-cube record 2.9315185094797) from cubes to all five Platonic solids, as pieces and as
-containers.
+Alejandro Zarzuelo Urdiales generalized [`yoheinakajima/soft-to-rigid-packing`](https://github.com/yoheinakajima/soft-to-rigid-packing)
+(unit cubes in a cube; Nakajima's 12-cube record 2.9315185094797) to the supported polyhedral and polytope families.
+The catalogue also includes independent community constructions with their original methods and attribution.
 
 * **Complete report of the project (9–11 Oct 2026):** [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md) — everything that
   was tried, every result (including what did not work), incidents, lessons, and data appendices.
@@ -40,7 +39,7 @@ containers.
 * **Records:** [records/README.md](records/README.md) (tables with links), [records/SUMMARY.csv](records/SUMMARY.csv)
   (all digits), one folder per problem with record files, checker outputs and pictures.
 * **State of the work and next steps:** [STATUS.md](STATUS.md); chronological log: [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md).
-* **Interactive viewer:** [the website](https://alejandrozu.github.io/platonic-packing/) (built from `web/` by `scripts/site.py`).
+* **Interactive viewer:** [the website](https://polyhedrainpolyhedra.wiki/) (built from `web/` by `scripts/site.py`).
 
 ## October 2026 preprints and reference packet
 
@@ -64,7 +63,7 @@ The formal library also proves exact support and orientation identities for the 
 
 The [materials-science guide](https://polyhedrainpolyhedra.wiki/materials/) connects packing geometry to crystallization, confinement, grains, optical response, porous structures and granular mechanics through 25 primary studies. The [source audit](docs/MATERIALS_SCIENCE.md) distinguishes established physical results from proposed uses of this catalogue. A separate [Lean supplement](docs/MATERIALS_FORMALIZATION.md) explains certified translational configuration volume and sufficient conditions for periodic repetition, including their assumptions and limits as materials models.
 
-## Results: s = container edge ÷ piece edge, n = 2…40
+## Results: s = container edge ÷ piece edge, n = 2…100
 
 Nine problems: each Platonic solid in a copy of itself, and the dual pairs (cubes in an octahedron, octahedra in a cube,
 dodecahedra in an icosahedron, icosahedra in a dodecahedron). Each entry is the smallest container found so far, as

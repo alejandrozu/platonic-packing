@@ -6,7 +6,8 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 
-GROUPS = {'preprints': 'Preprints of the Journal', 'project': 'Project papers', 'literature': 'Independent research',
+GROUPS = {'preprints': 'Preprints of the Journal', 'submissions': 'Received submissions',
+          'project': 'Project papers', 'literature': 'Independent research',
           'background': 'Foundational literature', 'data': 'Data and software',
           'source': 'Construction sources'}
 
@@ -18,7 +19,9 @@ REVISION_NOTE = ('<p class="j-revision-note" role="note"><b>Please note:</b> unt
 PREPRINT_NOTE = ('This is a preprint of the Journal for Volume 1, Issue 1 (Q4 2026). It is not yet peer reviewed: '
                  'when the issue closes, the chief editor sends its preprints to independent reviewers, and a preprint '
                  'becomes an accepted article only after their reports and the editor\'s decision.')
-PAPER_GROUPS = ('preprints', 'project', 'literature', 'background')
+RECEIVED_NOTE = ('Received for editorial consideration. Initial editorial review is pending. '
+                 'This manuscript has not yet joined the Journal preprints or accepted issue contents.')
+PAPER_GROUPS = ('preprints', 'submissions', 'project', 'literature', 'background')
 
 
 def esc(value):
@@ -43,7 +46,7 @@ def load_catalogue(root):
             raise ValueError('Missing scholarly attribution or review status')
         if item.get('accepted_by_journal'):
             raise ValueError('Launch catalogue has no independently accepted Journal articles')
-        for name in ('url', 'pdf_url', 'code_url', 'record_url', 'viewer_url', 'license_url'):
+        for name in ('url', 'submission_url', 'pdf_url', 'code_url', 'record_url', 'viewer_url', 'license_url'):
             if item.get(name):
                 web_url(item[name])
     return data
@@ -116,6 +119,7 @@ def build_journal(root, out, repo, site_url, page, fill):
         if not entries:
             continue
         descriptions = {
+            'submissions': 'Manuscripts received for editorial consideration, with initial review pending. These entries link the authors\' current submissions and evidence; they have not yet joined the Journal preprints or accepted issue contents.',
             'preprints': 'Papers for Volume 1, Issue 1 (Q4 2026). They are published here as preprints after the editor\'s initial review. When the issue closes, the chief editor sends them to independent reviewers, and the papers they accept become the issue\'s articles. Until then they are preprints, not peer-reviewed articles.',
             'project': 'Methods, mathematical guarantees, structural patterns and materials modelling. Each entry retains its current publication status.',
             'literature': 'Independent packing studies with constructions represented in the catalogue. These papers retain their original venues.',
@@ -124,6 +128,9 @@ def build_journal(root, out, repo, site_url, page, fill):
             'source': 'Historical catalogues, coordinate releases, refinements and proof repositories. These resources are not presented as journal papers.'}
         sections.append(f'<section class="j-library-group" data-journal-group id="{group}"><div class="j-section-head"><h2>{title}</h2><p>{descriptions[group]}</p></div><div class="j-grid">' + ''.join(card(item) for item in entries) + '</div></section>')
     count_papers = sum(item['group'] in PAPER_GROUPS for item in papers)
+    count_received = sum(item['group'] == 'submissions' for item in papers)
+    received_count_note = (f', including {count_received} received submissions awaiting initial review,'
+                           if count_received else '')
     index = REVISION_NOTE + f'''<section class="j-hero" aria-labelledby="journal-title">
       <div class="j-hero-copy"><p class="j-eyebrow">Polyhedra in Polyhedra</p><h1 id="journal-title">Journal</h1>
       <p class="j-deck">Geometry worth inspecting.<br>Research built to be reproduced.</p>
@@ -136,7 +143,7 @@ def build_journal(root, out, repo, site_url, page, fill):
     </section>
     <div class="j-principles"><span>Free to read and submit</span><span>Evidence linked to the research</span><span>Independent review programme</span></div>
     <section class="j-launch-note"><h2>A journal taking shape</h2><p>The founding issue is open for submissions. Papers that pass the editor's initial review are published as <a href="policies/#preprints">preprints of the Journal</a>. When the issue closes, the chief editor sends them to independent reviewers, and only the papers they accept join the issue's accepted contents; until then every paper of the Journal is a preprint. The rest of the collection brings together existing papers and research resources, with their original venues and review statuses; inclusion here is not acceptance by this Journal.</p></section>
-    <section id="papers" class="j-library" aria-labelledby="papers-title"><div class="j-section-head"><p class="j-eyebrow">The research collection</p><h2 id="papers-title">Papers, proofs and constructions</h2><p>{count_papers} research papers and {len(papers) - count_papers} data, software and construction resources. Follow each paper to its PDF, citation and supporting evidence.</p></div>
+    <section id="papers" class="j-library" aria-labelledby="papers-title"><div class="j-section-head"><p class="j-eyebrow">The research collection</p><h2 id="papers-title">Papers, proofs and constructions</h2><p>{count_papers} research papers{received_count_note} and {len(papers) - count_papers} data, software and construction resources. Follow each paper to its PDF, citation and supporting evidence.</p></div>
       <form class="j-filters" role="search" onsubmit="return false"><label>Search the collection<input type="search" id="journal-search" placeholder="Title, author or topic" autocomplete="off"></label><label>Collection<select id="journal-group"><option value="all">All research and resources</option>''' + ''.join(f'<option value="{key}">{title}</option>' for key, title in GROUPS.items()) + f'''</select></label></form>
       <p class="j-result-count" id="journal-results" role="status" aria-live="polite">{len(papers)} entries</p>
       {''.join(sections)}<p id="journal-empty" hidden>No entries match this search. Try another title, author or collection.</p>
@@ -158,12 +165,15 @@ def build_journal(root, out, repo, site_url, page, fill):
     for item in papers:
         (bib_dir / (item['id'] + '.bib')).write_text(bibtex(item), encoding='utf-8')
         canonical = site_url + 'journal/articles/' + item['id'] + '/'
-        links = [] if item['url'] == canonical else [('Original publication' if item['group'] != 'project' else 'Source record', item['url'])]
+        source_label = ('Submission and discussion' if item['group'] == 'submissions' else
+                        'Source record' if item['group'] == 'project' else 'Original publication')
+        source_url = item.get('submission_url', item['url'])
+        links = [] if source_url == canonical else [(source_label, source_url)]
         for field, label in [('pdf_url', 'Read the PDF'), ('code_url', item.get('code_label','Code and reproducibility')), ('viewer_url', 'Explore the construction'), ('record_url', 'Native construction record')]:
             if item.get(field):
                 links.append((label, item[field]))
         actions = ''.join(f'<a class="small" href="{esc("../../../"+url[len(site_url):] if url.startswith(site_url) else url)}">{esc(label)}</a>' for label, url in links)
-        detail = f'''<div class="j-breadcrumb"><a href="../../">Journal</a> / <a href="../../#{item['group']}">{GROUPS[item['group']]}</a></div><article class="j-paper"><header><p class="j-eyebrow">{esc(item['kind'])} · {esc(item['date'])}</p><h1>{esc(item['title'])}</h1><p class="j-paper-authors">{esc(', '.join(item['authors']))}</p><p class="j-paper-venue">{esc(item.get('venue', 'Author manuscript'))}</p><div class="j-actions">{actions}<a class="small" href="../../citations/{item['id']}.bib" download>Download citation</a></div></header><section><h2>Overview</h2><p>{esc(item['summary'])}</p></section><section class="j-review"><h2>Publication and review</h2><p>{esc(item['review_status'])}</p><p>''' + (PREPRINT_NOTE if item['group'] == 'preprints' else 'This entry links an existing work. It has not been independently accepted or reviewed by Polyhedra in Polyhedra Journal.') + '</p>'
+        detail = f'''<div class="j-breadcrumb"><a href="../../">Journal</a> / <a href="../../#{item['group']}">{GROUPS[item['group']]}</a></div><article class="j-paper"><header><p class="j-eyebrow">{esc(item['kind'])} · {esc(item['date'])}</p><h1>{esc(item['title'])}</h1><p class="j-paper-authors">{esc(', '.join(item['authors']))}</p><p class="j-paper-venue">{esc(item.get('venue', 'Author manuscript'))}</p><div class="j-actions">{actions}<a class="small" href="../../citations/{item['id']}.bib" download>Download citation</a></div></header><section><h2>Overview</h2><p>{esc(item['summary'])}</p></section><section class="j-review"><h2>Publication and review</h2><p>{esc(item['review_status'])}</p><p>''' + (PREPRINT_NOTE if item['group'] == 'preprints' else RECEIVED_NOTE if item['group'] == 'submissions' else 'This entry links an existing work. It has not been independently accepted or reviewed by Polyhedra in Polyhedra Journal.') + '</p>'
         if item.get('version_note'):
             detail += '<p>' + esc(item['version_note']) + '</p>'
         if item.get('record_lineage'):

@@ -1,0 +1,221 @@
+{
+ "problem": "min/tetrahedron_in_cube",
+ "piece": "tetrahedron",
+ "container": "cube",
+ "n": 19,
+ "s_full": 1.620891391896,
+ "pieces": [
+  [
+   -0.5800312469522285,
+   0.0036885423091615856,
+   -0.5422866143703686,
+   0.35883261405007305,
+   0.3210610370909425,
+   0.1329878359126157,
+   0.8662985634614426
+  ],
+  [
+   -0.528860245476338,
+   -0.5966473210497721,
+   -0.06914391311908724,
+   -0.4648725316615794,
+   0.7054727505611288,
+   -0.0480437115106166,
+   0.5328166000666213
+  ],
+  [
+   -0.06803726826476972,
+   -0.5237309724133493,
+   -0.6035767080383859,
+   0.8224898369462387,
+   -0.42078956583241056,
+   0.17429674507286094,
+   0.340686445377164
+  ],
+  [
+   0.06321089965754603,
+   0.6063214507160303,
+   0.49033320015810905,
+   0.5439797476307163,
+   -0.4560490738080614,
+   0.701969492757657,
+   0.05782826025387081
+  ],
+  [
+   0.5217704401984976,
+   0.11857393486800862,
+   0.6063214507160359,
+   0.11591689595928856,
+   -0.2798481423330965,
+   0.36470519963097875,
+   0.8804762392171673
+  ],
+  [
+   0.5910988643481582,
+   0.5331605023012653,
+   0.014832414432122557,
+   -0.4024944381589537,
+   0.16671865506515368,
+   -0.3444582695479996,
+   0.8315958260142797
+  ],
+  [
+   -0.26827135710552064,
+   0.47023865318017916,
+   0.2947117909699605,
+   0.635332066486493,
+   0.7543437377996495,
+   0.011319029510900348,
+   -0.16489563398521975
+  ],
+  [
+   0.3257099969498418,
+   -0.22277028315790934,
+   0.46879682574707277,
+   0.01873950640162999,
+   0.592517826072707,
+   0.7950389308147677,
+   -0.12839219281096326
+  ],
+  [
+   0.38477822540866663,
+   0.33304873369434834,
+   -0.3554991604728456,
+   -0.6817687958267792,
+   -0.1407607226274214,
+   0.717266770082982,
+   0.030101636783343072
+  ],
+  [
+   -0.3995079978308496,
+   -0.20519567590178373,
+   0.2859907543937438,
+   -0.5317526249074949,
+   0.5377071450092905,
+   0.4736745552551829,
+   -0.4513785415964649
+  ],
+  [
+   0.30435355642060835,
+   -0.3899607190556856,
+   -0.19781449337805188,
+   0.5181907077987944,
+   0.4636540627533918,
+   -0.4598337874778622,
+   0.5523189190467974
+  ],
+  [
+   -0.4085480463739366,
+   0.4299313288875998,
+   -0.38529393764303455,
+   0.03689847023753101,
+   0.9967850228627406,
+   9.269411719969756e-05,
+   0.07112040845254257
+  ],
+  [
+   0.018067567210436765,
+   0.5462011921183269,
+   -0.5755522018072903,
+   -0.02076324601586062,
+   0.7068018729565312,
+   -0.5144662293802176,
+   0.4851025652656622
+  ],
+  [
+   -0.5764514014349097,
+   0.16020113102649688,
+   0.5454046019284092,
+   -0.3488338968585303,
+   0.8421595248112639,
+   -0.1573579416782962,
+   -0.3798956769468803
+  ],
+  [
+   0.5345372196217452,
+   -0.5893696369221162,
+   0.16041060356953066,
+   0.30614677023811787,
+   -0.12681014430933263,
+   -0.3610620399695709,
+   0.8716808737525604
+  ],
+  [
+   0.5741136660718964,
+   -0.13599436397601936,
+   -0.5474869861409233,
+   0.330692594407873,
+   0.3573287182932686,
+   0.8626678379289814,
+   0.13697735758006277
+  ],
+  [
+   -0.1417466838518087,
+   -0.5447918256093616,
+   0.5771473192932388,
+   0.8416606312965947,
+   0.3809997012055045,
+   0.15781524349944556,
+   -0.34862724839855047
+  ],
+  [
+   0.02453596120803761,
+   0.03995835690656193,
+   0.01713882540771106,
+   0.0689615824642251,
+   0.5965701936404946,
+   0.6000255299581374,
+   0.5285051254266407
+  ],
+  [
+   -0.22289350496163263,
+   -0.1863574135186208,
+   -0.22097760248300372,
+   0.0271615334006014,
+   -0.014672784451931846,
+   -0.6541714173833371,
+   0.7557160294571175
+  ]
+ ],
+ "s": 1.62089,
+ "s_plus": "1.62089+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.021437e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "GPU soft-collision compression (no symmetry and subgroups of the cube group), sequential linear programming on separating planes, and removing one piece from the n+1 packing followed by recompression",
+ "date": "2026-12-22",
+ "record_id": "tetincub_n19_submission_257_54009e61ff8a",
+ "title": "19 tetrahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/257",
+  "submitted_by": "ctnyanya"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.3082651848795346,
+ "density": 0.5258060818908316,
+ "found_by": "ctnyanya (with Claude Opus 5.6)",
+ "credit": "ctnyanya (with Claude Opus 5.6)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/257",
+  "submitted_by": "ctnyanya",
+  "credit": "ctnyanya (with Claude Opus 5.6)",
+  "kind": "construction",
+  "replayed_on": "2026-12-22",
+  "witness_sha256": "77f6d7296ed51101c410f6fe6c1f3906b60ccf271430a52da3e14f61108da40b",
+  "method": "GPU soft-collision compression from random starts (no symmetry, and several subgroups of the cube group), then sequential linear programming on the separating planes. For many n the best result came from removing one piece from our own n+1 packing and compressing again. No published packing was used as a seed. Code and search were done with Claude Opus 5.6 in Claude Code.\n\nCertificates, two independent exact verifiers and the search code: https://github.com/ctnyanya/tetrahedra-in-cube\n\nThe witnesses in the ZIP have a clearance of about 1e-7. These are upper bounds only; no optimality is claimed.",
+  "archive": "https://github.com/user-attachments/files/36739431/tetincub_batch.zip",
+  "archive_sha256": "76d388cd56b1dc4e684b93b8427376998d0ed3dba6f1d53d83aa5593a0200d8b"
+ },
+ "previous_record": {
+  "s_full": 1.6251502233498,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-12-20"
+ },
+ "case_id": "tetincub_n19"
+}
