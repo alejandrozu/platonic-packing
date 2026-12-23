@@ -5,11 +5,14 @@ active native witnesses; source copies, scripts and archived certificates are no
 trusted or run. Without a manifest only records/ and witnesses/ JSON are read.
 """
 import hashlib
+from http.client import IncompleteRead
 import io
 import json
 from pathlib import PurePosixPath
 import re
 import stat
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 import zipfile
@@ -20,6 +23,8 @@ MAX_DOWNLOAD = 64 * 1024 * 1024
 MAX_EXPANDED = 256 * 1024 * 1024
 MAX_MEMBER = 8 * 1024 * 1024
 MAX_MEMBERS = 12000
+DOWNLOAD_ATTEMPTS = 3
+RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
 ATTACHMENT = re.compile(r'https://github\.com/user-attachments/files/[0-9]+/[^\s<>\]()`]+\.zip(?:\?[^\s<>\]()`]*)?', re.I)
 
 
@@ -55,16 +60,30 @@ def download_archive(url):
     if not ATTACHMENT.fullmatch(url) or not allowed_download(url):
         raise BatchError('Only explicit GitHub user-attachment ZIP links are accepted.')
     request = Request(url, headers={'User-Agent': 'platonic-packing-submission-checker'})
-    with build_opener(RestrictedRedirect()).open(request, timeout=45) as response:
-        if not allowed_download(response.url):
-            raise BatchError('Unapproved attachment response URL.')
-        declared = response.headers.get('Content-Length')
-        if declared and int(declared) > MAX_DOWNLOAD:
-            raise BatchError('Attachment exceeds the 64 MiB compressed limit.')
-        data = response.read(MAX_DOWNLOAD + 1)
-    if len(data) > MAX_DOWNLOAD:
-        raise BatchError('Attachment exceeds the 64 MiB compressed limit.')
-    return data
+    opener = build_opener(RestrictedRedirect())
+    for attempt in range(DOWNLOAD_ATTEMPTS):
+        try:
+            with opener.open(request, timeout=45) as response:
+                if not allowed_download(response.url):
+                    raise BatchError('Unapproved attachment response URL.')
+                declared = response.headers.get('Content-Length')
+                if declared and int(declared) > MAX_DOWNLOAD:
+                    raise BatchError('Attachment exceeds the 64 MiB compressed limit.')
+                data = response.read(MAX_DOWNLOAD + 1)
+                if len(data) > MAX_DOWNLOAD:
+                    raise BatchError('Attachment exceeds the 64 MiB compressed limit.')
+                if declared and len(data) < int(declared):
+                    raise IncompleteRead(data, int(declared) - len(data))
+            return data
+        except HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt + 1 == DOWNLOAD_ATTEMPTS:
+                raise
+            exc.close()
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as exc:
+            if attempt + 1 == DOWNLOAD_ATTEMPTS:
+                raise BatchError(f'Attachment download failed after {DOWNLOAD_ATTEMPTS} attempts: {exc}') from exc
+        # Start a fresh response after a transient failure; never reuse partial bytes.
+        time.sleep(2 ** attempt)
 
 
 def entries(obj):
@@ -171,9 +190,12 @@ def archive_records(data, url):
 def discover(body, fields, downloader=download_archive):
     candidates, attachments, ignored = [], [], 0
     text = fields.get('packing', '')
-    fenced = re.findall(r'```(?:json)?\s*\n(.*?)\n```', text, re.S)
+    fenced = re.findall(r'^[ \t]*```(?:json)?[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$', text, re.S | re.M)
     payloads = fenced if fenced else ([text] if text.strip() else [])
     for block in payloads:
+        # GitHub's form leaves an empty JSON fence for archive-only submissions.
+        if not block.strip():
+            continue
         try:
             obj = json.loads(block)
             for index, value in enumerate(entries(obj), 1):

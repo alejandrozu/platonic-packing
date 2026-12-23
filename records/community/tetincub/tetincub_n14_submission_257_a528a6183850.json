@@ -1,0 +1,176 @@
+{
+ "problem": "min/tetrahedron_in_cube",
+ "piece": "tetrahedron",
+ "container": "cube",
+ "n": 14,
+ "s_full": 1.493490015622,
+ "pieces": [
+  [
+   -0.3153158706187225,
+   -0.3765046444973873,
+   0.39329097988292866,
+   -0.0050973906400030786,
+   0.017144807444196677,
+   0.7128066932818256,
+   -0.7011324341370851
+  ],
+  [
+   -0.37650464449750787,
+   -0.3153158706186569,
+   -0.39329097988294026,
+   0.5161536561005798,
+   0.4993798981760118,
+   -0.4921710992003295,
+   -0.4919072368888873
+  ],
+  [
+   0.32707147517611257,
+   -0.38371356681704005,
+   -0.39760959474761803,
+   0.009460166067867653,
+   0.7418754365573892,
+   -0.07307121063979555,
+   -0.6664772614773788
+  ],
+  [
+   -0.3837135668170256,
+   0.3270714751762237,
+   0.39760959474760355,
+   0.47291600343254303,
+   0.4645812435195451,
+   -0.47795993867504033,
+   0.5762543005383786
+  ],
+  [
+   0.124297388739074,
+   0.014985700257278392,
+   0.5426207625785473,
+   0.18947625782118646,
+   0.8309700273476435,
+   0.31331126415222305,
+   0.4188360217642127
+  ],
+  [
+   0.014985700257252644,
+   0.1242973887390426,
+   -0.5426207625785411,
+   0.809129060804467,
+   -0.43014173797387667,
+   0.16218184441549702,
+   0.3660400217960896
+  ],
+  [
+   -0.11630722805445232,
+   0.5426207625785413,
+   -0.0197823348032723,
+   -0.38970494199150396,
+   0.8654300202402249,
+   0.2438338032197252,
+   -0.19926368124123087
+  ],
+  [
+   0.542620762578543,
+   -0.11630722805443411,
+   0.019782334803291772,
+   0.7843679716934221,
+   0.41646370739402694,
+   0.13466230689419853,
+   0.43953490021510483
+  ],
+  [
+   -0.5426207625785411,
+   0.012348990502476485,
+   0.08372869191514039,
+   0.39820725786097616,
+   0.7937922362820619,
+   0.43630209615452203,
+   0.144794151457632
+  ],
+  [
+   0.01234899050250035,
+   -0.5426207625785411,
+   -0.08372869191512122,
+   0.8698080439650548,
+   -0.3839599787230508,
+   -0.1791901259793441,
+   0.2527837022914779
+  ],
+  [
+   0.3467488066144032,
+   0.3595233559375345,
+   -0.31754173187264595,
+   -0.42723941745577976,
+   0.5850162842547767,
+   0.5192639117668698,
+   0.45341748672205934
+  ],
+  [
+   0.3595233559374949,
+   0.34674880661443747,
+   0.31754173187253637,
+   0.7808440149368479,
+   -0.018510690296352245,
+   0.6227184688429941,
+   0.046493948465296545
+  ],
+  [
+   0.4065379650426601,
+   -0.36848232038559603,
+   0.31056738443490434,
+   0.3802861669633434,
+   -0.5090750301786202,
+   0.5159700520443935,
+   0.5744562213591833
+  ],
+  [
+   -0.36848232038560325,
+   0.406537965042679,
+   -0.31056738443490023,
+   -0.004875516717675108,
+   0.6751048170691051,
+   -0.13729896216665485,
+   0.7248163286618101
+  ]
+ ],
+ "s": 1.49349,
+ "s_plus": "1.49349+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.021437e-07,
+  "min_wall_gap": 1.000005e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "GPU soft-collision compression (no symmetry and subgroups of the cube group), sequential linear programming on separating planes, and removing one piece from the n+1 packing followed by recompression",
+ "date": "2026-12-22",
+ "record_id": "tetincub_n14_submission_257_a528a6183850",
+ "title": "14 tetrahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/257",
+  "submitted_by": "ctnyanya"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.1816456553073245,
+ "density": 0.4952845910624392,
+ "found_by": "ctnyanya (with Claude Opus 5.6)",
+ "credit": "ctnyanya (with Claude Opus 5.6)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/257",
+  "submitted_by": "ctnyanya",
+  "credit": "ctnyanya (with Claude Opus 5.6)",
+  "kind": "construction",
+  "replayed_on": "2026-12-22",
+  "witness_sha256": "2732e12b0bf3176d355d83c56749543f198be7cd8761c2bd2b1e21a63b2cadd9",
+  "method": "GPU soft-collision compression from random starts (no symmetry, and several subgroups of the cube group), then sequential linear programming on the separating planes. For many n the best result came from removing one piece from our own n+1 packing and compressing again. No published packing was used as a seed. Code and search were done with Claude Opus 5.6 in Claude Code.\n\nCertificates, two independent exact verifiers and the search code: https://github.com/ctnyanya/tetrahedra-in-cube\n\nThe witnesses in the ZIP have a clearance of about 1e-7. These are upper bounds only; no optimality is claimed.",
+  "archive": "https://github.com/user-attachments/files/36739431/tetincub_batch.zip",
+  "archive_sha256": "76d388cd56b1dc4e684b93b8427376998d0ed3dba6f1d53d83aa5593a0200d8b"
+ },
+ "previous_record": {
+  "s_full": 1.4968494852284,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/136)",
+  "date": "2026-11-14"
+ },
+ "case_id": "tetincub_n14"
+}

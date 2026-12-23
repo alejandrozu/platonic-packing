@@ -1,6 +1,39 @@
 # Status and hand-off
 
-> **Current state (13 Oct 2026, 08:15 Paris): the search is stopped.** The overnight bound-improvement run
+## Current state: 22 December 2026
+
+The live catalogue covers **10,404 cases in 140 problems**, in dimensions 3–6. It selects 10,400 exactly certified
+coordinate constructions and four source-only published values, with certified coordinate alternatives retained.
+The canonical website is [polyhedrainpolyhedra.wiki](https://polyhedrainpolyhedra.wiki/).
+
+- **Latest completed imports:** [#234](https://github.com/alejandrozu/platonic-packing/pull/234) published 2,208 changed
+  record packings on 16 December; [#255](https://github.com/alejandrozu/platonic-packing/pull/255) published another
+  693 on 20 December. These are changed-record counts, not counts of independent discoveries. Credit distinguishes
+  constructions, refinements and deletion-derived packings. Symmetric versions were refreshed in #237 and #256.
+- **Journal:** six preprints have passed initial editorial screening. Nakano's final #150 manuscript has arrived,
+  and the additional Lean sources it cites were rebuilt in #244. His #232 has also passed initial screening.
+  Five further manuscripts (#245, #246, #252, #253 and #254) are received and awaiting initial review. Their current
+  v1.7.1 PDFs and evidence are indexed separately from the six preprints. No Journal article is recorded as accepted.
+  [Journal metadata and version boundaries](docs/journal/README.md) describe the current sources and proof scopes.
+- **Packing intake:** fully certified eligible batches enter as preliminary and are confirmed at the weekly review,
+  or sooner by a maintainer. See [the weekly procedure](docs/WEEKLY_REVIEW.md). An empty inline form field must not
+  create a rejected candidate when native witnesses are supplied in an archive. Attachment downloads retry transient
+  failures with bounded attempts. The 24 tetrahedron-in-cube improvements in
+  [#257](https://github.com/alejandrozu/platonic-packing/issues/257), by ctnyanya with Claude Opus 5.6, pass both trusted
+  checkers and are recorded as preliminary. Their edge reductions range from 0.0290% to 4.6088%; they await the usual
+  confirmation before entering the canonical archive. Their issue remains open.
+
+Next work is the initial assessment of the five received manuscripts, independent review of the screened preprints,
+and the normal exact-certification and integration procedure for new packing batches. Receipt, feasible coordinates,
+global optimality and Journal acceptance have separate recorded statuses. Do not revive the November request for a
+revision of #150: its final version was received on 16 December.
+
+The dated notes below preserve the earlier search history. Their worker counts, stop state, URLs and catalogue sizes
+describe those historical sessions, not the current infrastructure or an assertion that a search is running now.
+
+## Historical state: 13 October 2026
+
+> **State (13 Oct 2026, 08:15 Paris): the search is stopped.** The overnight bound-improvement run
 > (12 Oct 16:53 – 13 Oct 08:10; cloud, laptop and 12 GitHub Actions runs) ended after Actions run 12 and was stopped
 > with `state/STOP`. All 2,145 records (55 problems × n = 2…40) are certified exactly; the final publish is commit
 > `ef5a2992` (08:14). The full account and analysis of this phase is **Part IV (chapters 13–19, appendix G) of
