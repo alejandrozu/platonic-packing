@@ -41,9 +41,27 @@ jobs:
           cd "$RUNNER_TEMP/mathlib"
           ~/.elan/bin/lake exe cache get
           df -h
-      - name: Rebuild 368 project modules and audit 75 declarations
+      - name: Extra swap on ephemeral runner only
         run: |
-          python3 review/received-2026-12-22/build.py review/received-2026-12-22/lean-sources.zip "$RUNNER_TEMP/mathlib" "$RUNNER_TEMP/source" "$RUNNER_TEMP/results" | tee "$RUNNER_TEMP/results/replay.log"
+          available_kib=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}')
+          test "$available_kib" -gt 26214400
+          sudo fallocate -l 12G "$RUNNER_TEMP/review-swap"
+          sudo chmod 600 "$RUNNER_TEMP/review-swap"
+          sudo mkswap "$RUNNER_TEMP/review-swap"
+          sudo swapon "$RUNNER_TEMP/review-swap"
+          free -h
+          sudo swapon --show
+          df -h
+      - name: Restore successful outputs from the pinned first replay
+        uses: actions/download-artifact@v4
+        with:
+          name: received-lean-results
+          run-id: 51239297335
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: '${{ runner.temp }}/prior'
+      - name: Resume missing modules serially and audit 75 declarations
+        run: |
+          python3 review/received-2026-12-22/build.py review/received-2026-12-22/lean-sources.zip "$RUNNER_TEMP/mathlib" "$RUNNER_TEMP/source" "$RUNNER_TEMP/results" --resume "$RUNNER_TEMP/prior" | tee "$RUNNER_TEMP/results/replay.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
