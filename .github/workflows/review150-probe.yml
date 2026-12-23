@@ -1,51 +1,52 @@
-# Review of #150: time and memory of single certificate theorems (to choose how to split the slow far modules).
-# Builds files made of the first k theorems of a module (same imports and header), one at a time.
-name: review150-probe
+# Review branch only: reuse this registered dispatch entrypoint for the received P3-P6 packages.
+# The default branch workflow and Journal decisions are unchanged. One shared pinned Mathlib cache,
+# fresh project outputs, an independent driver and read-only permissions; no author Python/Lake file runs.
+name: review-received-lean
 on:
   workflow_dispatch:
     inputs:
-      prepare_run: {description: 'run id of review150-prepare', required: true}
-      module: {description: 'module to probe', required: true, default: 'PackLean.D44.Dodindod.KR.Far107'}
-      ks: {description: 'numbers of theorems, space separated', required: false, default: '1 2'}
+      prepare_run: {description: 'Review identifier', required: true}
 permissions:
   contents: read
   actions: read
 env:
-  CERT_COMMIT: 57aa64bd10490b8b77b38010c191e8dca1d72ab6
+  TOOLCHAIN: leanprover/lean4:v4.36.0-rc2
+  MATHLIB_COMMIT: 9d581dfff2e41de989072ea63abf3daf69311520
 jobs:
-  probe:
+  replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-        with: {path: pp}
-      - uses: actions/checkout@v4
-        with: {repository: konoha-ily2/packing-optimality-certificates, ref: '${{ env.CERT_COMMIT }}', path: cert, persist-credentials: false}
-      - name: Sources and the generated modules
-        env: {GH_TOKEN: '${{ github.token }}', PREP: '${{ inputs.prepare_run }}'}
+        with:
+          persist-credentials: false
+          sparse-checkout: review/received-2026-12-22
+      - name: Disk and memory
         run: |
-          (cd cert/lean && sha256sum -c --quiet SHA256SUMS_sources.txt)
-          gh run download "$PREP" -R "$GITHUB_REPOSITORY" -n e3i-src -D /tmp/e3i && tar -xzf /tmp/e3i/e3i-src.tar.gz -C cert/lean
-      - name: Swap space
+          df -h
+          free -h
+          mkdir -p "$RUNNER_TEMP/results"
+      - name: Pinned Lean
         run: |
-          sudo swapoff -a || true
-          sudo fallocate -l 40G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile || true
-          free -g; nproc
-      - name: Lean v4.36.0-rc2
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN" --no-modify-path
+          ~/.elan/bin/lean --version | tee "$RUNNER_TEMP/results/compiler.txt"
+      - name: One shared Mathlib source and official dependency cache
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2 --no-modify-path
-          ~/.elan/bin/lean --version
-      - name: Probe
-        env: {MOD: '${{ inputs.module }}', KS: '${{ inputs.ks }}'}
+          git init -q "$RUNNER_TEMP/mathlib"
+          git -C "$RUNNER_TEMP/mathlib" fetch -q --depth 1 https://github.com/leanprover-community/mathlib4 "$MATHLIB_COMMIT"
+          git -C "$RUNNER_TEMP/mathlib" checkout -q --detach FETCH_HEAD
+          cd "$RUNNER_TEMP/mathlib"
+          ~/.elan/bin/lake exe cache get
+          df -h
+      - name: Rebuild 368 project modules and audit 75 declarations
         run: |
-          cd cert/lean
-          (while true; do echo "$(date -u +%T) $(free -m | awk '/Mem/{print "mem_used_mb="$3} /Swap/{print "swap_used_mb="$3}' | tr '\n' ' ')"; sleep 30; done) > ../../mem.log 2>&1 &
-          python3 ../../pp/review/150/lean150.py probe . "$MOD" $KS
+          python3 review/received-2026-12-22/build.py review/received-2026-12-22/lean-sources.zip "$RUNNER_TEMP/mathlib" "$RUNNER_TEMP/source" "$RUNNER_TEMP/results" | tee "$RUNNER_TEMP/results/replay.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: 'probe-${{ github.run_id }}'
-          retention-days: 30
-          path: |
-            cert/lean/build_log.jsonl
-            mem.log
+          name: received-lean-results
+          retention-days: 90
+          path: '${{ runner.temp }}/results/'
