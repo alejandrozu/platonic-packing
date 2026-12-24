@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
@@ -72,10 +73,18 @@ class JournalTests(unittest.TestCase):
             urls=journal.build_journal(ROOT,out,'https://github.com/alejandrozu/platonic-packing',
                 'https://polyhedrainpolyhedra.wiki/',page,fill)
             self.assertEqual(len(urls),len(data['papers'])+3)
+            index = (out/'journal/index.html').read_text(encoding='utf8')
+            issue = (out/'journal/issues/2026-q4/index.html').read_text(encoding='utf8')
             for item in data['papers']:
                 content=(out/'journal/articles'/item['id']/'index.html').read_text(encoding='utf8')
                 self.assertIn(journal.esc(item['review_status']),content)
                 self.assertTrue((out/'journal/citations'/(item['id']+'.bib')).is_file())
+                if item.get('review_url'):
+                    listed = (index, issue) if item['group'] == 'preprints' else (index,)
+                    for rendered in (*listed, content):
+                        self.assertIn('href="' + item['review_url'] + '"', rendered)
+                    for rendered in listed:
+                        self.assertIn(journal.esc(item['review_summary']), rendered)
                 if item['group'] in journal.PAPER_GROUPS:
                     self.assertIn('citation_author',content)
                     self.assertIn('application/ld+json',content)
@@ -97,18 +106,44 @@ class JournalTests(unittest.TestCase):
                 self.assertFalse(item['accepted_by_journal'])
                 self.assertIn('small revisions', item['version_note'])
 
+    def test_reviewed_nakano_papers_remain_preprints_pending_expert_reports(self):
+        data = journal.load_catalogue(ROOT)
+        expected = {245: 7981193648, 246: 7981203640, 252: 7981204380,
+                    253: 7981205502, 254: 7981206278}
+        papers = {p['submission_issue']: p for p in data['papers']
+                  if p.get('submission_issue') in expected}
+        self.assertEqual(set(papers), set(expected))
+        self.assertEqual(data['issue']['accepted_articles'], 0)
+        for issue, comment in expected.items():
+            with self.subTest(issue=issue):
+                item = papers[issue]
+                self.assertEqual(item['group'], 'preprints')
+                self.assertEqual(item['kind'], 'Journal preprint')
+                self.assertFalse(item['accepted_by_journal'])
+                self.assertEqual(item['review_url'],
+                                 f'https://github.com/alejandrozu/platonic-packing/issues/{issue}#issuecomment-{comment}')
+                self.assertIn('pending', item['review_summary'].lower())
+                self.assertIn('independent expert', item['review_status'].lower())
+
     def test_received_manuscripts_do_not_become_issue_preprints(self):
         data = journal.load_catalogue(ROOT)
+        data['papers'].append(dict(
+            id='received-test-fixture', title='Received test manuscript', authors=['Test author'],
+            date='2026-12-24', group='submissions', kind='Received manuscript',
+            summary='Fixture for the received-submission boundary.',
+            url='https://example.org/manuscript', submission_url='https://example.org/submission',
+            review_status='Received for editorial consideration; initial review pending.',
+            accepted_by_journal=False))
         received = [p for p in data['papers'] if p['group'] == 'submissions']
-        self.assertTrue(received)
         def page(path, title, desc, body, active, **kwargs):
             return '<html><head></head><body>' + body + '</body></html>'
         def fill(body, values, root):
             return body.replace('{{ROOT}}', root).replace('{{REPO}}', 'https://github.com/alejandrozu/platonic-packing').replace('{{TOC}}', '')
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
-            journal.build_journal(ROOT, out, 'https://github.com/alejandrozu/platonic-packing',
-                                  'https://polyhedrainpolyhedra.wiki/', page, fill)
+            with patch.object(journal, 'load_catalogue', return_value=data):
+                journal.build_journal(ROOT, out, 'https://github.com/alejandrozu/platonic-packing',
+                                      'https://polyhedrainpolyhedra.wiki/', page, fill)
             index = (out/'journal/index.html').read_text(encoding='utf8')
             issue = (out/'journal/issues/2026-q4/index.html').read_text(encoding='utf8')
             for item in received:
