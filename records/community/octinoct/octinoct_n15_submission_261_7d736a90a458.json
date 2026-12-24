@@ -1,0 +1,185 @@
+{
+ "problem": "min/octahedron_in_octahedron",
+ "piece": "octahedron",
+ "container": "octahedron",
+ "n": 15,
+ "s_full": 2.9818857287393,
+ "pieces": [
+  [
+   0.6774228560850096,
+   -0.6981865705556983,
+   0.0257952367068489,
+   0.5168864614874253,
+   0.4942429854892853,
+   -0.4942429853758685,
+   0.4942429854154692
+  ],
+  [
+   -0.08740773780452454,
+   0.6278079661227781,
+   -0.6599217899961177,
+   0.014371675560647392,
+   -0.7076931679077441,
+   -0.7053544667424546,
+   -0.03793298412659874
+  ],
+  [
+   -0.024654507656400586,
+   1.3592826243605796,
+   -0.005584356350525524,
+   0.7039046836735436,
+   0.7098657470567882,
+   -0.006273464402523524,
+   0.02386338413442043
+  ],
+  [
+   0.6615562289866833,
+   0.7014156323289179,
+   -0.03843211021595174,
+   0.5356948591436139,
+   0.48752178951048336,
+   0.48752080950773585,
+   -0.48752126408652324
+  ],
+  [
+   -0.04543981388180641,
+   -0.6743422977653428,
+   -0.6575242434050665,
+   0.014256879028697345,
+   -0.0032267678752805075,
+   0.9996710607234307,
+   0.021073673660069608
+  ],
+  [
+   -7.368426273416723e-10,
+   5.753915111612127e-10,
+   1.4014046598509082,
+   3.687492402692148e-10,
+   -1.0,
+   1.9508160845288445e-09,
+   -1.1038628911849648e-09
+  ],
+  [
+   0.6571258713876624,
+   0.01647580573167779,
+   0.6916655369394009,
+   0.730121886018758,
+   -0.008686926165504727,
+   0.018077517796520164,
+   0.6830225268763274
+  ],
+  [
+   -0.7509194969569706,
+   -0.4975872471022726,
+   0.0033242712468737855,
+   0.17183455707547776,
+   0.6208662620392511,
+   0.33482534392802543,
+   0.6876699489722974
+  ],
+  [
+   -0.00544952199585014,
+   -1.387848470225011,
+   0.0026459929606014853,
+   0.49703175382113507,
+   0.508653615866466,
+   0.5009759762614335,
+   0.49320787297888913
+  ],
+  [
+   0.6719809663897944,
+   -0.0039838888193593925,
+   -0.693510339932551,
+   0.0009092264340616687,
+   0.7324604362348164,
+   -0.6806179117890988,
+   0.016128881233384292
+  ],
+  [
+   -0.06789705977241463,
+   -0.652849759793464,
+   0.6806578419108897,
+   0.6995251044223871,
+   0.014927003462444174,
+   0.7144521067576753,
+   -4.540463597355104e-10
+  ],
+  [
+   -0.07908131880061961,
+   0.6475336881984386,
+   0.650292586861549,
+   0.003737449230713456,
+   0.012244059047186968,
+   0.6855885636432251,
+   0.7278766625554886
+  ],
+  [
+   1.4004552625263003,
+   -6.650679907491395e-05,
+   0.00025014431093314967,
+   0.7074564531430555,
+   0.0002503875026404951,
+   -0.7067568209561161,
+   0.0003166138826144659
+  ],
+  [
+   -0.0003296294527653669,
+   -0.0001645248866672569,
+   -1.400580843711729,
+   0.5000583148070851,
+   0.4995919344567318,
+   0.5005243688309599,
+   -0.4998249063666677
+  ],
+  [
+   -0.7905199723205538,
+   0.45722151620092244,
+   -0.002779490044042492,
+   0.16894259495768643,
+   0.6219547387320061,
+   -0.3334769970479857,
+   -0.6880579881213668
+  ]
+ ],
+ "s": 2.98188,
+ "s_plus": "2.98188+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-24",
+ "record_id": "octinoct_n15_submission_261_7d736a90a458",
+ "title": "15 octahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/261",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.4662120743304703,
+ "density": 0.5657418022132711,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/261",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-24",
+  "witness_sha256": "1e53300dc96472b54649cf2827451d793a8c9cc8c0fe6595d2121e9d49590bac",
+  "method": "42 native records for octinoct (unit octahedra in an octahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 42 discovered / 42 certified / 42 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the octahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 15 | 2.9853284474 | 2.9818857287 | 0.115% |\n| 36 | 3.8500003850 | 3.8496193872 | 0.0099% |\n| 41 | 3.9826754191 | 3.9726010536 | 0.253% |\n| 42 | 3.9901128789 | 3.9862060702 | 0.0979% |\n| 43 | 3.9939771439 | 3.9896325043 | 0.109% |\n| 44 | 3.9951630375 | 3.9948265925 | 0.00842% |\n| 46 | 4.0803369198 | 4.0733740989 | 0.171% |\n| 48 | 4.1729197875 | 4.1372276741 | 0.855% |\n| 49 | 4.1988800896 | 4.1969913465 | 0.045% |\n| 50 | 4.2578215951 | 4.2430826762 | 0.346% |\n| 51 | 4.2751916000 | 4.2498245257 | 0.593% |\n| 52 | 4.3086018175 | 4.2812336518 | 0.635% |\n| 53 | 4.3534381184 | 4",
+  "archive": "https://github.com/user-attachments/files/36787337/octinoct-batch.zip",
+  "archive_sha256": "14b078f456f0b9180be5e960593ca094806fbe9dd11f9047171374c1c0799760"
+ },
+ "previous_record": {
+  "s_full": 2.9853284474037,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/105; refinement of the packing by Alejandro Zarzuelo; community contribution, https://github.com/alejandrozu/platonic-packing/issues/146)",
+  "date": "2026-11-21"
+ },
+ "case_id": "octinoct_n15"
+}
