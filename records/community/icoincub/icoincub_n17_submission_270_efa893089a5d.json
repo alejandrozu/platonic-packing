@@ -1,0 +1,203 @@
+{
+ "problem": "min/icosahedron_in_cube",
+ "piece": "icosahedron",
+ "container": "cube",
+ "n": 17,
+ "s_full": 4.2358649818779,
+ "pieces": [
+  [
+   -1.1745011517907575,
+   -1.3338426855682892,
+   -0.24254068893286423,
+   0.32196584147296237,
+   -0.8533889767723848,
+   0.38334194405831645,
+   0.14530727846044073
+  ],
+  [
+   -1.309038312893499,
+   -0.23679977461971707,
+   -1.3568953116715563,
+   0.4148754679779207,
+   -0.27426818047151147,
+   -0.491957044833534,
+   0.7145862980001815
+  ],
+  [
+   -1.356497629440658,
+   1.2189047248366702,
+   -0.18956095847803722,
+   0.06404610492509427,
+   -0.8834837190089984,
+   0.302666275775743,
+   0.3517779700293851
+  ],
+  [
+   1.1704302136255778,
+   -1.3121101682517835,
+   -0.18875565617248086,
+   0.34009359925725763,
+   -0.6533229115600121,
+   0.06017349664351864,
+   0.67370963127796
+  ],
+  [
+   0.190993221544409,
+   0.05614612445333899,
+   1.2666009455884544,
+   0.6875060897987092,
+   0.35047747284529257,
+   -0.5846793104350918,
+   0.25030186069386673
+  ],
+  [
+   -0.13725408334164982,
+   -0.1383107175798983,
+   -0.3075528130417595,
+   0.0788833752252127,
+   0.9564631366639123,
+   0.0036815153451569375,
+   -0.28096641749659695
+  ],
+  [
+   0.21740382985053025,
+   1.3100726498487782,
+   0.1489315071456504,
+   0.4383664973480473,
+   -0.6790187567273529,
+   0.22345275277495233,
+   -0.5448276877073528
+  ],
+  [
+   -0.563088749737138,
+   -1.3620168227477314,
+   1.3089153924646542,
+   0.17530791544629418,
+   -0.9498840849172049,
+   -0.04720934675297037,
+   -0.25447718479666703
+  ],
+  [
+   -0.9901197622347836,
+   1.2181390657126014,
+   1.3621710762573422,
+   0.2214292008465646,
+   0.7063471183227443,
+   -0.03276810081163114,
+   -0.671542335983969
+  ],
+  [
+   0.07667320526541367,
+   -1.3169965035428175,
+   -1.3278396012846827,
+   0.9739454458863575,
+   -0.0690023011104213,
+   0.21548983136896632,
+   0.015267070945850789
+  ],
+  [
+   -0.31963583310463106,
+   1.0239301835322603,
+   -1.3621710768310487,
+   0.23182607024339563,
+   -0.5413293186073331,
+   0.45493138910779174,
+   0.6680244555224604
+  ],
+  [
+   1.294420776686919,
+   1.3545952547948177,
+   -1.113189839241942,
+   0.5892803357911411,
+   -0.3884318348313178,
+   0.40562575506253806,
+   0.5808073194867656
+  ],
+  [
+   1.353447649415832,
+   0.20330385218902788,
+   0.2026599261923878,
+   0.1905481301387698,
+   -0.805838076529978,
+   0.14499517818493476,
+   -0.5415651418049384
+  ],
+  [
+   -1.3612685557867148,
+   -0.12922713728437327,
+   0.7434050142380874,
+   0.8513538662144309,
+   -0.4919353893761922,
+   0.09234991066353478,
+   0.1570594192064656
+  ],
+  [
+   1.3022282814801418,
+   -1.170086221631587,
+   1.3574932001749933,
+   0.03144242785360605,
+   0.5903350793374679,
+   -0.6680849066510794,
+   0.4518610686254292
+  ],
+  [
+   1.1795054325113936,
+   1.3100044334155168,
+   1.347351882101421,
+   0.5774253399340674,
+   -0.5978181728723043,
+   -0.4081421036800704,
+   -0.37764193648117694
+  ],
+  [
+   1.1839120961491083,
+   -0.2016169828106502,
+   -1.3452727824589927,
+   0.5356204879133053,
+   0.1259979667818547,
+   0.08120722454869884,
+   -0.8310478878954262
+  ]
+ ],
+ "s": 4.23586,
+ "s_plus": "4.23586+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-24",
+ "record_id": "icoincub_n17_submission_270_efa893089a5d",
+ "title": "17 icosahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/270",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.334885944148543,
+ "density": 0.4879964135628014,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/270",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-24",
+  "witness_sha256": "9ccf68dfb9fe1d01bd9f4be25f11bbeb7cec03c30080484df3bb13be021163c2",
+  "method": "26 native records for icoincub (unit icosahedra in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 26 discovered / 26 certified / 26 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 10 | 3.7030438800 | 3.7021593839 | 0.0239% |\n| 15 | 4.1353863252 | 4.1353664966 | 0.00048% |\n| 17 | 4.2406455775 | 4.2358649819 | 0.113% |\n| 19 | 4.3920294014 | 4.3894067617 | 0.0597% |\n| 20 | 4.4335217907 | 4.3987143468 | 0.785% |\n| 23 | 4.5936783623 | 4.5923008494 | 0.03% |\n| 24 | 4.6653667611 | 4.6601765026 | 0.111% |\n| 25 | 4.7518653141 | 4.7403344090 | 0.243% |\n| 26 | 4.8064444022 | 4.7918998490 | 0.303% |\n| 31 | 5.0522496416 | 5.0521586369 | 0.0018% |\n| 36 | 5.3625419903 | 5.3236688414 | 0.725% |\n| 37 | 5.3994969300 | 5.3785582732 | 0.388% |\n| 41 | 5.5795473646 | 5.5226630327 ",
+  "archive": "https://github.com/user-attachments/files/36822474/icoincub-batch.zip",
+  "archive_sha256": "b090ac8b7020e640c2288a1c70a74e835575c6cf49e246418eebb553e323c17b"
+ },
+ "previous_record": {
+  "s_full": 4.2406455774883,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-11-21"
+ },
+ "case_id": "icoincub_n17"
+}
