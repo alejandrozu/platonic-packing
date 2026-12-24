@@ -1,0 +1,158 @@
+{
+ "problem": "min/tetrahedron_in_icosahedron",
+ "piece": "tetrahedron",
+ "container": "icosahedron",
+ "n": 12,
+ "s_full": 1.0517490184469,
+ "pieces": [
+  [
+   0.5527164702674154,
+   -0.1963591973569898,
+   -0.00843481316431806,
+   0.34589657753906616,
+   0.42658429979593754,
+   0.8135193511350285,
+   -0.1912267192188703
+  ],
+  [
+   -0.23322100246233318,
+   -0.002777014871126632,
+   0.5403306741198021,
+   0.8843184080476448,
+   0.11912072511862765,
+   0.2680367965404321,
+   0.3632457594186536
+  ],
+  [
+   0.2941875011801701,
+   -0.24544479236456548,
+   -0.3606801037452572,
+   0.7793383066006261,
+   -0.082139885663248,
+   -0.14762413190205448,
+   0.6034003304011873
+  ],
+  [
+   -0.3473012315458886,
+   -0.34704537078777653,
+   0.31553122727750915,
+   0.008848477672556261,
+   0.778347112853589,
+   -0.6091925012525853,
+   0.15159806322304853
+  ],
+  [
+   0.5392173198994868,
+   0.23137368141766676,
+   -0.007251135502817229,
+   0.8193189110592198,
+   -0.17961803911293248,
+   0.3321392643249851,
+   0.431436427645623
+  ],
+  [
+   -0.0036352042829211634,
+   -0.5508735377100923,
+   0.1870682864281473,
+   0.5535976988971424,
+   0.439919978833177,
+   0.08038228668686943,
+   0.7025230871552879
+  ],
+  [
+   0.31983923720566787,
+   0.3522310794948484,
+   0.3310553987409058,
+   0.7613388565505644,
+   0.006588710838428736,
+   0.1687650236206609,
+   -0.6259697286595292
+  ],
+  [
+   -0.02782126791311913,
+   0.530786196224389,
+   0.15646505512337158,
+   0.8222640043970029,
+   0.45186611795702664,
+   -0.16714400991932288,
+   0.30292209966184636
+  ],
+  [
+   -0.02419829105038971,
+   -0.507015962665308,
+   -0.23927917232488297,
+   0.30402176750646226,
+   0.8712430589724688,
+   0.09422211384719459,
+   0.37366895821931523
+  ],
+  [
+   -0.3629574132890231,
+   0.2906565919060988,
+   0.2539055195260274,
+   0.5379119354487001,
+   0.5945060507158247,
+   0.32804910806325305,
+   0.4995969255940341
+  ],
+  [
+   0.20085873405424962,
+   0.01123914625514692,
+   0.5556534316781935,
+   0.4365765402890567,
+   -0.17620026470099553,
+   -0.8152934332781293,
+   -0.33712165288230456
+  ],
+  [
+   0.33846561242895506,
+   -0.3381429363199072,
+   0.3399020834200371,
+   0.10546708316846252,
+   0.9841708449948292,
+   -0.1000694877841175,
+   -0.10134367195205068
+  ]
+ ],
+ "s": 1.05174,
+ "s_plus": "1.05174+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-24",
+ "record_id": "tetinico_n12_submission_264_c2d5da739a57",
+ "title": "12 tetrahedra in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/264",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.8654466897419835,
+ "density": 0.5571660136965682,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/264",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-24",
+  "witness_sha256": "146f63de34987fbfe360dfca8c63f50e1d66e5aae3c43130e50f6ec1d633b11d",
+  "method": "71 native records for tetinico (unit tetrahedra in an icosahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 71 discovered / 71 certified / 71 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the icosahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 1.0147921527 | 1.0116777002 | 0.307% |\n| 8 | 1.0297292636 | 1.0292256516 | 0.0489% |\n| 10 | 1.0392547301 | 1.0382875834 | 0.0931% |\n| 11 | 1.0464263034 | 1.0464107512 | 0.00149% |\n| 12 | 1.0521023166 | 1.0517490184 | 0.0336% |\n| 13 | 1.0590156769 | 1.0560212919 | 0.283% |\n| 24 | 1.3195570718 | 1.2943734864 | 1.91% |\n| 26 | 1.3802582235 | 1.3423040221 | 2.75% |\n| 28 | 1.4028541530 | 1.4018154840 | 0.074% |\n| 29 | 1.4639380338 | 1.4465201344 | 1.19% |\n| 30 | 1.4842323099 | 1.4647828315 | 1.31% |\n| 31 | 1.5096968827 | 1.4647828316 | 2.97% |\n| 32 | 1.5324833712 | 1.50",
+  "archive": "https://github.com/user-attachments/files/36810288/tetinico-batch.zip",
+  "archive_sha256": "ff1d7d25061d4e08a5e1c62590c4d58ea9aa8ca659dbda052fab43c2c63cae08"
+ },
+ "previous_record": {
+  "s_full": 1.0521023166466,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-11-11"
+ },
+ "case_id": "tetinico_n12"
+}
