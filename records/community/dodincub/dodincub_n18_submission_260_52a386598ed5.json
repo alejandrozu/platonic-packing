@@ -1,0 +1,212 @@
+{
+ "problem": "min/dodecahedron_in_cube",
+ "piece": "dodecahedron",
+ "container": "cube",
+ "n": 18,
+ "s_full": 6.5541061475077,
+ "pieces": [
+  [
+   -1.9082254628958248,
+   0.8370898113113063,
+   2.1635365918928495,
+   0.2728913076416112,
+   -0.05039223394951981,
+   -0.9606175237493838,
+   -0.014315377634927188
+  ],
+  [
+   1.8932992989712767,
+   -2.1377072307707894,
+   -1.8234380498003766,
+   0.6854722696228561,
+   0.2864700764450622,
+   -0.536379764847981,
+   -0.40044901141253336
+  ],
+  [
+   1.9680359850636342,
+   1.0574643922255262,
+   -2.163420932222773,
+   0.12410555564807887,
+   -0.8571311646172788,
+   0.43665228786467053,
+   0.24343121657186467
+  ],
+  [
+   -1.9001471793042537,
+   -2.1590656423132533,
+   -1.9680707824445334,
+   0.2443793664398943,
+   0.553863311474628,
+   0.6635350218972899,
+   -0.43958552316535426
+  ],
+  [
+   0.06857655019228395,
+   -2.163536591897678,
+   -0.08741579337921299,
+   0.258727411119226,
+   -0.566056152877223,
+   0.6580730405877648,
+   0.4237693143408985
+  ],
+  [
+   -0.24543597302148085,
+   2.16333485066744,
+   -1.9680357333979985,
+   0.6802337978875249,
+   0.19330935349560718,
+   -0.6801699685613692,
+   0.1930862189019465
+  ],
+  [
+   -1.969530954645942,
+   0.3199642993395192,
+   -1.8810461532437768,
+   0.4840326168335968,
+   0.731268749898806,
+   -0.46679951435762157,
+   0.1142657195231656
+  ],
+  [
+   1.9428975678605718,
+   -0.5250479734646888,
+   0.030210215831963465,
+   0.6833174961704206,
+   0.6626212890709465,
+   0.28332886012883357,
+   0.11719634685194073
+  ],
+  [
+   1.9068371554411165,
+   0.6713301419741401,
+   2.1635365918988922,
+   0.27296030221728695,
+   0.045526979061675826,
+   0.9608603948332242,
+   -0.012933260683438674
+  ],
+  [
+   -0.019768105152236353,
+   0.767622519484882,
+   -0.15718549629891454,
+   0.012898262413356319,
+   -0.1776993920058813,
+   -0.2742584964690898,
+   -0.945007321676383
+  ],
+  [
+   0.03738642076047617,
+   -0.667168334463721,
+   1.7644931358938112,
+   0.6492435044337233,
+   -0.42861245150072097,
+   0.2864346804695732,
+   0.5592221492336062
+  ],
+  [
+   -1.9683171507140558,
+   -2.0949000270567586,
+   1.8829723945565575,
+   0.11386571204423024,
+   0.49896207738402654,
+   -0.7088466554012909,
+   0.4853945447568202
+  ],
+  [
+   0.12022028056053466,
+   -0.7475283222071332,
+   -1.9503335421151053,
+   0.7007020023326909,
+   0.5950407122044071,
+   -0.0027927755988798103,
+   -0.3936184131245438
+  ],
+  [
+   -1.9310919910244468,
+   2.1613449012036514,
+   0.10928110733039012,
+   0.3263860883929108,
+   -0.6471278992617706,
+   0.3617391927215768,
+   -0.5863807293472089
+  ],
+  [
+   -1.9349951139050563,
+   -0.7907895270009921,
+   0.0687691658744785,
+   0.8910137170076817,
+   0.3152448681608183,
+   -0.3011267801945766,
+   0.12664079694976063
+  ],
+  [
+   1.968035993524984,
+   2.163401387191025,
+   -0.013815192995421862,
+   0.2973349832631572,
+   0.08436448956579072,
+   0.9148405691855747,
+   -0.25988704007782976
+  ],
+  [
+   1.901377370724461,
+   -2.1630737356146277,
+   1.954088143164686,
+   0.18126224367337898,
+   0.20498531524441754,
+   -0.6836988805746723,
+   -0.6765211454593117
+  ],
+  [
+   -0.01780743855551349,
+   2.1634625811604167,
+   1.78437171533779,
+   0.6436745510970547,
+   0.18281703470973512,
+   -0.7148683464001548,
+   0.2030375615620249
+  ]
+ ],
+ "s": 6.5541,
+ "s_plus": "6.55410+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-24",
+ "record_id": "dodincub_n18_submission_260_52a386598ed5",
+ "title": "18 dodecahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/260",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.166852029360166,
+ "density": 0.48993409145842814,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/260",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-24",
+  "witness_sha256": "08698cf89142f01cefecaa95eac7983f798319bbdd836322ffed215be94760d9",
+  "method": "48 native records for dodincub (unit dodecahedra in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 48 discovered / 48 certified / 48 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 10 | 5.5925737627 | 5.5919244582 | 0.0116% |\n| 11 | 5.8472819914 | 5.8472398621 | 0.000721% |\n| 15 | 6.3505421616 | 6.3504553005 | 0.00137% |\n| 16 | 6.4290593655 | 6.4180582397 | 0.171% |\n| 17 | 6.5038525903 | 6.4781076444 | 0.396% |\n| 18 | 6.5597125317 | 6.5541061475 | 0.0855% |\n| 19 | 6.6836779131 | 6.6810985865 | 0.0386% |\n| 21 | 6.8333907480 | 6.8195926361 | 0.202% |\n| 22 | 6.9190288104 | 6.8603634973 | 0.848% |\n| 23 | 6.9509518456 | 6.8933440339 | 0.829% |\n| 24 | 7.1114023996 | 7.0483881368 | 0.886% |\n| 33 | 7.8711822493 | 7.8134940797 | 0.733% |\n| 34 | 8.0841991947 | 7.867156",
+  "archive": "https://github.com/user-attachments/files/36787292/dodincub-batch.zip",
+  "archive_sha256": "df832c259464ffb1c3f492763c64c6fe85d4ae22882c7fb283a6e8cae62962cd"
+ },
+ "previous_record": {
+  "s_full": 6.559712531686,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247)",
+  "date": "2026-12-20"
+ },
+ "case_id": "dodincub_n18"
+}
