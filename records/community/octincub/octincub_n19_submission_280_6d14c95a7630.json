@@ -1,0 +1,221 @@
+{
+ "problem": "min/octahedron_in_cube",
+ "piece": "octahedron",
+ "container": "cube",
+ "n": 19,
+ "s_full": 2.5266682400333,
+ "pieces": [
+  [
+   0.8550856595226188,
+   0.14837061065353674,
+   0.7549518191358111,
+   0.27984818361223324,
+   0.3647051502120576,
+   -0.11591692885067846,
+   0.8804762422368709
+  ],
+  [
+   0.8550856595226184,
+   -0.25297091151158235,
+   -0.013333757108556332,
+   0.33985116793507164,
+   -0.8204732147821777,
+   -0.42470824047796,
+   0.17591986229042356
+  ],
+  [
+   -0.765350888210999,
+   -0.7045122167826933,
+   0.8357788106688668,
+   0.44193201774249474,
+   -0.5050975765454631,
+   -0.7397320901294169,
+   0.04867201141017094
+  ],
+  [
+   -0.7847816207590326,
+   0.7997987928711252,
+   -0.7702216404267919,
+   0.00920901598264599,
+   -0.5958556214602738,
+   -0.5589914640043888,
+   -0.5765412522699935
+  ],
+  [
+   0.18585660994959352,
+   0.8550856744296818,
+   0.763334004531462,
+   0.8204732147821786,
+   -0.1759198622904251,
+   -0.339851167935069,
+   -0.42470824047795963
+  ],
+  [
+   -0.0283442519224395,
+   -0.8456777391358727,
+   0.3456042218050024,
+   0.4151711608448413,
+   -0.8404598011110974,
+   0.17973696234329853,
+   -0.29825300381831077
+  ],
+  [
+   0.855085689850313,
+   0.18004191984507667,
+   -0.7633338921592316,
+   0.2798481494466117,
+   -0.36470518278541036,
+   0.11591681146192394,
+   0.8804762550581748
+  ],
+  [
+   -0.7634114432471546,
+   -0.85169782222755,
+   -0.15251157222319,
+   0.5344898764371876,
+   -0.453341801462259,
+   0.710908766936687,
+   0.058399555868800544
+  ],
+  [
+   -0.7633387303629651,
+   0.038783704856583556,
+   0.1751933294175474,
+   0.3641719502896131,
+   -0.11759570986463845,
+   -0.278464053729954,
+   -0.8809130549741971
+  ],
+  [
+   0.8550856595226193,
+   -0.685983665628897,
+   -0.7633339367534022,
+   0.7045563127134733,
+   0.5406250892006326,
+   -0.455768097068016,
+   0.060002973571334266
+  ],
+  [
+   -0.6801690527637223,
+   0.8550856744296831,
+   0.763334004531462,
+   0.5406251516434779,
+   -0.060003025856833855,
+   -0.7045563002964375,
+   0.45576803531082233
+  ],
+  [
+   -0.053158057079478294,
+   0.027211154125103665,
+   -0.3188658776879071,
+   0.06034065320286625,
+   -0.7029767392504136,
+   0.4564003763897132,
+   0.5421082973680035
+  ],
+  [
+   -0.24473865644365778,
+   0.8543607405125164,
+   0.011794378132523153,
+   0.36527933289958364,
+   0.880648801141757,
+   0.2781784797410638,
+   0.11681366107169089
+  ],
+  [
+   0.15411544894092688,
+   0.8489764245132339,
+   -0.7633339204164289,
+   0.449932468046378,
+   -0.7038708934687135,
+   0.06757034841346828,
+   -0.5454913267326371
+  ],
+  [
+   0.8007315737693019,
+   -0.7678753155379697,
+   0.7840218486496726,
+   0.43007055207028444,
+   -0.8013417489757426,
+   -0.013736767364636769,
+   -0.415574328866484
+  ],
+  [
+   -0.05309392062047924,
+   0.025861137018583058,
+   0.7031799357207149,
+   0.7114659059715633,
+   0.046006675396052216,
+   -0.526795006443456,
+   0.46280305924367465
+  ],
+  [
+   -0.0531094277951254,
+   -0.8223063902095498,
+   -0.7107148000898161,
+   0.34773477317631524,
+   0.15989024157036993,
+   -0.831224454944631,
+   -0.40321401721243083
+  ],
+  [
+   0.7719524995194693,
+   0.7551524666644647,
+   -0.02117653475809611,
+   0.853472354467584,
+   -0.34472171138416907,
+   -0.16740598052408803,
+   0.35316726850700236
+  ],
+  [
+   -0.7678187474502824,
+   -0.11277867544974862,
+   -0.8219322103472393,
+   0.26482925732866575,
+   -0.8833162538048315,
+   0.17852330885234965,
+   -0.34314324767268056
+  ]
+ ],
+ "s": 2.52666,
+ "s_plus": "2.52666+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "random starts, penalty compression of the cube with simulated annealing, then linear programming on the separating planes; program written with the help of an AI assistant (Claude)",
+ "date": "2026-12-25",
+ "record_id": "octincub_n19_submission_280_6d14c95a7630",
+ "title": "19 octahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/280",
+  "submitted_by": "rodrigosiboldi"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.076741530731144,
+ "density": 0.5552680436497286,
+ "found_by": "Rodrigo Siboldi",
+ "credit": "Rodrigo Siboldi",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/280",
+  "submitted_by": "rodrigosiboldi",
+  "credit": "Rodrigo Siboldi",
+  "kind": "construction",
+  "replayed_on": "2026-12-25",
+  "witness_sha256": "135866758ba24377e8a7ce6220988e9bf75d4220c0dbd7ecb15625ca2b83fc4c",
+  "method": "29 packings of unit octahedra in a cube, found on 22-23 December 2026 with my own program: random starts, a penalty for overlaps while the cube is squeezed (simulated annealing), then linear programming on the separating planes. Some starts came from my own packings of n - 1 and n + 1. I did not use coordinates from anyone else. The program was written with the help of an AI assistant (Claude).\n\nErich Friedman published the same packings on his Packing Center in December 2026. Here I rebuilt them with a gap of 1e-7 using src/claim.py. All 29 pass verify_general.py and certify_general.py on my computer. They are upper bounds; I do not claim any of them is optimal.\n\nData: https://github.com/rodrigosiboldi/octahedra-in-cubes",
+  "archive": "https://github.com/user-attachments/files/36831142/octincub-siboldi.zip",
+  "archive_sha256": "91bbfc2457a38fba888b4f200d6c3098b70b8949c3a6c3209a1e778df5a7f4be"
+ },
+ "previous_record": {
+  "s_full": 2.5462427223618,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/204)",
+  "date": "2026-12-16"
+ },
+ "case_id": "octincub_n19"
+}
