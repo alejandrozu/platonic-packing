@@ -1,0 +1,122 @@
+{
+ "problem": "min/tetrahedron_in_dodecahedron",
+ "piece": "tetrahedron",
+ "container": "dodecahedron",
+ "n": 8,
+ "s_full": 0.7077506303285,
+ "pieces": [
+  [
+   -0.11150552077941257,
+   0.3230471272946892,
+   -0.32511215309110825,
+   0.8842623269501444,
+   0.4127416939355774,
+   0.18473119493021112,
+   -0.11661396504519689
+  ],
+  [
+   0.0520634172484396,
+   0.4246641803924633,
+   0.28591063678753076,
+   0.2307614814956306,
+   0.07230048332701353,
+   0.003391322029142427,
+   0.970314525143016
+  ],
+  [
+   -0.4104002600034077,
+   -0.27530393192797814,
+   -0.0411830842264379,
+   0.6536566334016555,
+   -0.6737048479790375,
+   -0.15216930686483696,
+   -0.3093530110857676
+  ],
+  [
+   0.30281862691433764,
+   -0.045199216814450015,
+   0.3861610421088615,
+   0.6029033478182596,
+   0.08435961114062288,
+   -0.40032323764205097,
+   0.6849323430832593
+  ],
+  [
+   0.05913584564910832,
+   -0.3697611464061864,
+   0.2857588029186851,
+   0.6160558124693754,
+   -0.7657313430860117,
+   0.05876938496615524,
+   0.17514823872677251
+  ],
+  [
+   -0.32173782890011915,
+   -0.0644657596287808,
+   0.3021188860069694,
+   0.2261904681648674,
+   0.6821860738188915,
+   -0.45247922155468995,
+   0.5279418404144397
+  ],
+  [
+   0.07146140049951213,
+   -0.02080989353025287,
+   -0.44739135529499197,
+   0.6941884239235274,
+   0.4600258282980084,
+   0.34332988138956066,
+   0.4342847705530678
+  ],
+  [
+   -0.2949491308960426,
+   0.32605212481216855,
+   0.09479626725327618,
+   0.45377784210840955,
+   -0.585929708181196,
+   -0.6685339631600093,
+   -0.06192242876135537
+  ]
+ ],
+ "s": 0.70775,
+ "s_plus": "0.70775+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-25",
+ "record_id": "tetindod_n08_submission_284_777f01073480",
+ "title": "8 tetrahedra in a dodecahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/284",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.49736214086411135,
+ "density": 0.3470382756751453,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/284",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-25",
+  "witness_sha256": "f839dacdaf55a830b188bb0257e20d7085252071e0dea422287f4556a624188b",
+  "method": "73 native records for tetindod (unit tetrahedra in a dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our pending values for the same n in #267, #275, #278. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 73 discovered / 73 certified / 73 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the dodecahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 8 | 0.7077837261 | 0.7077506303 | 0.00468% |\n| 9 | 0.7184924157 | 0.7180096275 | 0.0672% |\n| 10 | 0.7310026994 | 0.7309996838 | 0.000413% |\n| 11 | 0.7367583293 | 0.7352654684 | 0.203% |\n| 12 | 0.7502085474 | 0.7477577650 | 0.327% |\n| 13 | 0.7546040826 | 0.7545974152 | 0.000884% |\n| 16 | 0.7717733866 | 0.7717712080 | 0.000282% |\n| 17 | 0.7775021829 | 0.7774869068 | 0.00197% |\n| 18 | 0.7821809533 | 0.7821522103 | 0.00367% |\n| 19 | 0.7883607448 | 0.7883582954 | 0.000311% |\n| 23 | 0.8406146895 | 0.840",
+  "archive": "https://github.com/user-attachments/files/36838297/tetindod-batch4.zip",
+  "archive_sha256": "c571e235678b55cdcb926676cd8fc2b38f4d93026dda98c4a5db13718f621cf1"
+ },
+ "previous_record": {
+  "s_full": 0.707783726087,
+  "found_by": "joegun",
+  "date": "2026-12-25"
+ },
+ "case_id": "tetindod_n08"
+}

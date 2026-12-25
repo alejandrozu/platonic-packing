@@ -1,0 +1,167 @@
+{
+ "problem": "min/tetrahedron_in_dodecahedron",
+ "piece": "tetrahedron",
+ "container": "dodecahedron",
+ "n": 13,
+ "s_full": 0.7545974151715,
+ "pieces": [
+  [
+   0.09028528014967571,
+   -0.26838272846495104,
+   0.5307321663088961,
+   0.6309537756139073,
+   -0.3288665287379314,
+   0.18735340771501668,
+   -0.6772317475812762
+  ],
+  [
+   -0.09515793215687823,
+   0.4913779710119449,
+   -0.33941540682455723,
+   0.7102027377223157,
+   -0.3245955851050081,
+   -0.5665661474430828,
+   -0.2631588456304827
+  ],
+  [
+   0.39223327808509295,
+   0.018733326209004746,
+   -0.41884957784817944,
+   0.5901971308286499,
+   -0.28171773073764833,
+   0.6997198284075697,
+   0.2875667377895796
+  ],
+  [
+   -0.27520127832487734,
+   0.029322366075650003,
+   0.53748422733264,
+   0.6424360003583395,
+   -0.5059940018121034,
+   0.516098738453113,
+   -0.25473152090163137
+  ],
+  [
+   -0.258972579220985,
+   0.02651713120375116,
+   -0.5099805038037,
+   0.050412329778872826,
+   0.7112458097456031,
+   -0.6210676443932259,
+   0.3253659112652046
+  ],
+  [
+   0.49113785009130395,
+   -0.3416508598531591,
+   -0.10010806312891304,
+   0.36340139252017695,
+   0.06130084290465995,
+   -0.9249231697178786,
+   -0.09326716835310746
+  ],
+  [
+   0.3923053850025289,
+   0.3144884681803753,
+   0.353747465252684,
+   0.8053510424529653,
+   0.021845441993116055,
+   0.2731504127112082,
+   -0.5256627503635238
+  ],
+  [
+   -0.5149894263721924,
+   -0.18033623041799726,
+   0.14615591226330563,
+   0.5912932495613934,
+   0.7306683076377254,
+   -0.34128831010667426,
+   -0.0042902938688143466
+  ],
+  [
+   0.02080213493601602,
+   0.48036574803088533,
+   0.3199257606465626,
+   0.42946719075990075,
+   0.010356656573484212,
+   -0.8803854549858355,
+   0.20092815227041055
+  ],
+  [
+   0.40987224704769376,
+   0.36419187666491276,
+   -0.202022431616984,
+   0.33890942662090995,
+   0.2795097098017381,
+   -0.48428178248240417,
+   0.7566279652707133
+  ],
+  [
+   -0.17887218763434157,
+   -0.5916010981448883,
+   -0.011467850499918799,
+   0.6313756420034076,
+   0.18944060907025695,
+   0.6529909686637826,
+   0.3729341083400792
+  ],
+  [
+   -0.016753660151384738,
+   -0.3285793945265709,
+   -0.47845634657496183,
+   0.6757084948342408,
+   0.2629168525255894,
+   0.21750926833831877,
+   0.6534389618425057
+  ],
+  [
+   -0.4916321963187756,
+   0.34101338235673223,
+   0.09681640623043315,
+   0.5904269653726216,
+   0.7267996060035181,
+   0.2782250722727128,
+   -0.2138904870087772
+  ]
+ ],
+ "s": 0.75459,
+ "s_plus": "0.75459+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-25",
+ "record_id": "tetindod_n13_submission_284_cc41a60ab760",
+ "title": "13 tetrahedra in a dodecahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/284",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.5847324270864214,
+ "density": 0.46529201219321203,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/284",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-25",
+  "witness_sha256": "8480325c4a82808a9de68546b4c3f3a376c88c15a670596b9748ec2ef6d244af",
+  "method": "73 native records for tetindod (unit tetrahedra in a dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our pending values for the same n in #267, #275, #278. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 73 discovered / 73 certified / 73 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the dodecahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; and the n+1 packing with one piece deleted (the most central or the outermost) and the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 8 | 0.7077837261 | 0.7077506303 | 0.00468% |\n| 9 | 0.7184924157 | 0.7180096275 | 0.0672% |\n| 10 | 0.7310026994 | 0.7309996838 | 0.000413% |\n| 11 | 0.7367583293 | 0.7352654684 | 0.203% |\n| 12 | 0.7502085474 | 0.7477577650 | 0.327% |\n| 13 | 0.7546040826 | 0.7545974152 | 0.000884% |\n| 16 | 0.7717733866 | 0.7717712080 | 0.000282% |\n| 17 | 0.7775021829 | 0.7774869068 | 0.00197% |\n| 18 | 0.7821809533 | 0.7821522103 | 0.00367% |\n| 19 | 0.7883607448 | 0.7883582954 | 0.000311% |\n| 23 | 0.8406146895 | 0.840",
+  "archive": "https://github.com/user-attachments/files/36838297/tetindod-batch4.zip",
+  "archive_sha256": "c571e235678b55cdcb926676cd8fc2b38f4d93026dda98c4a5db13718f621cf1"
+ },
+ "previous_record": {
+  "s_full": 0.7546040825608,
+  "found_by": "joegun",
+  "date": "2026-12-24"
+ },
+ "case_id": "tetindod_n13"
+}
