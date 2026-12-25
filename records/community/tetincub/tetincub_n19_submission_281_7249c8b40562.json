@@ -1,0 +1,221 @@
+{
+ "problem": "min/tetrahedron_in_cube",
+ "piece": "tetrahedron",
+ "container": "cube",
+ "n": 19,
+ "s_full": 1.6169647842462,
+ "pieces": [
+  [
+   -0.5198071049920607,
+   0.29029523858892947,
+   0.6043581050762799,
+   0.8804762350822491,
+   0.36470519788819244,
+   0.2798481494243474,
+   -0.1159169157305796
+  ],
+  [
+   0.17467882960593395,
+   0.455339434366975,
+   0.3245964391407199,
+   0.5352348568464113,
+   -0.4461715103088216,
+   -0.4801647309710629,
+   0.5328193526297949
+  ],
+  [
+   0.118918090319169,
+   -0.15008343971699023,
+   0.003731977096573691,
+   0.4271126255184643,
+   -0.6967883520548676,
+   -0.14092626377348139,
+   0.5587491259431493
+  ],
+  [
+   -0.45846254030065886,
+   -0.21143234047056036,
+   0.3889542393180465,
+   0.5551746744731617,
+   -0.4915721004648749,
+   0.45520887829131085,
+   -0.49287201989252394
+  ],
+  [
+   0.5108909637862282,
+   0.22163423028485663,
+   0.6004367542384041,
+   0.3429388464353854,
+   -0.4308000859938973,
+   0.168965360666169,
+   -0.8174686173842819
+  ],
+  [
+   -0.19079780828088633,
+   -0.4418604293626879,
+   -0.2917254306507797,
+   0.019324041573059874,
+   0.7737512974506578,
+   0.015507416566251053,
+   0.6330047639174188
+  ],
+  [
+   0.6043581041598178,
+   0.12775280137964262,
+   -0.49031350578386956,
+   0.8765984810613835,
+   0.1423032725165092,
+   -0.26877071934242924,
+   -0.3729439395621286
+  ],
+  [
+   0.2504919882764507,
+   -0.6031901567219901,
+   -0.5206365218723341,
+   0.5397006511938175,
+   -0.4568623464918723,
+   -0.7046764559973989,
+   -0.05857555652194481
+  ],
+  [
+   0.33946244033359485,
+   -0.20556522305597547,
+   0.4584826209720063,
+   0.6703363139821052,
+   -0.04652370273353508,
+   0.7401611232609578,
+   -0.02542209381470151
+  ],
+  [
+   0.03607637640669337,
+   0.5222624699295249,
+   -0.6009292791746949,
+   0.055799816661381264,
+   -0.7049016667394092,
+   0.537897196602325,
+   -0.4589843424082339
+  ],
+  [
+   -0.5660228053033894,
+   0.5511625764620827,
+   -0.10135117384626602,
+   0.010508935728725891,
+   0.492513827581387,
+   -0.5073757076377547,
+   0.7070287004146784
+  ],
+  [
+   0.4669843789633694,
+   -0.19368948233521788,
+   -0.2550316701815264,
+   0.4828979795696178,
+   -0.41865425206480594,
+   0.3867823542991504,
+   0.6647838513069082
+  ],
+  [
+   -0.5985934265466489,
+   -0.5239709303667937,
+   0.04904118690545145,
+   0.2886887314222267,
+   0.3635210158649135,
+   -0.11957876812647372,
+   0.8776173457650674
+  ],
+  [
+   0.41932361344267655,
+   0.4554191084818513,
+   -0.18168723119342567,
+   0.04163155330076618,
+   -0.06995970512557886,
+   -0.6925704897897136,
+   -0.7167416341339073
+  ],
+  [
+   -0.518187341608035,
+   -0.216038068197425,
+   -0.6043581235048736,
+   0.05926399737817958,
+   0.5417666525445093,
+   -0.7036789127499362,
+   0.4558647393213735
+  ],
+  [
+   0.5765150654932971,
+   -0.5416653794743149,
+   0.18119655647564448,
+   0.024657447558502046,
+   -0.4822604755071155,
+   0.5171313707967989,
+   0.7066767219750303
+  ],
+  [
+   -0.3011094392541862,
+   0.31463037114447245,
+   -0.46612648138349694,
+   0.9852763487401647,
+   0.07799419446097788,
+   -0.09875615791718627,
+   -0.11573523023292595
+  ],
+  [
+   -0.17392059152387618,
+   0.2153552571317381,
+   0.14006810545589754,
+   0.10189690006331044,
+   -0.2334259404961993,
+   -0.46502167774617,
+   0.847870385900516
+  ],
+  [
+   -0.08720111817924636,
+   -0.6033047302012077,
+   0.5205548238197157,
+   0.42320862198296466,
+   0.8212477429644403,
+   0.17529872934089072,
+   0.34017196011217926
+  ]
+ ],
+ "s": 1.61696,
+ "s_plus": "1.61696+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "random starts, penalty compression of the cube with simulated annealing, then linear programming on the separating planes; program written with the help of an AI assistant (Claude)",
+ "date": "2026-12-25",
+ "record_id": "tetincub_n19_submission_281_7249c8b40562",
+ "title": "19 tetrahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/281",
+  "submitted_by": "rodrigosiboldi"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.3082651848795346,
+ "density": 0.5296459650753971,
+ "found_by": "Rodrigo Siboldi",
+ "credit": "Rodrigo Siboldi",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/281",
+  "submitted_by": "rodrigosiboldi",
+  "credit": "Rodrigo Siboldi",
+  "kind": "construction",
+  "replayed_on": "2026-12-25",
+  "witness_sha256": "d8fe1ca585bc03c3a4c559cc8dbe76eac5a8a7d9a187a6d43f087f999fa7ed1b",
+  "method": "33 packings of unit tetrahedra in a cube, found on 23 December 2026 with my own program: random starts, a penalty for overlaps while the cube is squeezed (simulated annealing), then linear programming on the separating planes. Some starts came from my own packings of n - 1 and n + 1. I did not use coordinates from anyone else. The program was written with the help of an AI assistant (Claude).\n\nErich Friedman published the same packings on his Packing Center in December 2026. Since then Julien Jacquet has published smaller values there for n = 22, 25, 26, 27 and 30.\n\nHere I rebuilt them with a gap of 1e-7 using src/claim.py. All 33 pass verify_general.py and certify_general.py on my computer. They are upper bounds; I do not claim any of them is optimal.\n\nData: https://github.com/rodrigosiboldi/octahedra-in-cubes",
+  "archive": "https://github.com/user-attachments/files/36831185/tetincub-siboldi.zip",
+  "archive_sha256": "75d0e8f4e3006b92b91e4e5388e35517d4b7c7e482f97e130da41af325927500"
+ },
+ "previous_record": {
+  "s_full": 1.620891391896,
+  "found_by": "ctnyanya (with Claude Opus 5.6)",
+  "date": "2026-12-22"
+ },
+ "case_id": "tetincub_n19"
+}
