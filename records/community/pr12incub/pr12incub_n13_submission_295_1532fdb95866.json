@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism12_in_cube",
+ "piece": "prism12",
+ "container": "cube",
+ "n": 13,
+ "s_full": 6.5000007502833,
+ "pieces": [
+  [
+   1.3562671256788033,
+   1.3673598207749407,
+   2.7500002751161414,
+   7.309316356699303e-13,
+   0.9242216432086483,
+   0.3818564576181814,
+   -1.8684044649522716e-13
+  ],
+  [
+   1.2926544417811845,
+   -1.325075209115612,
+   1.3093647176562138,
+   0.04591558253920901,
+   0.7870639681402881,
+   0.6136079077560751,
+   0.04367384657390096
+  ],
+  [
+   2.424967264456008,
+   -1.307761882901126,
+   -1.3160057858665615,
+   0.5456061781536478,
+   0.439159821277335,
+   -0.5607598383979779,
+   -0.4415891228009393
+  ],
+  [
+   1.3510896714655598,
+   -1.3135120702685958,
+   -1.3308586593191112,
+   0.4222876378109801,
+   0.5490486877700452,
+   -0.44313346666715325,
+   -0.5690794497515833
+  ],
+  [
+   1.3839748713543325,
+   1.2258656393257992,
+   0.3839746345945509,
+   0.5609855267940999,
+   -0.5609855267989334,
+   -0.43045933458094415,
+   -0.43045933457389496
+  ],
+  [
+   1.3505024790579536,
+   2.3731160759510352,
+   0.3476155292286107,
+   0.2708864916693178,
+   -0.2693672110689849,
+   0.6541033559668962,
+   0.652848078763237
+  ],
+  [
+   -0.9513413194054358,
+   1.282412866523983,
+   -2.750000275132968,
+   0.2764652987597382,
+   -2.1523373248896002e-12,
+   6.119724960883379e-13,
+   -0.9610239011500644
+  ],
+  [
+   -1.3839745979113112,
+   1.139037717280398,
+   -1.7500001751021745,
+   0.1305261922219223,
+   -9.698223542355445e-12,
+   2.741433988142946e-13,
+   -0.9914448613735641
+  ],
+  [
+   -1.2127434716120726,
+   1.3839745979206899,
+   0.6160254654145079,
+   0.5609855267966568,
+   0.43045933457247426,
+   -0.5609855267988394,
+   -0.43045933457915503
+  ],
+  [
+   -2.524224544705333,
+   1.3668093068862457,
+   0.6290129469058743,
+   0.08920392519962872,
+   0.701233563761803,
+   -0.09399233447622149,
+   -0.7010560532814839
+  ],
+  [
+   -1.2693256727204598,
+   -2.494826520446385,
+   -1.2777976562396551,
+   0.6067096444074758,
+   -0.6007875497669538,
+   0.36721140863689267,
+   0.36893564316135596
+  ],
+  [
+   -1.2704490045654344,
+   -1.3642361847006625,
+   -1.3091403943009579,
+   0.5574227140234154,
+   -0.5329981110710658,
+   0.44008009041721274,
+   0.45991569390902876
+  ],
+  [
+   -1.3779031190112494,
+   -1.3839748713455153,
+   2.7500002751063968,
+   0.9914448613735052,
+   9.29375912325499e-12,
+   7.718865607723816e-13,
+   -0.1305261922223711
+  ]
+ ],
+ "s": 6.5,
+ "s_plus": "6.50000+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-26",
+ "record_id": "pr12incub_n13_submission_295_1532fdb95866",
+ "title": "13 dodecagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/295",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.260221736126027,
+ "density": 0.5299951974273307,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/295",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-26",
+  "witness_sha256": "434633a7690f1223618cdcc9ff9e0059bb765d0e54360ca345a8055defed41c9",
+  "method": "6 native records for pr12incub (prism12s in a cube), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 6 discovered / 6 certified / 6 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 13 | 6.6166959291 | 6.5000007503 | 1.76% |\n| 14 | 6.7320514442 | 6.7152163796 | 0.25% |\n| 53 | 9.7320521054 | 9.4641025251 | 2.75% |\n| 63 | 10.2679501826 | 10.2306663627 | 0.363% |\n| 67 | 10.4567778145 | 10.4279529911 | 0.276% |\n| 75 | 10.7250147394 | 10.6823559937 | 0.398% |\n\nThe chart under Batch archives shows the gain per n against the archive; gray strips are the archive's plateaus (runs of n sharing one value), blue strips the plateaus after these records.",
+  "archive": "https://github.com/user-attachments/files/36856636/pr12incub-batch.zip",
+  "archive_sha256": "b903e108e2372a397047f9aa662ba34e64bce046aa41619663df3d3ebdc39a03"
+ },
+ "previous_record": {
+  "s_full": 6.6166959291164,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247)",
+  "date": "2026-12-20"
+ },
+ "case_id": "pr12incub_n13"
+}
