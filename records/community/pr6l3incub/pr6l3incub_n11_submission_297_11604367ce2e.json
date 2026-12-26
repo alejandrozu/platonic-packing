@@ -1,0 +1,150 @@
+{
+ "problem": "min/prism6_l3_in_cube",
+ "piece": "prism6_l3",
+ "container": "cube",
+ "n": 11,
+ "s_full": 5.1961524232762,
+ "pieces": [
+  [
+   1.5915370093518129,
+   -0.9314690168931082,
+   -4.757326705900903e-11,
+   0.6117041191457809,
+   -0.613038571257889,
+   -0.3523970915893199,
+   -0.35470843041794076
+  ],
+  [
+   -1.6154989272894351,
+   -1.6129300616522737,
+   0.697239991595371,
+   0.00920126305653011,
+   0.7657642739821334,
+   0.6429641566696569,
+   0.01084005022394354
+  ],
+  [
+   -1.0612139649720203,
+   -1.5951305192656153,
+   -1.7163482770199276,
+   0.6819056893351902,
+   0.18021208553951593,
+   -0.6861783820050962,
+   -0.17800972767426404
+  ],
+  [
+   -1.724439975069516,
+   1.0980572676469627,
+   -0.20826978847126135,
+   0.18768770952633412,
+   0.18768857429047356,
+   0.6817431767061035,
+   -0.6817423001312435
+  ],
+  [
+   1.6686543779673657,
+   1.5983024124395988,
+   -1.0918905978810354,
+   0.0008377628434365848,
+   -0.6595718883298076,
+   -0.7516408235927518,
+   0.0005427589520334015
+  ],
+  [
+   1.5893916968630175,
+   -1.0934943900431502,
+   -1.7320508077362873,
+   0.3536816463022221,
+   0.353425119370837,
+   -0.6124464752063711,
+   0.6122983693216498
+  ],
+  [
+   -0.5049822617631508,
+   1.0133127874440784,
+   -1.5977058546157452,
+   0.7088275671464449,
+   0.6920463960132255,
+   0.10347198981340282,
+   -0.08904388323974456
+  ],
+  [
+   1.5811346164735254,
+   0.9904966284168307,
+   1.7320508077084504,
+   0.35356415897234933,
+   0.3535426221005574,
+   -0.6123786527529359,
+   0.6123662184517832
+  ],
+  [
+   -0.020420812682521973,
+   1.0421581177658323,
+   0.9599062497447043,
+   0.6127442625275141,
+   0.6199421362418385,
+   0.34657070476450264,
+   -0.3465616295127821
+  ],
+  [
+   -1.5930745843842478,
+   1.0949842045712304,
+   1.7153641640678807,
+   0.36205615605271746,
+   0.36145021585081216,
+   0.6082000483204049,
+   -0.6069281527073769
+  ],
+  [
+   1.0967841948831005,
+   -1.55832929370717,
+   1.7320508077313634,
+   0.6831309016314248,
+   -0.1834543240069382,
+   -0.6828942165595985,
+   0.18257100325310763
+  ]
+ ],
+ "s": 5.19615,
+ "s_plus": "5.19615+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000019e-10,
+  "min_wall_gap": 1.000413e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-26",
+ "record_id": "pr6l3incub_n11_submission_297_11604367ce2e",
+ "title": "11 prism6 l3s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/297",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 4.409492505135718,
+ "density": 0.611111110910153,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/297",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-26",
+  "witness_sha256": "9174e9b85d4f839d74e53ec07f1321de01dfe5534fcae900b7b88207864adc67",
+  "method": "39 records in 21 categories whose touching scale matches a simple closed form; each record carries it as closed_form_conjecture. Each one keeps the packing we found and submitted earlier (accepted here, or pending in #261, #295, #296); only the clearance changes. The packings were re-claimed from our unpadded witnesses with this repo's src/claim.py (make_claim_fast) at pair and wall gap 1e-10 instead of 1e-7, so s_full drops to within about 2e-9 of the closed form, and every record names its own problem, piece and container. For the pending ones these supersede our values for the same n in those issues. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 39 discovered / 39 certified / 39 improvements / 0 rejected.\n\n- How the forms were found: the touching scale s of each witness (no clearance) was matched within 1e-9 against a + b\u221ar (r = 2, 3, 5, 6, 7, 10, 15) and a + b\u221a2 + c\u221a3 with rational a, b, c over a common denominator up to 12; only simple matches are listed. These are conjectures from the numerics (each packing appears tight at that value), not proofs.\n- Search that found the packings: basin hopping over rigid-body poses with a quadratic-penalty L-BFGS local step; warm starts from archive records, the n+1 packing with one piece deleted, and the n-1 packing with one piece added in an empty void of the container.\n\n| problem | n | closed form | previous s_full | new s_full |\n|---|---:|---|---:|---:|\n| octinoct | 54 | 13/3 | 4.3333339867 (#261) | 4.333333334108 |\n| octinoct | 56 | 22/5 | 4.4000006616 (#261) | 4.400000000917 |\n| pr12incub | 13 | 13/2 | 6.5000007503 (#295) | 6.500000001370 |\n| pr12incub | 14 | 13/2 | 6.5000007502 (#296) | 6.500000001380 |\n| pr12incub | 53 | 6 + 2\u221a3 | 9.4641025251 (#295) | 9.464101616172 |\n| pr12inpr12 | 33 | 2 + \u221a3 | 3.7320510076 | 3.732050807769 |\n| pr12l2incub | 9 | 2 + 3\u221a3 | 7.1961527738 | 7.196152423053 |\n| pr3incub | 14 | 2 | 2.0000004464 | 2.000000000472 ",
+  "archive": "https://github.com/user-attachments/files/36857726/exact-batch.zip",
+  "archive_sha256": "a5e87bbfea814ae2e5efb92355eb63ac5326239bedb392df07583c5d04562aa4"
+ },
+ "submitted_closed_form": "3\u221a3",
+ "previous_record": {
+  "s_full": 5.1961528228766,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/202)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr6l3incub_n11"
+}

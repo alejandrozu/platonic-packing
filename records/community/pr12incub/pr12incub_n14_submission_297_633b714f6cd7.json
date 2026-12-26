@@ -1,0 +1,177 @@
+{
+ "problem": "min/prism12_in_cube",
+ "piece": "prism12",
+ "container": "cube",
+ "n": 14,
+ "s_full": 6.5000000013795,
+ "pieces": [
+  [
+   1.3180132310735908,
+   1.3213397951844204,
+   2.7500000001467804,
+   2.444988952388513e-12,
+   0.8887375066603597,
+   0.4584164528625988,
+   -9.81939971976321e-13
+  ],
+  [
+   1.3839745963732308,
+   -1.192459769941443,
+   1.7500000000386229,
+   4.90477008061258e-12,
+   0.7933533402907237,
+   0.6087614290093873,
+   -3.179571351504213e-12
+  ],
+  [
+   2.4380598496372587,
+   -1.3596292806108294,
+   -0.6243016502058335,
+   0.5592342239001407,
+   0.4324329167685312,
+   -0.5626001021088542,
+   -0.42864901775342323
+  ],
+  [
+   1.3970483681618646,
+   -1.3839745963715149,
+   -0.6160254040700475,
+   0.4304593345798296,
+   0.560985526795195,
+   -0.4304593345785789,
+   -0.5609855267950992
+  ],
+  [
+   1.3839745963735595,
+   1.1747683157431885,
+   0.3839745960384716,
+   0.5609855267937168,
+   -0.5609855267990962,
+   -0.43045933458107427,
+   -0.43045933457405156
+  ],
+  [
+   1.31481244929529,
+   2.434492289730025,
+   0.3156362552055137,
+   0.38216920073162747,
+   -0.3780971395903265,
+   0.5945821331472355,
+   0.5978807088273088
+  ],
+  [
+   -1.3533507353178216,
+   -1.3698259070562107,
+   -2.7500000005760197,
+   0.3744227113404027,
+   -8.140780492763748e-13,
+   -2.215843498637339e-12,
+   -0.9272581265389382
+  ],
+  [
+   -1.3839745963737555,
+   1.0639360707809462,
+   -1.750000000465174,
+   0.13052619222107173,
+   -8.190687189835931e-13,
+   -5.708982438575674e-12,
+   -0.9914448613736762
+  ],
+  [
+   -1.2963102408892864,
+   1.3839745963745236,
+   0.616025403642462,
+   0.6532814824375219,
+   0.2705980500699049,
+   -0.6532814824413227,
+   -0.2705980500703338
+  ],
+  [
+   -2.431956442935868,
+   1.3708759606189664,
+   0.6186168995214892,
+   0.2685266435745749,
+   0.6516000274444349,
+   -0.2745666451840227,
+   -0.6541590045832711
+  ],
+  [
+   -1.3545762493252171,
+   -2.413490934656885,
+   -0.33427455607239365,
+   0.6429622229226012,
+   -0.6507267102160853,
+   0.28788996159755365,
+   0.28332613454663447
+  ],
+  [
+   -1.3839745963738614,
+   -1.3036678780450466,
+   -0.3839745964666701,
+   0.4304593345741345,
+   -0.4304593345806605,
+   0.560985526798908,
+   0.560985526794159
+  ],
+  [
+   -1.3794800404242848,
+   -1.3839745963713819,
+   2.750000000148594,
+   0.9914448613739012,
+   9.90948368647875e-13,
+   -3.0665507171032416e-12,
+   0.13052619221936235
+  ],
+  [
+   1.3502439441548475,
+   1.3839745963744454,
+   -2.7500000005779626,
+   0.9914448613736818,
+   1.0227692424461483e-12,
+   -2.9393492349730633e-12,
+   0.1305261922210281
+  ]
+ ],
+ "s": 6.5,
+ "s_plus": "6.50000+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000018e-10,
+  "min_wall_gap": 1.00012e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-26",
+ "record_id": "pr12incub_n14_submission_297_633b714f6cd7",
+ "title": "14 dodecagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/297",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.391781438592105,
+ "density": 0.5707642560513201,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/297",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-26",
+  "witness_sha256": "f88f79c469f6bda53676d5159b7e8629ef26832acfb6f7baa8c54fe5a49a8454",
+  "method": "39 records in 21 categories whose touching scale matches a simple closed form; each record carries it as closed_form_conjecture. Each one keeps the packing we found and submitted earlier (accepted here, or pending in #261, #295, #296); only the clearance changes. The packings were re-claimed from our unpadded witnesses with this repo's src/claim.py (make_claim_fast) at pair and wall gap 1e-10 instead of 1e-7, so s_full drops to within about 2e-9 of the closed form, and every record names its own problem, piece and container. For the pending ones these supersede our values for the same n in those issues. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 39 discovered / 39 certified / 39 improvements / 0 rejected.\n\n- How the forms were found: the touching scale s of each witness (no clearance) was matched within 1e-9 against a + b\u221ar (r = 2, 3, 5, 6, 7, 10, 15) and a + b\u221a2 + c\u221a3 with rational a, b, c over a common denominator up to 12; only simple matches are listed. These are conjectures from the numerics (each packing appears tight at that value), not proofs.\n- Search that found the packings: basin hopping over rigid-body poses with a quadratic-penalty L-BFGS local step; warm starts from archive records, the n+1 packing with one piece deleted, and the n-1 packing with one piece added in an empty void of the container.\n\n| problem | n | closed form | previous s_full | new s_full |\n|---|---:|---|---:|---:|\n| octinoct | 54 | 13/3 | 4.3333339867 (#261) | 4.333333334108 |\n| octinoct | 56 | 22/5 | 4.4000006616 (#261) | 4.400000000917 |\n| pr12incub | 13 | 13/2 | 6.5000007503 (#295) | 6.500000001370 |\n| pr12incub | 14 | 13/2 | 6.5000007502 (#296) | 6.500000001380 |\n| pr12incub | 53 | 6 + 2\u221a3 | 9.4641025251 (#295) | 9.464101616172 |\n| pr12inpr12 | 33 | 2 + \u221a3 | 3.7320510076 | 3.732050807769 |\n| pr12l2incub | 9 | 2 + 3\u221a3 | 7.1961527738 | 7.196152423053 |\n| pr3incub | 14 | 2 | 2.0000004464 | 2.000000000472 ",
+  "archive": "https://github.com/user-attachments/files/36857726/exact-batch.zip",
+  "archive_sha256": "a5e87bbfea814ae2e5efb92355eb63ac5326239bedb392df07583c5d04562aa4"
+ },
+ "submitted_closed_form": "13/2",
+ "previous_record": {
+  "s_full": 6.5000007502017,
+  "found_by": "joegun",
+  "date": "2026-12-26"
+ },
+ "case_id": "pr12incub_n14"
+}
