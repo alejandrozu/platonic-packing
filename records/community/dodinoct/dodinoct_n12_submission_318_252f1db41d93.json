@@ -1,0 +1,158 @@
+{
+ "problem": "min/dodecahedron_in_octahedron",
+ "piece": "dodecahedron",
+ "container": "octahedron",
+ "n": 12,
+ "s_full": 7.4249476686275,
+ "pieces": [
+  [
+   -3.0590645070496207,
+   0.10412145580981144,
+   0.11406753731842281,
+   0.38167539612674617,
+   0.595951726586067,
+   -0.6926031001016116,
+   0.13952195992106073
+  ],
+  [
+   1.1854956254624747,
+   1.1985999856565415,
+   -0.9374479447894414,
+   0.6266603126788465,
+   -0.6373266186293979,
+   -0.3790492966640782,
+   -0.23965238241698347
+  ],
+  [
+   -0.1043758243898839,
+   -0.11384259269783409,
+   3.0590848046248422,
+   0.6269819783316799,
+   -0.29287068756728946,
+   -0.18471994509263076,
+   -0.6978530655489963
+  ],
+  [
+   0.1139180337714193,
+   -3.059044360806565,
+   0.10426161379084481,
+   0.9462252132675911,
+   -0.21937459668841885,
+   -0.1948224653581809,
+   -0.13629687852719005
+  ],
+  [
+   -0.11392481584843411,
+   3.059025397678783,
+   -0.10423836216370724,
+   0.6930029039367639,
+   0.5951058316873411,
+   -0.1403258326078801,
+   0.38197471765790425
+  ],
+  [
+   1.1990161704503344,
+   -0.9367242069753937,
+   1.1857865518274304,
+   0.31835879694473024,
+   -0.7522606743634994,
+   -0.39314176767356224,
+   0.422126882257674
+  ],
+  [
+   -1.1989949340050046,
+   0.9366000451379716,
+   -1.1858678823025044,
+   0.06935115750203806,
+   0.518929061925029,
+   0.2445672406183259,
+   -0.816143314901908
+  ],
+  [
+   0.10440493684948671,
+   0.11379739614400275,
+   -3.0590635233706176,
+   0.06726633876550243,
+   -0.33811961378459165,
+   -0.08034686253083063,
+   -0.9352511684701041
+  ],
+  [
+   -1.1854738580151056,
+   -1.1986180686604688,
+   0.9374542421164407,
+   0.6270710652417629,
+   -0.6373218824568927,
+   -0.3782531737293936,
+   -0.23984835592891704
+  ],
+  [
+   0.9374160898120085,
+   -1.1856267967825602,
+   -1.1985106430386037,
+   0.32366527191867445,
+   0.07359616323962812,
+   0.06377186591847335,
+   -0.9411469309451596
+  ],
+  [
+   -0.9373175173161533,
+   1.185636482824549,
+   1.198600652548229,
+   0.3786587891581093,
+   -0.9037679287626884,
+   0.18576180080078117,
+   0.0728944833068031
+  ],
+  [
+   3.059072324742351,
+   -0.10410299931440012,
+   -0.11409146094722282,
+   0.6085071523306893,
+   -0.27481624423679496,
+   -0.20331652868779085,
+   0.7161406751667752
+  ]
+ ],
+ "s": 7.42494,
+ "s_plus": "7.42494+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "dodinoct_n12_submission_318_252f1db41d93",
+ "title": "12 dodecahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/318",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.799595312187052,
+ "density": 0.47655483398915394,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/318",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "df37d6a5fbc3126f50081dc507d4994f0675e8718736aeb9da22e9d09c13c770",
+  "method": "37 native records for dodinoct (unit dodecahedra in an octahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 37 discovered / 37 certified / 37 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the octahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 11 | 7.3764833781 | 7.3655671151 | 0.148% |\n| 12 | 7.4801918650 | 7.4249476686 | 0.739% |\n| 21 | 8.8590562537 | 8.8352829542 | 0.268% |\n| 22 | 8.9797718748 | 8.9695490369 | 0.114% |\n| 23 | 9.1447838357 | 9.0501696705 | 1.03% |\n| 24 | 9.2796876103 | 9.1904448230 | 0.962% |\n| 25 | 9.3647555979 | 9.3318106998 | 0.352% |\n| 26 | 9.5034966902 | 9.4386949917 | 0.682% |\n| 27 | 9.6080636752 | 9.5318419418 | 0.793% |\n| 28 | 9.7152798603 | 9.6747726537 | 0.417% |\n| 29 | 9.8365088092 | 9.7566348637 ",
+  "archive": "https://github.com/user-attachments/files/36891331/dodinoct-batch.zip",
+  "archive_sha256": "71a4edfc05ca497acc4c53092479177c3728c5387fff33280458596521049507"
+ },
+ "previous_record": {
+  "s_full": 7.480191865033,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-11-11"
+ },
+ "case_id": "dodinoct_n12"
+}

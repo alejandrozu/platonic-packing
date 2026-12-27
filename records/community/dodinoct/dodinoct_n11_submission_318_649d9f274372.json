@@ -1,0 +1,149 @@
+{
+ "problem": "min/dodecahedron_in_octahedron",
+ "piece": "dodecahedron",
+ "container": "octahedron",
+ "n": 11,
+ "s_full": 7.3655671151002,
+ "pieces": [
+  [
+   -3.0169906628970704,
+   0.10725441742042052,
+   0.11097687089625878,
+   0.38405030873874557,
+   0.5962011334309673,
+   -0.6907755496814094,
+   0.14099187499870666
+  ],
+  [
+   1.6027534115178548,
+   1.1156291665347213,
+   -0.561192753444829,
+   0.6256251330642931,
+   -0.6373335192907232,
+   -0.38104687721091896,
+   -0.23917034815083935
+  ],
+  [
+   -0.11519920415334693,
+   -0.124088129041017,
+   3.011946234842263,
+   0.6265245139216321,
+   -0.28774670166473115,
+   -0.18471905961332774,
+   -0.7003911322624659
+  ],
+  [
+   0.11651059664992133,
+   -3.0174964853884942,
+   0.10192809545582501,
+   0.9401616500521837,
+   -0.22980150041125944,
+   -0.20472383150762868,
+   -0.14620360800173657
+  ],
+  [
+   -0.01319741222815821,
+   3.0137263208793343,
+   -0.18232479320214035,
+   0.6478950351736483,
+   0.6015937324311756,
+   -0.1837952970551462,
+   0.429576877028169
+  ],
+  [
+   1.3121776573102237,
+   -0.7178796579414239,
+   1.184904531407791,
+   0.3437629527970185,
+   -0.737467448747412,
+   -0.4148829492661382,
+   0.40723572133408087
+  ],
+  [
+   -1.072124437109067,
+   0.9705761322163308,
+   -1.1436510626318284,
+   0.04076541312908831,
+   0.5139324400601062,
+   0.27894086952172636,
+   -0.8101873977400188
+  ],
+  [
+   0.1191002216822011,
+   0.09918964132565344,
+   -3.0175974819422198,
+   0.06361719681907177,
+   -0.34705020497443795,
+   -0.06765439331848025,
+   -0.9332373173854508
+  ],
+  [
+   -1.0584724414886117,
+   -1.1347405836327917,
+   0.9939474854171253,
+   0.6022767802633567,
+   -0.6688453488754302,
+   -0.37011998932395207,
+   -0.23004298021488476
+  ],
+  [
+   1.048789635289553,
+   -1.1174811961216728,
+   -1.1133043664667581,
+   0.3241824283570927,
+   0.07286864227212214,
+   0.06347797658811523,
+   -0.9410454083657146
+  ],
+  [
+   -0.8486051733785733,
+   1.2145059131865101,
+   1.1673479693558275,
+   0.37023979164682536,
+   -0.9107530340736048,
+   0.17265422993293242,
+   0.06034835949141279
+  ]
+ ],
+ "s": 7.36556,
+ "s_plus": "7.36556+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "dodinoct_n11_submission_318_649d9f274372",
+ "title": "11 dodecahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/318",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.633801008229447,
+ "density": 0.4474926804745139,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/318",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "a153c4c268dc2a69da6b6854c40f8bc7b65df8a71a7e02bf414d274e7d367998",
+  "method": "37 native records for dodinoct (unit dodecahedra in an octahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 37 discovered / 37 certified / 37 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the octahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 11 | 7.3764833781 | 7.3655671151 | 0.148% |\n| 12 | 7.4801918650 | 7.4249476686 | 0.739% |\n| 21 | 8.8590562537 | 8.8352829542 | 0.268% |\n| 22 | 8.9797718748 | 8.9695490369 | 0.114% |\n| 23 | 9.1447838357 | 9.0501696705 | 1.03% |\n| 24 | 9.2796876103 | 9.1904448230 | 0.962% |\n| 25 | 9.3647555979 | 9.3318106998 | 0.352% |\n| 26 | 9.5034966902 | 9.4386949917 | 0.682% |\n| 27 | 9.6080636752 | 9.5318419418 | 0.793% |\n| 28 | 9.7152798603 | 9.6747726537 | 0.417% |\n| 29 | 9.8365088092 | 9.7566348637 ",
+  "archive": "https://github.com/user-attachments/files/36891331/dodinoct-batch.zip",
+  "archive_sha256": "71a4edfc05ca497acc4c53092479177c3728c5387fff33280458596521049507"
+ },
+ "previous_record": {
+  "s_full": 7.3764833781105,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/105; refinement of the packing by Timo Berthold, Dominik Kamp, Gioni Mexi, Sebastian Pokutta and Imre P\u00f3lik (published packing))",
+  "date": "2026-11-11"
+ },
+ "case_id": "dodinoct_n11"
+}
