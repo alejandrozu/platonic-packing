@@ -1,0 +1,114 @@
+{
+ "problem": "min/prism8_l15_in_cube",
+ "piece": "prism8_l15",
+ "container": "cube",
+ "n": 7,
+ "s_full": 4.5798989877923,
+ "pieces": [
+  [
+   1.0828427125987166,
+   -1.0828427125784947,
+   -1.5317973021150508,
+   2.6102668784076595e-13,
+   0.19509032200654097,
+   -0.9807852804051375,
+   -3.904191818938267e-13
+  ],
+  [
+   0.5133996277057521,
+   -0.9963609175283165,
+   1.5353836254393989,
+   0.9558584935436689,
+   0.00013614489291870332,
+   -0.0008706664345137428,
+   0.29382607733990485
+  ],
+  [
+   -1.5308147001048016,
+   1.0828427125631925,
+   1.0828427125986586,
+   0.5879378012054983,
+   -0.3928474791992882,
+   -0.5879378012061123,
+   0.39284747919940993
+  ],
+  [
+   -0.16568542500932568,
+   1.0828427125879363,
+   -1.5399494937908897,
+   0.5555702330224375,
+   1.6648926720307151e-12,
+   -1.1154150658089473e-12,
+   0.8314696123006509
+  ],
+  [
+   -1.5399494937909661,
+   -1.082842712603249,
+   -0.1656854250094,
+   0.6935199226617955,
+   0.1379496896379502,
+   0.6935199226612718,
+   0.13794968964036858
+  ],
+  [
+   1.0761650324867924,
+   -1.0760144702773373,
+   0.031626462909316456,
+   7.974067858314004e-05,
+   0.8317256850573271,
+   0.5551866470305208,
+   0.00040671409131645935
+  ],
+  [
+   1.0744770346690784,
+   1.530872814900852,
+   0.8013576920596148,
+   0.39316693829388777,
+   -0.3924568294333446,
+   0.5877537533886568,
+   0.5881691262224522
+  ]
+ ],
+ "s": 4.57989,
+ "s_plus": "4.57989+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 2.18068e-10,
+  "min_wall_gap": 1.000235e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "pr8l15incub_n07_submission_325_68d47541ba8d",
+ "title": "7 prism8 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/325",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.7011071634277406,
+ "density": 0.5277488329083376,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/325",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "afac9a2377ae0835ce368ccdd841e29399f5fed02a60ae5c9dba447014b11d7a",
+  "method": "20 native records for pr8l15incub (octagonal prisms of height 1.5 in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our pending values for the same n in #297. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 20 discovered / 20 certified / 20 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 12 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of the value. Conjectures from the numerics, not proofs: n7 = (13 + 7\u221a2)/5, n8 = (12 + 5\u221a2)/4, n26 = (7 + 4\u221a2)/2, n27 = (6 + 5\u221a2)/2, n30 = (11 + 7\u221a2)/3, n51 = 4 + 3\u221a2, n52 = 4 +",
+  "archive": "https://github.com/user-attachments/files/36896337/pr8l15incub-batch.zip",
+  "archive_sha256": "b435ded5af8cacf44d4a1cb94ef6bae209fe864850dd40dee05c150fdc9e629c"
+ },
+ "submitted_closed_form": "(13 + 7\u221a2)/5",
+ "previous_record": {
+  "s_full": 4.6213216302775,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by joegun)",
+  "date": "2026-12-20"
+ },
+ "case_id": "pr8l15incub_n07"
+}
