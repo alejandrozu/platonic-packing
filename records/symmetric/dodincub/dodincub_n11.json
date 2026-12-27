@@ -1,0 +1,182 @@
+{
+ "problem": "min/dodecahedra_in_cube",
+ "piece": "dodecahedron",
+ "container": "cube",
+ "n": 11,
+ "s": 5.84723,
+ "s_plus": "5.84723+",
+ "s_full": 5.8472398621326,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000020167488799e-07,
+  "min_wall_gap": 1.000000171558213e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: unit-edge copy of the canonical piece solid (solids.py) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical unit-edge container solid, centred at the origin, canonical orientation",
+ "method": "soft-to-rigid homotopy (inscribed balls hardened into the solid under inward pressure), then SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-27",
+ "pieces": [
+  [
+   1.636224414960658,
+   0.9586106001927086,
+   1.636224414960658,
+   0.7744572475320358,
+   0.2599612751322073,
+   0.5636216231905504,
+   0.12233876347580516
+  ],
+  [
+   -1.6513043307491377,
+   0.8944201098052252,
+   1.6587335725363037,
+   0.6202491270684676,
+   0.3395579272791756,
+   -0.18412481322919896,
+   0.6827074685002257
+  ],
+  [
+   1.6246152634653481,
+   -1.6919526295340188,
+   -0.8832413582581152,
+   0.30083302431901154,
+   -0.1680848108058972,
+   -0.5897484285587867,
+   0.7303723563141369
+  ],
+  [
+   1.810103466012295,
+   1.3193317156121618,
+   -1.5789660369153855,
+   0.11908707253300213,
+   0.6970066493439951,
+   0.6555170486171118,
+   0.26513656650505174
+  ],
+  [
+   0.00010124269924736279,
+   -0.4985436106086009,
+   0.5714605913832916,
+   0.2924679946632247,
+   -0.460504161167625,
+   0.7850053194521317,
+   -0.29353881868814335
+  ],
+  [
+   0.03222523729733612,
+   1.810103466584284,
+   0.093139092922569,
+   0.8401745329015294,
+   0.13307768341747475,
+   -0.23868873098315432,
+   -0.4684279818089293
+  ],
+  [
+   -1.631920454326758,
+   -1.6753823959916783,
+   -0.6126069359245598,
+   0.5261764236477916,
+   0.024471764143269646,
+   0.8095782857294617,
+   -0.2590801096809288
+  ],
+  [
+   1.6146028275153568,
+   -1.8101034661457553,
+   1.5472378996862552,
+   0.29725530007893497,
+   -0.08444400141197697,
+   -0.6415912145194225,
+   0.7020464447969299
+  ],
+  [
+   -1.802531050641822,
+   1.5473099923785878,
+   -1.6015591619746112,
+   0.3063951260063189,
+   0.637277040819974,
+   0.7039644182500789,
+   0.06658902192656997
+  ],
+  [
+   -0.12174349786403511,
+   -0.29731056777155335,
+   -1.810103465236669,
+   0.6755322950112755,
+   0.17741296835559736,
+   0.6844885964522235,
+   0.20894046612114225
+  ],
+  [
+   -1.6152734132302902,
+   -1.5578547660642958,
+   1.7801062463385247,
+   0.20225522673894436,
+   -0.6656504138439472,
+   -0.20883532711148733,
+   0.6873064498143445
+  ]
+ ],
+ "record_id": "dodincub_n11",
+ "title": "11 unit dodecahedra in a cube",
+ "source": {
+  "hash": "c448423840bce628",
+  "clear": 1e-07,
+  "cap": 5.8541028134633
+ },
+ "s_tight": 5.847239662133,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 4.384627979550561,
+ "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/260)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Platonic solids, basin-hopping search and exact certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "joegun",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/260",
+  "submitted_by": "JonathanGun",
+  "record_file": "records/community/dodincub/dodincub_n11_submission_260_5613fa396130.json"
+ },
+ "density": 0.4216436108975774,
+ "symmetrized": {
+  "from": "records/dodincub/dodincub_n11.json",
+  "from_source_hash": "c448423840bce628",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 0,
+   "stabilizer_sum": 0,
+   "stabilizers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}

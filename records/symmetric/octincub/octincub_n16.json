@@ -1,0 +1,237 @@
+{
+ "problem": "min/octahedra_in_cube",
+ "piece": "octahedron",
+ "container": "cube",
+ "n": 16,
+ "s": 2.44949,
+ "s_plus": "2.44949+",
+ "s_full": 2.44949019754,
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap_target": 1e-07,
+  "wall_gap_target": 1e-07,
+  "min_pair_gap": 1.0000019950995309e-07,
+  "min_wall_gap": 1.0000000716381408e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per piece: unit-edge copy of the canonical piece solid (solids.py) rotated by the scalar-first quaternion q and centred at (x, y, z); container = s_full x canonical unit-edge container solid, centred at the origin, canonical orientation",
+ "method": "soft-to-rigid homotopy (inscribed balls hardened into the solid under inward pressure), then SLSQP tightening with per-pair separating planes",
+ "date": "2026-12-27",
+ "pieces": [
+  [
+   -0.08865343176279938,
+   -0.2617625400706103,
+   -0.8162057740508512,
+   0.3401000046743792,
+   -0.4246953560393091,
+   -0.17536868937505895,
+   0.8204947679089769
+  ],
+  [
+   0.6519950800670775,
+   -0.8164966861477057,
+   -0.6196667788388438,
+   0.7429827738432991,
+   -0.45001044656523714,
+   0.4864686347274145,
+   -0.09389069805214163
+  ],
+  [
+   0.7229597123677377,
+   2.742544858748419e-09,
+   -0.3133120750680729,
+   0.36462899136142946,
+   -0.11567716694017388,
+   -0.2799474336377254,
+   -0.8805077660685868
+  ],
+  [
+   0.7247436458819259,
+   -3.5906855266887305e-10,
+   0.6460081362899741,
+   0.4247077751703742,
+   -0.8204740327148168,
+   0.17592089030787333,
+   -0.33984924261178223
+  ],
+  [
+   -0.11911695330361827,
+   0.7355178147333152,
+   -0.7640168150997513,
+   0.3221765528647563,
+   -0.8766446817130739,
+   0.23914332421154777,
+   0.26553124353532687
+  ],
+  [
+   0.7241026374875851,
+   0.8164966935390019,
+   -0.3543996074831788,
+   0.17544932835412602,
+   0.3407597802526952,
+   0.42490281357320375,
+   0.8200962774941709
+  ],
+  [
+   -0.8149736070461814,
+   0.22374166595101141,
+   -0.4610410595191606,
+   0.30205696267455423,
+   0.3464431116094019,
+   0.8862625079109909,
+   0.05724970558473986
+  ],
+  [
+   0.7169200225491207,
+   0.8164966854288755,
+   0.6459090972381984,
+   0.2756953380065038,
+   -0.8791054532311738,
+   0.3678545242201867,
+   0.12589174600200081
+  ],
+  [
+   0.7245702510696092,
+   -0.8164966861475693,
+   0.6473948239919056,
+   0.4246549266454676,
+   0.8205761080807461,
+   0.1760484880424423,
+   0.33960267075033185
+  ],
+  [
+   -0.7239317232332898,
+   -0.8164966861477312,
+   0.6473896003901614,
+   0.8804300727793387,
+   0.2797030610210266,
+   0.11626705622348123,
+   -0.3648164692531876
+  ],
+  [
+   -0.7241139575873482,
+   -0.8133065035824207,
+   -0.30976829994186983,
+   0.4267507202679389,
+   0.8192267201925043,
+   0.17802591862692196,
+   0.3392022640998559
+  ],
+  [
+   0.0003777916956726468,
+   -0.8164966861482618,
+   0.16958263845273192,
+   0.7043878321169716,
+   -0.05986097217619731,
+   0.5408446407424844,
+   0.45578670511085195
+  ],
+  [
+   0.0,
+   0.8164966976154833,
+   0.13892298281853144,
+   0.4247082064163535,
+   0.820473235392769,
+   0.17591989914880551,
+   0.3398511416638178
+  ],
+  [
+   -0.7196938512270455,
+   0.8164966956800883,
+   0.6425824825214941,
+   0.3667106494104977,
+   0.12225330393342568,
+   -0.2772150034372364,
+   0.8796188215105368
+  ],
+  [
+   -0.7244052882642972,
+   4.7630415158858574e-09,
+   0.6473929860164247,
+   0.8804457073615903,
+   -0.279752176777935,
+   0.11614856221199814,
+   0.3647788199342739
+  ],
+  [
+   -0.00032826052887724444,
+   5.998102237114722e-09,
+   0.16950691007682295,
+   0.17603395720907933,
+   -0.3396307767420655,
+   -0.42466093535880056,
+   0.820564483376585
+  ]
+ ],
+ "record_id": "octincub_n16",
+ "title": "16 unit octahedra in a cube",
+ "source": {
+  "hash": "e75f57c2ca9553a7",
+  "clear": 1e-07,
+  "cap": 2.4650314409858
+ },
+ "s_tight": 2.44948999754,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.96112183562192,
+ "found_by": "Rodrigo Siboldi (community contribution, https://github.com/alejandrozu/platonic-packing/issues/280)",
+ "credit": "soft-to-rigid method by Yohei Nakajima (2026); generalization to Platonic solids, basin-hopping search and exact certification developed with Claude (Anthropic) under Alejandro Zarzuelo's direction",
+ "search": {
+  "move": "community",
+  "lineage": "Rodrigo Siboldi",
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/280",
+  "submitted_by": "rodrigosiboldi",
+  "record_file": "records/community/octincub/octincub_n16_submission_280_2f060f6b4c7a.json"
+ },
+ "density": 0.5131999534472114,
+ "symmetrized": {
+  "from": "records/octincub/octincub_n16.json",
+  "from_source_hash": "e75f57c2ca9553a7",
+  "container": "unchanged (same s_full)",
+  "before": {
+   "packing_group": 1,
+   "symmetric_pieces": 0,
+   "stabilizer_sum": 0,
+   "stabilizers": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "packing_group": 1,
+   "symmetric_pieces": 1,
+   "stabilizer_sum": 1,
+   "stabilizers": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "method": "scripts/symmetrize.py: pieces moved one at a time onto symmetric placements of the container, each move kept only if the packing stays legal with the same clearances"
+ }
+}
