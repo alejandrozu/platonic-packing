@@ -69,7 +69,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 64 | [4.83517+](tetintet_n64.json) | 4.835172944544 |  | 4.00000 | 0.5662 | ![](tetintet_n64.png) |
 | 65 | [4.85771+](tetintet_n65.json) | 4.857710878745 |  | 4.02073 | 0.5670 | ![](tetintet_n65.png) |
 | 66 | [4.86442+](tetintet_n66.json) | 4.864423452074 |  | 4.04124 | 0.5734 | ![](tetintet_n66.png) |
-| 67 | [4.93415+](tetintet_n67.json) | 4.934151053657 |  | 4.06155 | 0.5577 | ![](tetintet_n67.png) |
+| 67 | [4.92507+](tetintet_n67.json) | 4.925076272283 |  | 4.06155 | 0.5608 | ![](tetintet_n67.png) |
 | 68 | [4.95474+](tetintet_n68.json) | 4.954746345279 |  | 4.08166 | 0.5590 | ![](tetintet_n68.png) |
 | 69 | [4.98165+](tetintet_n69.json) | 4.981656354371 |  | 4.10157 | 0.5581 | ![](tetintet_n69.png) |
 | 70 | [4.98165+](tetintet_n70.json) | 4.981656354371 |  | 4.12129 | 0.5662 | ![](tetintet_n70.png) |
@@ -87,9 +87,9 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 82 | [5.33425+](tetintet_n82.json) | 5.334256099174 |  | 4.34448 | 0.5402 | ![](tetintet_n82.png) |
 | 83 | [5.34842+](tetintet_n83.json) | 5.348427754058 |  | 4.36207 | 0.5425 | ![](tetintet_n83.png) |
 | 84 | [5.35928+](tetintet_n84.json) | 5.359288679599 |  | 4.37952 | 0.5457 | ![](tetintet_n84.png) |
-| 85 | [5.37994+](tetintet_n85.json) | 5.379941086290 |  | 4.39683 | 0.5459 | ![](tetintet_n85.png) |
-| 86 | [5.40581+](tetintet_n86.json) | 5.405816617012 |  | 4.41400 | 0.5444 | ![](tetintet_n86.png) |
-| 87 | [5.40948+](tetintet_n87.json) | 5.409480119003 |  | 4.43105 | 0.5496 | ![](tetintet_n87.png) |
+| 85 | [5.36843+](tetintet_n85.json) | 5.368438571314 |  | 4.39683 | 0.5494 | ![](tetintet_n85.png) |
+| 86 | [5.36843+](tetintet_n86.json) | 5.368438571314 |  | 4.41400 | 0.5558 | ![](tetintet_n86.png) |
+| 87 | [5.36843+](tetintet_n87.json) | 5.368438571353 |  | 4.43105 | 0.5623 | ![](tetintet_n87.png) |
 | 88 | [5.46375+](tetintet_n88.json) | 5.463751421487 |  | 4.44796 | 0.5395 | ![](tetintet_n88.png) |
 | 89 | [5.46919+](tetintet_n89.json) | 5.469195296149 |  | 4.46475 | 0.5440 | ![](tetintet_n89.png) |
 | 90 | [5.46995+](tetintet_n90.json) | 5.469955547752 |  | 4.48140 | 0.5499 | ![](tetintet_n90.png) |
