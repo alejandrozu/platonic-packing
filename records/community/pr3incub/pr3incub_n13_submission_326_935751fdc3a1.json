@@ -1,0 +1,168 @@
+{
+ "problem": "min/prism3_in_cube",
+ "piece": "prism3",
+ "container": "cube",
+ "n": 13,
+ "s_full": 2.000000000476,
+ "pieces": [
+  [
+   3.736887348283188e-13,
+   -0.4226497308811381,
+   0.5000000001365557,
+   0.7071067811856291,
+   1.7139536163652242e-12,
+   1.6086888790256809e-12,
+   -0.7071067811874661
+  ],
+  [
+   0.2886751346510474,
+   0.500000000101762,
+   0.5000000001324064,
+   0.4999999999949004,
+   2.0512712277679437e-12,
+   -6.041706849412558e-13,
+   0.8660254037873829
+  ],
+  [
+   -0.28867513465445077,
+   0.5000000001010129,
+   0.5000000001267386,
+   0.8660254037818893,
+   7.133534674549029e-13,
+   7.582346978857457e-14,
+   -0.5000000000044158
+  ],
+  [
+   0.31258871860634074,
+   -0.5278978737470926,
+   -0.5000000000638861,
+   0.5438841574380717,
+   6.959579356562799e-13,
+   -4.534620139011851e-12,
+   0.8391603084559462
+  ],
+  [
+   -0.3823059503633529,
+   -0.497037498211308,
+   -0.5000000000616206,
+   0.8681926041889271,
+   1.5538415230601088e-12,
+   1.9589645598110553e-12,
+   -0.4962273692891688
+  ],
+  [
+   -0.24499736431119382,
+   0.48087817773963953,
+   -0.5000000000669222,
+   0.0313321163811415,
+   1.268076345808102e-13,
+   1.7449391432995813e-12,
+   -0.999509028715138
+  ],
+  [
+   0.7113248655405501,
+   0.07735026921847786,
+   0.5000000001323004,
+   0.8660254037854137,
+   1.9941307942014334e-12,
+   1.928837568512485e-12,
+   -0.4999999999983111
+  ],
+  [
+   -0.7113248655411438,
+   0.0773502692156275,
+   0.5000000001317139,
+   0.5000000000014777,
+   7.49825081640121e-13,
+   -1.94601991507349e-12,
+   0.8660254037835856
+  ],
+  [
+   0.6975012206043273,
+   -0.04364956819477697,
+   -0.5000000000634154,
+   0.8719041306763362,
+   2.3310279004009084e-12,
+   -3.564270893594883e-12,
+   0.4896766146239196
+  ],
+  [
+   -0.7095854922511297,
+   0.028473978798804582,
+   -0.500000000062803,
+   0.49990981056922856,
+   4.115655302192101e-12,
+   -1.241761897098623e-12,
+   0.8660774684152903
+  ],
+  [
+   0.3901296890549533,
+   0.5627855540490798,
+   -0.5000000000614228,
+   0.5802159441828905,
+   1.86485333694538e-12,
+   4.383615456872204e-12,
+   -0.8144626806158506
+  ],
+  [
+   0.5000000000954814,
+   -0.7113248655351649,
+   0.5000000001303576,
+   0.7071067811876114,
+   1.9121629575838987e-12,
+   -2.242766024069315e-12,
+   0.7071067811854836
+  ],
+  [
+   -0.5000000000941731,
+   -0.7113248655387309,
+   0.5000000001324604,
+   0.7071067811881235,
+   5.301493792177896e-13,
+   -2.600902410844496e-12,
+   0.7071067811849715
+  ]
+ ],
+ "s": 2.0,
+ "s_plus": "2.00000+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.00001e-10,
+  "min_wall_gap": 1.000133e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "pr3incub_n13_submission_326_935751fdc3a1",
+ "title": "13 triangular prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/326",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7788855040570133,
+ "density": 0.7036456400724532,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/326",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "e095a2a0fae7b92e095b7627b5bc46dc1e3744e88ae58336ef65fa1f7c39b66c",
+  "method": "95 records in 24 categories. The archive has about a hundred records that stop 1e-9 to 1e-6 above a simple closed form without listing it. We scanned every record without a closed_form_conjecture, re-polished the 3D ones and claimed them again with a smaller clearance. 91 of the 95 end just above the closed form and carry it as closed_form_conjecture. The other 4 fell below the suspected form, so the form was wrong and the packing is a new record. Where we had a pending value for the same n (#313, #323), these supersede it. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 95 discovered / 95 certified / 95 improvements / 0 rejected.\n\n- Scan: s_tight at most 1e-6 above (a + b\u221ar)/d with r in 2, 3, 5, 6, 7, 10, 15, d \u2264 12 and |a| + |b| + d \u2264 12. 135 of 7,337 records matched; the same scan with all values shifted by a few 1e-4 matched 2 on average, so a few could still be chance.\n- Polish: warm starts with noise 0 to 1e-4, quadratic penalty method with the container scale as a variable, L-BFGS. On a plateau only the largest n was polished; the smaller n are that packing minus its outermost pieces.\n- Clearance: src/claim.py make_claim_fast at pair and wall gap 1e-10. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Credit: these are existing packings, only tightened. The last column says whose packing it is, and the records name that finder too.\n- The closed forms are conjectures from the numerics, not proofs. Some of them are also in #302. A run of n with one packing is one row; its values are those of the largest n.\n\n| problem | n | closed form | previous s_full | new s_full | above the form | packing by |\n|---|---:|---|---:|---:|---:|---|\n| ap12inap12 | 85\u201389 | 5 | 5.000000718 | 5.00000000115 | 1.1e-09 | konoha-ily2 |\n| ap5inap5 | 82\u201389 | 5 | 5.000000707 | 5.00000008920 | 8.9e-08 | Alejandro Zarzuelo |\n| ap6inap6 | 18\u201321 | 3 | 3.000000468 | 3.00000000048 | 4.8",
+  "archive": "https://github.com/user-attachments/files/36898014/closed-form-batch.zip",
+  "archive_sha256": "90b1ae4446e350bdb4892c1d3cdc635def5b4e92bb1edae3d943737ab3b1dd2d"
+ },
+ "submitted_closed_form": "2",
+ "previous_record": {
+  "s_full": 2.0000004464361,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/207) (their packing for n + 1 minus one piece)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3incub_n13"
+}

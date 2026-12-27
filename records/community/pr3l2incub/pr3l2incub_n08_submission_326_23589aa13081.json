@@ -1,0 +1,123 @@
+{
+ "problem": "min/prism3_l2_in_cube",
+ "piece": "prism3_l2",
+ "container": "cube",
+ "n": 8,
+ "s_full": 2.0980762118236,
+ "pieces": [
+  [
+   -0.4716878365499813,
+   -0.021705973204447962,
+   -0.005156178388494108,
+   0.6123724764280785,
+   -0.6123723949637965,
+   -0.35355336707579615,
+   -0.3535534141102499
+  ],
+  [
+   0.4716878365506636,
+   -0.049038039279328496,
+   0.005156182008284838,
+   0.35355336707716056,
+   -0.3535534141105383,
+   -0.6123724764276124,
+   -0.6123723949633084
+  ],
+  [
+   0.0029769215522846377,
+   -0.029191103338489382,
+   -0.7603629712150114,
+   0.5000000192001338,
+   -0.4999999807985606,
+   -0.5000000192017537,
+   -0.4999999807995504
+  ],
+  [
+   -0.002976922899613516,
+   -0.04674370195231469,
+   0.7603629711971294,
+   0.5000000192025237,
+   -0.4999999807987971,
+   0.5000000192005114,
+   0.49999998079816643
+  ],
+  [
+   0.7603629711885614,
+   -0.004135209654335554,
+   -0.49484382406818733,
+   0.6123723949598775,
+   -0.6123724764238304,
+   0.3535534141167663,
+   0.35355336708342583
+  ],
+  [
+   -0.7603629711880242,
+   0.0308856377661694,
+   0.4948438287108906,
+   0.35355341410366314,
+   -0.35355336706945656,
+   0.6123723949674494,
+   0.6123724764318885
+  ],
+  [
+   0.7603629711870034,
+   0.033075625361526,
+   0.5051561711881906,
+   0.6123723949667603,
+   -0.612372476431309,
+   0.3535534141042176,
+   0.35355336707109986
+  ],
+  [
+   -0.7603629711861701,
+   0.0409474539170578,
+   -0.5051561701572228,
+   0.35355341411605895,
+   -0.353553367081779,
+   0.6123723949603912,
+   0.6123724764246757
+  ]
+ ],
+ "s": 2.09807,
+ "s_plus": "2.09807+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000007e-10,
+  "min_wall_gap": 1.000404e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "pr3l2incub_n08_submission_326_23589aa13081",
+ "title": "8 prism3 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/326",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.906368585993873,
+ "density": 0.7501650722686928,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/326",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "fc41fec75ae2a0f00add2467a5a6a205b1a87eba548df19b607121728da6e5c2",
+  "method": "95 records in 24 categories. The archive has about a hundred records that stop 1e-9 to 1e-6 above a simple closed form without listing it. We scanned every record without a closed_form_conjecture, re-polished the 3D ones and claimed them again with a smaller clearance. 91 of the 95 end just above the closed form and carry it as closed_form_conjecture. The other 4 fell below the suspected form, so the form was wrong and the packing is a new record. Where we had a pending value for the same n (#313, #323), these supersede it. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 95 discovered / 95 certified / 95 improvements / 0 rejected.\n\n- Scan: s_tight at most 1e-6 above (a + b\u221ar)/d with r in 2, 3, 5, 6, 7, 10, 15, d \u2264 12 and |a| + |b| + d \u2264 12. 135 of 7,337 records matched; the same scan with all values shifted by a few 1e-4 matched 2 on average, so a few could still be chance.\n- Polish: warm starts with noise 0 to 1e-4, quadratic penalty method with the container scale as a variable, L-BFGS. On a plateau only the largest n was polished; the smaller n are that packing minus its outermost pieces.\n- Clearance: src/claim.py make_claim_fast at pair and wall gap 1e-10. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Credit: these are existing packings, only tightened. The last column says whose packing it is, and the records name that finder too.\n- The closed forms are conjectures from the numerics, not proofs. Some of them are also in #302. A run of n with one packing is one row; its values are those of the largest n.\n\n| problem | n | closed form | previous s_full | new s_full | above the form | packing by |\n|---|---:|---|---:|---:|---:|---|\n| ap12inap12 | 85\u201389 | 5 | 5.000000718 | 5.00000000115 | 1.1e-09 | konoha-ily2 |\n| ap5inap5 | 82\u201389 | 5 | 5.000000707 | 5.00000008920 | 8.9e-08 | Alejandro Zarzuelo |\n| ap6inap6 | 18\u201321 | 3 | 3.000000468 | 3.00000000048 | 4.8",
+  "archive": "https://github.com/user-attachments/files/36898014/closed-form-batch.zip",
+  "archive_sha256": "90b1ae4446e350bdb4892c1d3cdc635def5b4e92bb1edae3d943737ab3b1dd2d"
+ },
+ "submitted_closed_form": "(-1 + 3\u221a3)/2",
+ "previous_record": {
+  "s_full": 2.0980766747762,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/195)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3l2incub_n08"
+}
