@@ -40,7 +40,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 35 | [3.86068+](cubincub_n35.json) | 3.860686182768 |  | | | 3.27107 | 0.6082 | ![](cubincub_n35.png) |
 | 36 | [3.89442+](cubincub_n36.json) | 3.894427676006 |  | | | 3.30193 | 0.6095 | ![](cubincub_n36.png) |
 | 37 | [3.92218+](cubincub_n37.json) | 3.922187360541 |  | | | 3.33222 | 0.6132 | ![](cubincub_n37.png) |
-| 38 | [3.97039+](cubincub_n38.json) | 3.970397667790 |  | | | 3.36198 | 0.6071 | ![](cubincub_n38.png) |
+| 38 | [3.96386+](cubincub_n38.json) | 3.963869076142 |  | | | 3.36198 | 0.6101 | ![](cubincub_n38.png) |
 | 39 | [3.98422+](cubincub_n39.json) | 3.984224937509 |  | | | 3.39121 | 0.6166 | ![](cubincub_n39.png) |
 | 40 | [4.00000+](cubincub_n40.json) | 4.000000000000 | 4 | | | 3.41995 | 0.6250 | ![](cubincub_n40.png) |
 | 41 | [4.00000+](cubincub_n41.json) | 4.000000000000 | 4 | | | 3.44822 | 0.6406 | ![](cubincub_n41.png) |
@@ -79,7 +79,7 @@ s = container edge / piece edge; every row certified in exact arithmetic.
 | 74 | [4.70710+](cubincub_n74.json) | 4.707107170433 | √2/2 + 4 | | | 4.19834 | 0.7095 | ![](cubincub_n74.png) |
 | 75 | [4.70710+](cubincub_n75.json) | 4.707107170433 | √2/2 + 4 | | | 4.21716 | 0.7191 | ![](cubincub_n75.png) |
 | 76 | [4.70710+](cubincub_n76.json) | 4.707107170433 | √2/2 + 4 | | | 4.23582 | 0.7287 | ![](cubincub_n76.png) |
-| 77 | [4.85020+](cubincub_n77.json) | 4.850199957917 |  | | | 4.25432 | 0.6749 | ![](cubincub_n77.png) |
+| 77 | [4.84057+](cubincub_n77.json) | 4.840577769820 |  | | | 4.25432 | 0.6789 | ![](cubincub_n77.png) |
 | 78 | [4.85875+](cubincub_n78.json) | 4.858750594479 |  | | | 4.27266 | 0.6800 | ![](cubincub_n78.png) |
 | 79 | [4.88561+](cubincub_n79.json) | 4.885619248850 | 4√2/3 + 3 | | | 4.29084 | 0.6774 | ![](cubincub_n79.png) |
 | 80 | [4.89442+](cubincub_n80.json) | 4.894428359389 |  | | | 4.30887 | 0.6823 | ![](cubincub_n80.png) |
