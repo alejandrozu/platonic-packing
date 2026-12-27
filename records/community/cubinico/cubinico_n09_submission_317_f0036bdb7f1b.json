@@ -1,0 +1,131 @@
+{
+ "problem": "min/cube_in_icosahedron",
+ "piece": "cube",
+ "container": "icosahedron",
+ "n": 9,
+ "s_full": 2.1057004421054,
+ "pieces": [
+  [
+   -0.5807015255727511,
+   -0.5151234714018174,
+   0.5059743162538511,
+   0.007247488755866188,
+   0.48622439606663304,
+   -0.27196998246531856,
+   -0.8304008906631699
+  ],
+  [
+   -0.8966024407200324,
+   -0.11118921328354148,
+   -0.6095501187566726,
+   0.16929333265638252,
+   0.6261632595688247,
+   0.5235544411316805,
+   -0.5524039165823629
+  ],
+  [
+   -0.6941749158847533,
+   0.7552200228010735,
+   0.1029661766595395,
+   0.4993555404945351,
+   0.8358854793105555,
+   0.04633568673877946,
+   -0.2231423621583755
+  ],
+  [
+   -0.05613252962519879,
+   -0.5226043487995932,
+   -0.9708529416868179,
+   0.5578404463441526,
+   0.26232717464100774,
+   0.78446675484614,
+   -0.06789992937101474
+  ],
+  [
+   0.9814485502146585,
+   -0.006569835787290135,
+   -0.5613435070066088,
+   0.39604695592823796,
+   0.005981977883357011,
+   -0.03609300030864279,
+   0.9175011280479712
+  ],
+  [
+   0.061445131765067176,
+   0.41847671792513347,
+   0.9792933758690703,
+   0.5646549337184666,
+   0.7703854643566704,
+   -0.10088031759217474,
+   -0.2783778074090197
+  ],
+  [
+   0.9229349813804545,
+   0.02744296692080306,
+   0.6432371425491743,
+   0.19643869490592752,
+   0.6235508865568784,
+   0.475928257646281,
+   -0.5882928051502603
+  ],
+  [
+   0.20196972746448463,
+   -0.8517038753173132,
+   -0.06156856111378912,
+   0.616435892049384,
+   0.49046971930275934,
+   -0.5850871736982962,
+   0.19266355289491707
+  ],
+  [
+   0.12405759455074368,
+   0.8445661534103858,
+   -0.5641991043580901,
+   0.8167499496073182,
+   0.5300754759260771,
+   0.13997518981466056,
+   -0.17985120481813843
+  ]
+ ],
+ "s": 2.1057,
+ "s_plus": "2.10570+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-27",
+ "record_id": "cubinico_n09_submission_317_f0036bdb7f1b",
+ "title": "9 cubes in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/317",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.6037973504383005,
+ "density": 0.4418335700657779,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/317",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-27",
+  "witness_sha256": "2a8d67fc6b76f879fd8ae99e4aa8031c9fd264663b3c1b0b890081ed1cb0e455",
+  "method": "78 native records for cubinico (unit cubes in an icosahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 78 discovered / 78 certified / 78 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the icosahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 2.1057035039 | 2.1057004421 | 0.000145% |\n| 11 | 2.1811019880 | 2.1805567601 | 0.025% |\n| 16 | 2.4710492679 | 2.4702815574 | 0.0311% |\n| 18 | 2.5788996189 | 2.5718596239 | 0.273% |\n| 23 | 2.7807145666 | 2.7571993922 | 0.846% |\n| 24 | 2.8175450603 | 2.7849975772 | 1.16% |\n| 25 | 2.8351452007 | 2.8073637781 | 0.98% |\n| 26 | 2.8682794399 | 2.8287798260 | 1.38% |\n| 27 | 2.8900556368 | 2.8657943066 | 0.839% |\n| 28 | 2.9474804568 | 2.8925582180 | 1.86% |\n| 29 | 2.9547240769 | 2.9147351119 | 1.",
+  "archive": "https://github.com/user-attachments/files/36891144/cubinico-batch.zip",
+  "archive_sha256": "b8a9fbb831a826c31e6d4f959fbe822193402e3b683300f9cce7a594ebcc76db"
+ },
+ "previous_record": {
+  "s_full": 2.1057035038784,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/105; refinement of the packing by Timo Berthold, Dominik Kamp, Gioni Mexi, Sebastian Pokutta and Imre P\u00f3lik (published packing))",
+  "date": "2026-11-11"
+ },
+ "case_id": "cubinico_n09"
+}
