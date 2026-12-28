@@ -1,0 +1,194 @@
+{
+ "problem": "min/dodecahedron_in_icosahedron",
+ "piece": "dodecahedron",
+ "container": "icosahedron",
+ "n": 16,
+ "s_full": 4.7866496810889,
+ "pieces": [
+  [
+   -0.0338831033029269,
+   0.013360781443053135,
+   0.04694996008017485,
+   0.690851832998752,
+   -0.005799240600262612,
+   -0.5945538622340288,
+   0.41133419327029475
+  ],
+  [
+   -1.3959906655308827,
+   0.2250480223834719,
+   -1.9772489160261102,
+   0.1774844780946302,
+   0.08448037736246948,
+   0.7857028247978831,
+   -0.5865436019434519
+  ],
+  [
+   -2.060812898161281,
+   -1.4121427126735064,
+   -0.4020596941539042,
+   0.5002581874471933,
+   -0.13726080005403868,
+   -0.21429644116453084,
+   0.8276341304977645
+  ],
+  [
+   0.48364062721518264,
+   -1.6978486166455395,
+   1.8364734322081602,
+   0.12440904419170014,
+   0.8702138274777829,
+   0.17198422251453546,
+   -0.44460286930680737
+  ],
+  [
+   2.435482853121816,
+   0.49853314564672707,
+   -0.8579585254146763,
+   0.27802338871083426,
+   -0.5349740179040468,
+   0.11821495876658873,
+   -0.7890063491640348
+  ],
+  [
+   -0.8007396308275132,
+   2.0004360089055324,
+   1.165342289387762,
+   0.12816588518613564,
+   0.5891221090037664,
+   0.49262175135187103,
+   -0.6275607194944759
+  ],
+  [
+   1.3707841820952575,
+   2.408826518318279,
+   0.14176749396113913,
+   0.703085521555137,
+   -0.4748337155477655,
+   0.5293190512680725,
+   -0.00500339118120284
+  ],
+  [
+   0.006786429805850955,
+   -1.5134801334674426,
+   -2.4640742814807113,
+   0.652178919467462,
+   0.41067420725216264,
+   -0.48023968003809187,
+   0.41878300134672714
+  ],
+  [
+   2.4132831838826525,
+   0.038231763451733645,
+   1.5238020078745484,
+   0.17091565626133742,
+   -0.885674287535598,
+   -0.33288224172480935,
+   -0.27487871504962536
+  ],
+  [
+   -1.7711249457538865,
+   -0.39675909168669626,
+   1.8037780335137585,
+   0.8257593536279656,
+   0.27969271637187904,
+   0.36994600546767054,
+   0.3209882043673231
+  ],
+  [
+   -2.3532814784200644,
+   0.8566669093547908,
+   -0.06251936182155363,
+   0.5801338204920852,
+   0.4858393253750607,
+   -0.3014897806684056,
+   0.5800937962027173
+  ],
+  [
+   1.938129204307615,
+   -1.5998448387293362,
+   -0.1130744082128509,
+   0.5413891496496113,
+   -0.771800759585104,
+   0.019314605956545494,
+   -0.33293891653315444
+  ],
+  [
+   0.7454629545575545,
+   0.8174045007872807,
+   -2.3218753565439476,
+   0.4333551201966424,
+   0.7780624109912306,
+   -0.0768174289290133,
+   -0.44824246453744526
+  ],
+  [
+   0.3171256699662909,
+   0.46885098289501786,
+   2.3822767411228916,
+   0.6784450316991395,
+   -0.3173862424400734,
+   -0.20788087236094027,
+   -0.6290976513856805
+  ],
+  [
+   -0.6832349986262419,
+   2.27781552183183,
+   -1.054239330584877,
+   0.3512637841928635,
+   -0.17369170410234436,
+   0.9159320141710946,
+   0.08668039718999263
+  ],
+  [
+   -0.08459994340569701,
+   -2.5431090558699854,
+   -0.2512721418121213,
+   0.9903412040348895,
+   -0.08588760906301947,
+   -0.10645316672151137,
+   -0.02270113422552894
+  ]
+ ],
+ "s": 4.78664,
+ "s_plus": "4.78664+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-28",
+ "record_id": "dodinico_n16_submission_330_f8b266d08729",
+ "title": "16 dodecahedra in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/330",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.8303974408665606,
+ "density": 0.5124324023769773,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/330",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-28",
+  "witness_sha256": "624e503c03d32a6f660974627a6b930770c891c4a7034461b7e99b57cc333024",
+  "method": "30 native records for dodinico (unit dodecahedra in an icosahedron), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 30 discovered / 30 certified / 30 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the icosahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 8 | 3.9650825338 | 3.9636730620 | 0.0356% |\n| 14 | 4.5958806555 | 4.5955065277 | 0.00814% |\n| 16 | 4.7924541261 | 4.7866496811 | 0.121% |\n| 19 | 5.0685327286 | 5.0662374905 | 0.0453% |\n| 21 | 5.2614281951 | 5.2438234515 | 0.335% |\n| 30 | 5.8380021324 | 5.8319440452 | 0.104% |\n| 38 | 6.2522919436 | 6.2521930375 | 0.00158% |\n| 45 | 6.5451127090 | 6.5020140740 | 0.658% |\n| 46 | 6.5630602566 | 6.5266079446 | 0.555% |\n| 47 | 6.6056474825 | 6.5659943094 | 0.6% |\n| 48 | 6.6180285796 | 6.57747",
+  "archive": "https://github.com/user-attachments/files/36904303/dodinico-batch.zip",
+  "archive_sha256": "5471dc2dd4896fa390e5f32642287b1ca269861cfd3846f24a17dae51b02136d"
+ },
+ "previous_record": {
+  "s_full": 4.792454126066642,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "dodinico_n16"
+}
