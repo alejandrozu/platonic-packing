@@ -1,0 +1,77 @@
+{
+ "problem": "min/truncated_tetrahedron_in_truncated_tetrahedron",
+ "piece": "truncated_tetrahedron",
+ "container": "truncated_tetrahedron",
+ "n": 3,
+ "s_full": 1.9997636101096,
+ "pieces": [
+  [
+   1.0584621435320511,
+   -0.35402054712156933,
+   -0.3533433490535903,
+   0.9999996829693056,
+   0.0006886405471108245,
+   -8.981170457823439e-05,
+   0.0003895758499489964
+  ],
+  [
+   -0.352267503205433,
+   0.8897901948867308,
+   -0.5153069791116128,
+   0.9999861478033378,
+   0.002673986717545194,
+   0.004449399848624856,
+   -0.0008699640582353413
+  ],
+  [
+   -0.37991266469165136,
+   -0.3289357525753471,
+   1.0094323570665635,
+   0.9994936969708372,
+   -0.018369809609674395,
+   0.018369809602836486,
+   0.01836980962416781
+  ]
+ ],
+ "s": 1.99976,
+ "s_plus": "1.99976+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-28",
+ "record_id": "tteintte_n03_submission_331_c4c509a7d653",
+ "title": "3 truncated tetrahedra in a truncated tetrahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/331",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.4422495703074083,
+ "density": 0.3751330007521445,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/331",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-28",
+  "witness_sha256": "a5cc6204925cecc532fa41392eebaf2428313f4f32ef967e9f07a85ad0f7f945",
+  "method": "51 native records for tteintte (truncated tetrahedra in a truncated tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #326. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 51 discovered / 51 certified / 51 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the truncated_tetrahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Also cuts of the densest known crystal of the piece, compressed and re-optimised (the crystal idea is whiteshade15's, #272). Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 12 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 20); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits wi",
+  "archive": "https://github.com/user-attachments/files/36907339/tteintte-batch.zip",
+  "archive_sha256": "7bf1352c8686a14a711724c9c6a46defd7a34be26bd37b2d9243f42299ce89a3"
+ },
+ "previous_record": {
+  "s_full": 1.9997694489038,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tteintte_n03"
+}

@@ -1,0 +1,167 @@
+{
+ "problem": "min/truncated_tetrahedron_in_truncated_tetrahedron",
+ "piece": "truncated_tetrahedron",
+ "container": "truncated_tetrahedron",
+ "n": 13,
+ "s_full": 2.80388252312,
+ "pieces": [
+  [
+   1.9128143290159887,
+   0.21823435112551995,
+   0.21826753668014184,
+   0.9999999843752557,
+   -0.00010367342729593088,
+   1.962923049292409e-05,
+   -0.00014183089286146764
+  ],
+  [
+   -0.49909248992453253,
+   0.499092495736291,
+   -1.9133061678240915,
+   1.0,
+   -1.0868090746475295e-12,
+   -4.4216099808636675e-13,
+   1.071275926975524e-12
+  ],
+  [
+   0.06825445875364537,
+   -1.9133061649929937,
+   -0.06825445576812118,
+   1.0,
+   4.278879314459511e-12,
+   -3.2210693400596564e-13,
+   6.3977532095704624e-12
+  ],
+  [
+   0.17385900289952327,
+   -0.5101370107296171,
+   -0.7666857440126315,
+   0.7415528751554432,
+   0.5540672012271614,
+   0.09399996302861414,
+   0.36643263613332144
+  ],
+  [
+   -1.206199328876349,
+   1.206199334686053,
+   -1.2061993288723925,
+   0.7071067811865591,
+   0.7071067811865359,
+   8.580472001080677e-13,
+   3.8137702159943307e-13
+  ],
+  [
+   -0.4990924899182183,
+   1.9133061736341985,
+   -0.49909248991981425,
+   1.0,
+   6.835773841154595e-13,
+   1.8549552029317132e-13,
+   3.1592595430878167e-13
+  ],
+  [
+   -1.9133061678194385,
+   0.49909249572487163,
+   -0.4990924899134619,
+   1.0,
+   2.6106851818281764e-15,
+   1.1226203406807782e-12,
+   1.2028686283893523e-12
+  ],
+  [
+   -0.01777259907397297,
+   0.5633326713543106,
+   -0.20906536619441946,
+   0.7934020427391842,
+   0.5636887422740758,
+   2.786139846698739e-12,
+   -0.22971330046551552
+  ],
+  [
+   0.4972276136093143,
+   0.4972276164352915,
+   1.9133061708063863,
+   1.0,
+   -2.6301501779178873e-13,
+   1.8137202580166518e-12,
+   -5.608021360078894e-13
+  ],
+  [
+   -0.5103228471034384,
+   -0.12165975515613013,
+   0.8104671218886447,
+   0.36393384686861824,
+   0.9212313981233297,
+   0.13717740796163633,
+   -0.00819908287988838
+  ],
+  [
+   1.322435826666486,
+   -1.0065157129446507,
+   -1.0008744061064068,
+   0.9288334361414492,
+   -0.0022851778401947924,
+   -0.25517253980681204,
+   0.2686078941439513
+  ],
+  [
+   0.9158437735374536,
+   1.6329049477194337,
+   0.638241715831764,
+   0.9999980959761128,
+   0.00032977398353295777,
+   0.0016501848123931383,
+   -0.0009880199158022736
+  ],
+  [
+   -1.1188010530914891,
+   -1.1958620175020354,
+   0.9718773924554701,
+   0.9226504137517182,
+   0.3648951397624186,
+   0.04745934041192194,
+   0.11539220939566791
+  ]
+ ],
+ "s": 2.80388,
+ "s_plus": "2.80388+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-28",
+ "record_id": "tteintte_n13_submission_331_b22603a1dcac",
+ "title": "13 truncated tetrahedra in a truncated tetrahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/331",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5897445164135399,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/331",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-28",
+  "witness_sha256": "79909431c8415095ec1412df2587ff15631dc225715f619717e5e4d399f63ec2",
+  "method": "51 native records for tteintte (truncated tetrahedra in a truncated tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #326. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 51 discovered / 51 certified / 51 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the truncated_tetrahedron), minimised by L-BFGS with the penalty weight raised until the overlap vanishes.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Also cuts of the densest known crystal of the piece, compressed and re-optimised (the crystal idea is whiteshade15's, #272). Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 12 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 20); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits wi",
+  "archive": "https://github.com/user-attachments/files/36907339/tteintte-batch.zip",
+  "archive_sha256": "7bf1352c8686a14a711724c9c6a46defd7a34be26bd37b2d9243f42299ce89a3"
+ },
+ "previous_record": {
+  "s_full": 2.810456009673,
+  "found_by": "whiteshade15 (community contribution, https://github.com/alejandrozu/platonic-packing/issues/272)",
+  "date": "2026-12-27"
+ },
+ "case_id": "tteintte_n13"
+}
