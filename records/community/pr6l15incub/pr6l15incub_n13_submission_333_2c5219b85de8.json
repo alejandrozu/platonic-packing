@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism6_l15_in_cube",
+ "piece": "prism6_l15",
+ "container": "cube",
+ "n": 13,
+ "s_full": 4.500001799000396,
+ "pieces": [
+  [
+   -1.3839748725106784,
+   1.1878224115731661,
+   -1.5000002995001978,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -1.3839748725106784,
+   -1.2500002495001978,
+   -1.5000002995001978,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   1.3217970345836472,
+   -1.2500002495001978,
+   -1.5000002995001978,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   1.3217970345836472,
+   1.1878224115731661,
+   -1.5000002995001978,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -0.031088918963515767,
+   -0.031088918963515767,
+   -1.5000002995001978,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -1.3839748725106784,
+   1.1878224115731661,
+   4.998020775429878e-10,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -1.3839748725106784,
+   -1.2500002495001978,
+   4.998020775429878e-10,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   1.3217970345836472,
+   -1.2500002495001978,
+   4.998020775429878e-10,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   1.3217970345836472,
+   1.1878224115731661,
+   4.998020775429878e-10,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -0.031088918963515767,
+   -0.031088918963515767,
+   4.998020775429878e-10,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -1.3839748725106784,
+   1.1878224115731661,
+   1.500000300499802,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   -1.3839748725106784,
+   -1.2500002495001978,
+   1.500000300499802,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ],
+  [
+   1.3217970345836472,
+   -1.2500002495001978,
+   1.500000300499802,
+   0.7071067811865477,
+   0.0,
+   0.0,
+   0.7071067811865475
+  ]
+ ],
+ "s": 4.5,
+ "s_plus": "4.50000+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 3e-07,
+  "min_wall_gap": 5.990004e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Layers, no search. 3 flat layer(s) of 5 upright prisms, each layer = 5 hexagons in a square of side 4.43782217350893. Holds 15; pieces removed to reach n=13.",
+ "date": "2026-12-28",
+ "record_id": "pr6l15incub_n13_submission_333_2c5219b85de8",
+ "title": "13 prism6 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/333",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.7002309600505257,
+ "density": 0.5559662590970263,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (layer construction, built with Claude AI); flat packing: Maurizio Morandi 2026-03",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/333",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-28",
+  "witness_sha256": "b5fea72c164e3d338f01ff193165fc088f7574919221bad386b4a2d100716fb4",
+  "method": "These are constructions from known packings. They are not new flat packings and not the result of a search. They continue #290, #291, #292 and #293.\n\nStarting point (not mine):\n- 447 prism records start from the best known flat packings of triangles, pentagons, hexagons and octagons. The coordinates come from Packing Arena data (https://github.com/Darkstorme697/PackingArena-Verify, CC BY 4.0), which cites Erich's Packing Center (https://erich-friedman.github.io/packing/).\n- 22 antiprism records start from four small packings in this archive, found by konoha-ily2 (Hirotaka Nakano).\n\nWhat I added, built with Claude AI:\n- Upright layers of prisms from those flat packings, in some cases combined with layers of prisms lying on their side. The mix that fits the most prisms was chosen for each container size.\n- For the antiprisms, eight copies of the small packing in a 2 x 2 x 2 block.\n- Many records are a larger packing with pieces removed. The method field says so.\n\nEvery record names its own method, seed, credit, source links and source licence. The layer idea is not new here: see #40, #98 and #231. A MANIFEST.json lists all files with their SHA-256. All 469 pass certify_general.py.",
+  "archive": "https://github.com/user-attachments/files/36945052/prism-submission-manifest.zip",
+  "archive_sha256": "930244405cbb70ec91472a168bc52b3f369d98bd3b91cd29105fe5f1a28a76dd"
+ },
+ "previous_record": {
+  "s_full": 4.631685230485,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by joegun)",
+  "date": "2026-12-20"
+ },
+ "case_id": "pr6l15incub_n13"
+}
