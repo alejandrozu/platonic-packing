@@ -1,0 +1,158 @@
+{
+ "problem": "min/tetrahedron_in_cube",
+ "piece": "tetrahedron",
+ "container": "cube",
+ "n": 12,
+ "s_full": 1.4304323406474,
+ "pieces": [
+  [
+   -0.2619808127443776,
+   -0.3746469393408107,
+   -0.35882586023052804,
+   0.10134978523150387,
+   -0.05894182985760808,
+   -0.08994911412120785,
+   -0.9890213539632877
+  ],
+  [
+   0.3553260383382599,
+   0.1972439768741813,
+   -0.09179549856621295,
+   0.743623072255,
+   0.14302204115086203,
+   0.050099176997312124,
+   -0.6511985063091501
+  ],
+  [
+   -0.3572449825352206,
+   -0.047354113363313105,
+   -0.02372386708944028,
+   0.7099954738780739,
+   -0.0025447764869816316,
+   -0.0025907371029060683,
+   -0.7041968753598273
+  ],
+  [
+   0.041658748165470376,
+   -0.5110918835186398,
+   -0.11874692066458072,
+   0.3427577826428401,
+   0.0497525832546773,
+   -0.30633636389261676,
+   0.8866790936152157
+  ],
+  [
+   0.11993786529471745,
+   0.43235954724118536,
+   -0.503102428648547,
+   0.12100332308450436,
+   0.3630493151201821,
+   0.2921278636828236,
+   0.8764785803734073
+  ],
+  [
+   -0.3618226464561332,
+   0.36182968343762945,
+   0.3466286483154429,
+   0.505058643972465,
+   -0.505520971226823,
+   -0.48378614757086097,
+   0.5052873214490243
+  ],
+  [
+   -0.36240829037443995,
+   0.3223801752844973,
+   -0.3622867570122654,
+   0.4641745786572327,
+   0.5114606657305795,
+   -0.5126049308108981,
+   0.5100844369780043
+  ],
+  [
+   0.35355698429131827,
+   -0.2657274115707541,
+   0.37298964552531116,
+   0.37217303952979125,
+   -0.527296592634499,
+   -0.5645835034995127,
+   -0.5144812918070195
+  ],
+  [
+   0.4787212188165333,
+   -0.21521595627593657,
+   -0.45240394845378645,
+   0.1557036475186111,
+   -0.3759018575503931,
+   -0.3495754332846143,
+   -0.8439497521081681
+  ],
+  [
+   0.11245091603229719,
+   0.0339316998825235,
+   0.5098802189341742,
+   0.34152097272871296,
+   -0.8862845406218589,
+   0.04810660774835709,
+   0.30910983894415295
+  ],
+  [
+   -0.3645401906607679,
+   -0.3613520985426234,
+   0.35911656548582566,
+   0.4379397705275311,
+   -0.43665783625952165,
+   -0.6553802858831013,
+   -0.4336073941934464
+  ],
+  [
+   0.45917258285659396,
+   0.43690791192739414,
+   0.23356636426846722,
+   0.3594526165285464,
+   -0.8235511590375514,
+   -0.39082812682930373,
+   0.1995261391341619
+  ]
+ ],
+ "s": 1.43043,
+ "s_plus": "1.43043+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "tetincub_n12_submission_346_4ec8f25dc951",
+ "title": "12 tetrahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/346",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.122462048309373,
+ "density": 0.48318454681430084,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/346",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Rodrigo Siboldi, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "fe449f3c40d81ddb39a7c916f052f5b02287d239e90567869d384a618a7ee2ff",
+  "method": "59 native records for tetincub (unit tetrahedra in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #262, #288, #294, #298, #338. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 59 discovered / 59 certified / 59 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 57-93, 99 grew out of packings by FlinnMen (#342); n = 24, 27, 31, 47, 50-51 grew out of packings by Rodrigo Siboldi; n = 13 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 12 | 1.4304344691 | 1.4304323406 | 0.000149% |\n| 13 | 1.4667568205 | 1.4614243619 | 0.364% |\n| 16 | 1.5526489713 | 1.5487456012 | 0.251% |\n| 20 | 1.6394777885 | 1.6363728969 | 0.189% |\n| 24 | 1.7010790737 | 1.7010745465 | 0.00",
+  "archive": "https://github.com/user-attachments/files/36981062/tetincub-batch.zip",
+  "archive_sha256": "2963284955c0f03c7e2ed0e566ae2aaa6475ba5ea8b59fbd9f10af2b17a47bd1"
+ },
+ "previous_record": {
+  "s_full": 1.430434469127,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/262)",
+  "date": "2026-12-27"
+ },
+ "case_id": "tetincub_n12"
+}
