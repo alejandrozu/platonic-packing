@@ -1,0 +1,140 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 10,
+ "s_full": 3.0464464252391,
+ "pieces": [
+  [
+   -0.6844710481630925,
+   -0.7566325908572142,
+   -0.027513751233738833,
+   0.08100168620581503,
+   -0.7077692509443215,
+   0.7006630217356564,
+   0.03965783934845674
+  ],
+  [
+   -0.178495975624808,
+   0.7150341379664219,
+   0.9973918172134975,
+   0.020956328274095562,
+   0.5713759549676423,
+   0.8199035565721232,
+   0.029129165976155634
+  ],
+  [
+   1.0107405510910898,
+   0.35137058216467276,
+   0.7341003009909735,
+   0.3803593699772621,
+   -0.5494611070687959,
+   -0.37437510999094,
+   0.6428549747093081
+  ],
+  [
+   -0.17853649545820954,
+   -0.715028887440649,
+   -0.9971269671711628,
+   0.03584661398989584,
+   -0.3274819651152817,
+   -0.9441771809473334,
+   -0.00018376082124307535
+  ],
+  [
+   1.0107162675602979,
+   -0.3513743046100371,
+   -0.734110962492432,
+   0.16310219520002753,
+   -0.6382386965930169,
+   0.1862801198839246,
+   -0.7289367304699426
+  ],
+  [
+   0.7556320005554165,
+   0.96206374362303,
+   -0.714873961384708,
+   0.6984033841938309,
+   0.6495326860142876,
+   0.25966990575683735,
+   -0.15136559315083634
+  ],
+  [
+   0.755631942797779,
+   -0.9620637364087626,
+   0.7148722155389763,
+   0.6495313381390081,
+   -0.6984046801489606,
+   -0.1513660824158507,
+   -0.25966950651829607
+  ],
+  [
+   -0.7607265610391805,
+   0.7144097815720508,
+   -0.9549083598499181,
+   0.08548941233019512,
+   -0.3173283500819621,
+   -0.9441867951664688,
+   0.022484982698917626
+  ],
+  [
+   -0.6871985045538046,
+   0.7564701233214528,
+   0.02858400182343615,
+   0.07955470855320992,
+   -0.9835682837982983,
+   0.15668421098999857,
+   0.04140697380304145
+  ],
+  [
+   -0.7607266012429007,
+   -0.7144097676680313,
+   0.9549082942442749,
+   0.9960348546526328,
+   0.005033160324128,
+   -0.08825354109033115,
+   0.010027367514845247
+  ]
+ ],
+ "s": 3.04644,
+ "s_plus": "3.04644+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "ap5incub_n10_submission_340_4e0ce4a88cef",
+ "title": "10 pentagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.508604657083537,
+ "density": 0.5583622356059239,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "2fb49cd18abcb8bf3c8a04a0470f2c6ee6b476c36302ce8c6373d2b97f8c1b40",
+  "method": "74 native records for ap5incub (pentagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #338. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes. The result is then finished by sequential linear programs with this repo's src/fastslp.py.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Credit: n = 55 and 56 grew out of the block packing in #338 (construction after FlinnMen, #333; small packings by joegun and A. Zarzuelo), so FlinnMen is credited on those two; the other records are joegun's.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.4885771975 | 2.4847232037 | 0.155% |\n| 8 | 2.9217410178 | 2.8790991707 | 1.46% |\n| 9 | 3.0653419983 | 2.9912863640 | 2.42% |\n| 10 | 3",
+  "archive": "https://github.com/user-attachments/files/36961766/ap5incub-batch.zip",
+  "archive_sha256": "145e3ec6545b8a1ede0e77ea3302e3bbff0a7db50de7e03f1f2346185a95ca4c"
+ },
+ "previous_record": {
+  "s_full": 3.0799198575102,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap5incub_n10"
+}

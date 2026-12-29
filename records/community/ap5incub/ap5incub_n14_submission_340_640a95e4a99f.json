@@ -1,0 +1,176 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 14,
+ "s_full": 3.234789978452,
+ "pieces": [
+  [
+   -0.8533737287543116,
+   0.8086896280562222,
+   1.0511903808101304,
+   0.03277958627582646,
+   0.9512014232338679,
+   0.29602809034884897,
+   0.08067664399232019
+  ],
+  [
+   1.1920694850499378,
+   0.7667440030511335,
+   0.8083778513408403,
+   0.49999999999999994,
+   -0.5000000000000001,
+   -0.4999999999999994,
+   0.5000000000000008
+  ],
+  [
+   -1.045398674843364,
+   -0.8084985613810657,
+   -0.8557699934049587,
+   0.4538019455634814,
+   -0.5129966278025715,
+   -0.38283748966437686,
+   0.6199465384801072
+  ],
+  [
+   0.6921486085943482,
+   -0.8084372194175358,
+   -0.8576057719826634,
+   0.37118347080246783,
+   0.6231465012988776,
+   0.4503632413895836,
+   0.5206574879199082
+  ],
+  [
+   1.192069485049937,
+   0.7628093008965954,
+   -0.8083778653919206,
+   0.6984011233337104,
+   -0.11061587104123696,
+   0.6984011233337102,
+   -0.110615871041237
+  ],
+  [
+   0.7688900686247634,
+   -0.8087252548970015,
+   1.178496771881766,
+   0.0065890083715921645,
+   -0.947094959041274,
+   -0.3208534991600997,
+   -0.004555831867681348
+  ],
+  [
+   -0.8508286887467413,
+   0.8088963864660863,
+   -1.0536195361039433,
+   0.07857068139367522,
+   -0.2926490253796596,
+   -0.9523788911832882,
+   0.034024161975861396
+  ],
+  [
+   -0.8601844660429255,
+   0.8078747277888786,
+   -0.16950375218277552,
+   0.0004967293713181183,
+   -0.99566758615604,
+   0.0021512499909645674,
+   0.0929579650251267
+  ],
+  [
+   0.3408430253927526,
+   0.779937764467588,
+   -0.767826543454452,
+   0.01536467508554055,
+   0.7067004590030698,
+   -0.015027350613611311,
+   -0.7071863734107877
+  ],
+  [
+   -0.17620437715442624,
+   -0.8074944106053211,
+   -0.8603169237362456,
+   0.6061707351516632,
+   0.23784132339252237,
+   0.732188497572684,
+   0.19972117753218208
+  ],
+  [
+   0.32955261315920276,
+   0.808669692950146,
+   0.7713772516932836,
+   0.672959011634906,
+   0.21662438135382278,
+   0.6769073208500911,
+   0.20493053711439882
+  ],
+  [
+   -0.7697259924937753,
+   -0.8087053197909313,
+   1.1783829953885243,
+   0.9998934337156731,
+   0.00743895307567415,
+   -0.003280467828917074,
+   0.012125251347590044
+  ],
+  [
+   0.8055197099495405,
+   -0.7742144694828081,
+   0.3263709542993062,
+   0.9887556690159222,
+   0.008287782531968529,
+   -0.002259171748952845,
+   0.14929312037929854
+  ],
+  [
+   -0.8025946010745073,
+   -0.7737002659636497,
+   0.3279334932363067,
+   0.9901889180937519,
+   0.006960041590952207,
+   -0.004202060576771644,
+   0.1394984121496964
+  ]
+ ],
+ "s": 3.23478,
+ "s_plus": "3.23478+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "ap5incub_n14_submission_340_640a95e4a99f",
+ "title": "14 pentagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.806348289933247,
+ "density": 0.6529597953173952,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "e23b96ec143741ef8aca9d0386d2151cfd2f4d17063e29161e6cd7d2d3a56ca9",
+  "method": "74 native records for ap5incub (pentagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #338. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes. The result is then finished by sequential linear programs with this repo's src/fastslp.py.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Credit: n = 55 and 56 grew out of the block packing in #338 (construction after FlinnMen, #333; small packings by joegun and A. Zarzuelo), so FlinnMen is credited on those two; the other records are joegun's.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.4885771975 | 2.4847232037 | 0.155% |\n| 8 | 2.9217410178 | 2.8790991707 | 1.46% |\n| 9 | 3.0653419983 | 2.9912863640 | 2.42% |\n| 10 | 3",
+  "archive": "https://github.com/user-attachments/files/36961766/ap5incub-batch.zip",
+  "archive_sha256": "145e3ec6545b8a1ede0e77ea3302e3bbff0a7db50de7e03f1f2346185a95ca4c"
+ },
+ "previous_record": {
+  "s_full": 3.293500890609174,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "ap5incub_n14"
+}

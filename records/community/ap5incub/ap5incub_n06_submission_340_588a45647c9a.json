@@ -1,0 +1,104 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 6,
+ "s_full": 2.4847232036908,
+ "pieces": [
+  [
+   0.8170360976535932,
+   -0.39236977217409164,
+   -0.42362541881785803,
+   0.49006168423436675,
+   0.5097445886287764,
+   -0.4900616842402256,
+   -0.5097445886409083
+  ],
+  [
+   0.3923697721742372,
+   -0.42362541881713356,
+   0.8170360976534827,
+   2.928706502802602e-12,
+   0.7972909449094518,
+   -0.6035951864995226,
+   -9.075631472243804e-12
+  ],
+  [
+   -0.4236254188176102,
+   -0.8170360976535498,
+   -0.3923697721741308,
+   0.12434100428808918,
+   0.12434100428599082,
+   -0.6960885824822274,
+   0.6960885824689728
+  ],
+  [
+   0.4236254188175302,
+   0.81703609765385,
+   0.39236977217383323,
+   0.09684787920815868,
+   -0.09684787920198422,
+   0.7004430656984877,
+   0.7004430657104573
+  ],
+  [
+   -0.39236977217419927,
+   0.4236254188174937,
+   -0.8170360976539418,
+   0.5717475781876535,
+   -5.51152483957366e-12,
+   7.75135917338114e-12,
+   -0.8204295867632719
+  ],
+  [
+   -0.8170360976535569,
+   0.392369772174243,
+   0.4236254188173498,
+   0.33335852393898924,
+   -0.623596098858527,
+   0.333358523952322,
+   -0.6235960988604514
+  ]
+ ],
+ "s": 2.48472,
+ "s_plus": "2.48472+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "basin hopping over rigid-body poses, local step a quadratic penalty method with the container scale as a variable (separating-plane overlap and containment penalties, L-BFGS, penalty weight raised until overlap vanishes); clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "ap5incub_n06_submission_340_588a45647c9a",
+ "title": "6 pentagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.115839112112348,
+ "density": 0.6174671760397704,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/340",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "be83fcf34341a27541a29feacf89afa49caf398f070533af867c831b0c8be72d",
+  "method": "74 native records for ap5incub (pentagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #338. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Global search: basin hopping over rigid-body poses (positions and unit quaternions); a hop is kept when it improves the container scale.\n- Local step: a quadratic penalty method with the container scale s as a variable (separating-plane non-overlap between each pair of pieces, containment in the cube), minimised by L-BFGS with the penalty weight raised until the overlap vanishes. The result is then finished by sequential linear programs with this repo's src/fastslp.py.\n- Starts: warm starts from this archive's certified records and our earlier packings; cold starts by soft-to-rigid compression; the n+1 packing with one piece deleted (the most central or the outermost); and the n-1 packing with one piece added in an empty void of the container; in both cases the rest re-optimised. Since s(n) is non-decreasing in n, runs of equal values were attacked only at their smallest n, and a better packing of m also gave every smaller n by dropping its outermost pieces.\n- Credit: n = 55 and 56 grew out of the block packing in #338 (construction after FlinnMen, #333; small packings by joegun and A. Zarzuelo), so FlinnMen is credited on those two; the other records are joegun's.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.4885771975 | 2.4847232037 | 0.155% |\n| 8 | 2.9217410178 | 2.8790991707 | 1.46% |\n| 9 | 3.0653419983 | 2.9912863640 | 2.42% |\n| 10 | 3",
+  "archive": "https://github.com/user-attachments/files/36961766/ap5incub-batch.zip",
+  "archive_sha256": "145e3ec6545b8a1ede0e77ea3302e3bbff0a7db50de7e03f1f2346185a95ca4c"
+ },
+ "previous_record": {
+  "s_full": 2.488577197531,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap5incub_n06"
+}
