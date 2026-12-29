@@ -1,0 +1,86 @@
+{
+ "problem": "min/antiprism4_in_cube",
+ "piece": "antiprism4",
+ "container": "cube",
+ "n": 4,
+ "s_full": 2.0360583074219,
+ "pieces": [
+  [
+   0.4082817070134732,
+   0.46986845492125356,
+   -0.42010660739924316,
+   0.19093342550357176,
+   0.38147848471515594,
+   -0.6808409704369045,
+   0.595377330521943
+  ],
+  [
+   -0.40828170701348593,
+   0.4093730753098062,
+   0.42010660458680565,
+   0.7511732905244282,
+   -0.5560056677055452,
+   -0.28598502784807317,
+   -0.21168124368670696
+  ],
+  [
+   -0.40828170701348454,
+   -0.46986844027333907,
+   0.4201066045868041,
+   0.05144155650151869,
+   -0.0918936046601688,
+   0.775000533386015,
+   -0.6231239884153505
+  ],
+  [
+   0.4082817070134923,
+   -0.40937306066190904,
+   -0.42010660739926,
+   0.7750005333860152,
+   -0.6231239884153493,
+   -0.05144155650152886,
+   0.09189360466016959
+  ]
+ ],
+ "s": 2.03605,
+ "s_plus": "2.03605+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "ap4incub_n04_submission_341_f99d41d46749",
+ "title": "4 square antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.564314149603083,
+ "density": 0.453525058623833,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "fc7cd5f8644f891d7bd4e19f168ba2ce8d3ef374cf5b0b84bdbeb71a3009257f",
+  "method": "1,317 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\ntetindod 64 to 70: largely the same 70-piece cluster (the first three layers of the 600-cell) as joegun's earlier records, found separately and relaxed further. Looking at the structure of his 70 gave us the idea of the 600-cell.\nIn the other sets we did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96",
+  "archive": "https://github.com/user-attachments/files/36963051/flinnmen-packings-part1.zip",
+  "archive_sha256": "6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96"
+ },
+ "previous_record": {
+  "s_full": 2.0759603490808,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap4incub_n04"
+}

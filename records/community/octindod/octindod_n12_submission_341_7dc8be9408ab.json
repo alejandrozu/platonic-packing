@@ -1,0 +1,158 @@
+{
+ "problem": "min/octahedron_in_dodecahedron",
+ "piece": "octahedron",
+ "container": "dodecahedron",
+ "n": 12,
+ "s_full": 1.143427259231,
+ "pieces": [
+  [
+   0.5690328922020605,
+   -0.16760439294345778,
+   0.33313237328687734,
+   0.6319436061321752,
+   -0.5753946001625407,
+   -0.20979402442836498,
+   0.4749260996056153
+  ],
+  [
+   0.2631568330301679,
+   -0.8720172404699684,
+   -0.12034240209875097,
+   0.6323637859749819,
+   -0.5641795719066584,
+   0.27210790267714574,
+   -0.4558231478668587
+  ],
+  [
+   0.533690148649977,
+   0.7657809037729884,
+   -0.35806992239533575,
+   0.5606147573140811,
+   0.7733402574571765,
+   -0.27035052429907774,
+   0.12069189736248234
+  ],
+  [
+   0.8374944535326314,
+   -0.24203502923067952,
+   -0.4893686683821036,
+   0.9432486109966206,
+   0.27650880147677825,
+   0.10582470361641927,
+   0.15041965517617237
+  ],
+  [
+   -0.2573297585800193,
+   0.8742428841207679,
+   0.11674044483152385,
+   0.46048433088630414,
+   0.25622500376880225,
+   0.5430367728541199,
+   0.6537690660929538
+  ],
+  [
+   -0.8716198853060838,
+   -0.17017710658204344,
+   -0.2884599155719099,
+   0.48691887492169095,
+   0.6965014603117384,
+   0.3775932132657169,
+   -0.36772148471945626
+  ],
+  [
+   -0.17747104935098237,
+   0.3171673138700009,
+   -0.575130877715138,
+   0.3078923775009006,
+   0.09875553515170439,
+   -0.5531163389405008,
+   0.7677968115008036
+  ],
+  [
+   -0.16198994282978918,
+   -0.5059618832721242,
+   -0.811611560924638,
+   0.7258241680355803,
+   0.6140589646106178,
+   0.14025959303668434,
+   0.2764744321596075
+  ],
+  [
+   -0.5358799056412373,
+   -0.7782113018587918,
+   0.3057841056957781,
+   0.9472635495591585,
+   0.15674254708388213,
+   -0.26190672112670127,
+   -0.09761358019712812
+  ],
+  [
+   0.35356912702726184,
+   0.579138423911588,
+   0.6932090217754161,
+   0.6387215779372528,
+   -0.5432419576905841,
+   0.2023621018673533,
+   -0.5059372500712659
+  ],
+  [
+   -0.8020861995967614,
+   0.26715403737581617,
+   0.5211244145332267,
+   0.1404592477147544,
+   -0.0910188011252455,
+   0.27435824224813077,
+   -0.9469500158316934
+  ],
+  [
+   -0.12106479306713402,
+   -0.20899483274948366,
+   0.9019727932069367,
+   0.7930173992518069,
+   0.17071629243837153,
+   0.2242185054441956,
+   -0.5400975965474831
+  ]
+ ],
+ "s": 1.14342,
+ "s_plus": "1.14342+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "octindod_n12_submission_341_7dc8be9408ab",
+ "title": "12 octahedra in a dodecahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.9037669882592562,
+ "density": 0.49379171280985074,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "1ca39932abb68a942360b196d8e40c35124a1e6c86c5c417b6780a2c49e190f4",
+  "method": "1,317 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\ntetindod 64 to 70: largely the same 70-piece cluster (the first three layers of the 600-cell) as joegun's earlier records, found separately and relaxed further. Looking at the structure of his 70 gave us the idea of the 600-cell.\nIn the other sets we did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96",
+  "archive": "https://github.com/user-attachments/files/36963051/flinnmen-packings-part1.zip",
+  "archive_sha256": "6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96"
+ },
+ "previous_record": {
+  "s_full": 1.1436257832625,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-11-11"
+ },
+ "case_id": "octindod_n12"
+}

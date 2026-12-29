@@ -1,0 +1,158 @@
+{
+ "problem": "min/cuboctahedron_in_cuboctahedron",
+ "piece": "cuboctahedron",
+ "container": "cuboctahedron",
+ "n": 12,
+ "s_full": 2.7780404293569,
+ "pieces": [
+  [
+   -0.964788537620636,
+   1.2466468431894504,
+   0.006653962055010092,
+   0.3959677693521615,
+   -0.003981950603107761,
+   0.9182011013338337,
+   -0.010020339964430138
+  ],
+  [
+   0.0023526272721139116,
+   -0.9654394168992524,
+   -1.255677994071894,
+   0.914787086763467,
+   -0.0005743255764471259,
+   0.0014825665023193292,
+   -0.4039332346285803
+  ],
+  [
+   -0.9647960651150228,
+   -1.247117112856419,
+   0.007990989455881165,
+   0.6452594856689038,
+   -0.6533864975156172,
+   -0.2837294442968267,
+   -0.2760867317666502
+  ],
+  [
+   -1.256296404370853,
+   -0.0013209677529569407,
+   -0.964985725667172,
+   0.36645347502152215,
+   0.9304358716006256,
+   0.0003865407797007168,
+   -0.0008888586279810985
+  ],
+  [
+   -0.0025783026652183177,
+   -0.9654052073833316,
+   1.2555252145495797,
+   0.25517534071162995,
+   -0.6581367068369082,
+   0.25617042870924134,
+   0.6603925590597586
+  ],
+  [
+   1.256395669026916,
+   -0.0011825933023951003,
+   0.9650651052711229,
+   0.3654257614600873,
+   -0.9308400810137374,
+   0.0003477275601308485,
+   0.000797198343048875
+  ],
+  [
+   0.9648886495940956,
+   1.2472689020557433,
+   -0.008217473738473252,
+   0.0037297227543479135,
+   -0.39747551286651384,
+   -0.009430653267412869,
+   0.9175567386372504
+  ],
+  [
+   -1.246122982828504,
+   0.0013098256030750228,
+   0.9653234102482654,
+   0.6555313763422309,
+   0.2797945076731355,
+   0.6406248693194049,
+   0.28564562821143236
+  ],
+  [
+   1.245263915748859,
+   0.0004278545205803502,
+   -0.9653211109760163,
+   0.6402047589666087,
+   -0.28548756702616435,
+   -0.6562775481302319,
+   0.2791675043592272
+  ],
+  [
+   0.9648438925117943,
+   -1.2474730691542422,
+   -0.0078040785316481264,
+   0.2607185405818079,
+   -0.26065744336068725,
+   -0.6519553028699632,
+   -0.6625992928439457
+  ],
+  [
+   -0.005781118695383601,
+   0.9645908299117377,
+   -1.2444101285319362,
+   0.6645446848296853,
+   -0.2673468001575432,
+   0.6475066276880402,
+   0.26007925217171557
+  ],
+  [
+   0.004952110898232041,
+   0.9646177520080028,
+   1.2438402312273338,
+   0.6411908695970012,
+   0.2742051674267775,
+   -0.6591594891212765,
+   0.2814152853049604
+  ]
+ ],
+ "s": 2.77804,
+ "s_plus": "2.77804+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "cboincbo_n12_submission_341_352a4a5ab104",
+ "title": "12 cuboctahedra in a cuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5597132146626056,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "8f2aaf7a4c55c094688165d4bed3d73bdf6764843e3a6ea66c36454b45aa5631",
+  "method": "1,317 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\ntetindod 64 to 70: largely the same 70-piece cluster (the first three layers of the 600-cell) as joegun's earlier records, found separately and relaxed further. Looking at the structure of his 70 gave us the idea of the 600-cell.\nIn the other sets we did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96",
+  "archive": "https://github.com/user-attachments/files/36963051/flinnmen-packings-part1.zip",
+  "archive_sha256": "6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96"
+ },
+ "previous_record": {
+  "s_full": 2.7940449668612,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "cboincbo_n12"
+}

@@ -1,0 +1,185 @@
+{
+ "problem": "min/dodecahedron_in_tetrahedron",
+ "piece": "dodecahedron",
+ "container": "tetrahedron",
+ "n": 15,
+ "s_full": 13.112809281799,
+ "pieces": [
+  [
+   0.581395344212728,
+   0.8140822271929539,
+   2.4747242073773634,
+   0.40232590492289755,
+   0.31660497092984824,
+   0.4279467560209153,
+   0.7448199330184826
+  ],
+  [
+   2.400899909618375,
+   2.628764223521883,
+   2.4795467764540797,
+   0.3354861182301576,
+   -0.1688914961230297,
+   0.11276847757726921,
+   0.9198956448842935
+  ],
+  [
+   -2.444703480749237,
+   -2.6287642259002157,
+   2.5233503452066097,
+   0.2704543499430242,
+   -0.2360591179003645,
+   -0.6284715907758807,
+   -0.6900391271809391
+  ],
+  [
+   0.8017306771783015,
+   -0.8047162887221625,
+   -2.368676094279803,
+   0.16336619738009742,
+   -0.7623698413784766,
+   0.6261452239664705,
+   -0.006772666690602916
+  ],
+  [
+   -0.00911388910019562,
+   -1.3749363708845002,
+   1.3415886085732849,
+   0.2955582247080969,
+   -0.6757725418482566,
+   -0.6179877050075115,
+   0.2721543752190904
+  ],
+  [
+   0.28978593563751537,
+   0.4682653373311032,
+   -0.1866957748712008,
+   0.7108150296102131,
+   -0.11205025098109693,
+   -0.6680974768351283,
+   0.18929473416299886
+  ],
+  [
+   2.346621981619837,
+   0.7922320208485895,
+   0.806724662542173,
+   0.8629802474701069,
+   -0.3022231968187698,
+   -0.15369511954698478,
+   0.37457181155088826
+  ],
+  [
+   -2.358613023473722,
+   -0.8019337670569266,
+   0.7867561842436694,
+   0.04882531397460073,
+   0.7123843841420744,
+   0.4612748171703369,
+   0.5266404095683044
+  ],
+  [
+   2.5255615365268,
+   -2.6250527796776257,
+   -2.4432032258468426,
+   0.13387046246018416,
+   0.022377199761255708,
+   0.4585000725621757,
+   -0.8782685487207321
+  ],
+  [
+   -2.529815367652516,
+   2.6182280643565874,
+   -2.4406323416515163,
+   0.42705538145917915,
+   0.6621162393098513,
+   0.14872723881560268,
+   -0.597583462993431
+  ],
+  [
+   -2.358594237281606,
+   0.7954337571359508,
+   -0.7803615322844679,
+   0.5225310438299149,
+   0.31617581291226615,
+   0.5628265263616961,
+   0.5569743843184481
+  ],
+  [
+   2.364862275514547,
+   -0.7775491879259808,
+   -0.78149900187387,
+   0.2768221321929592,
+   -0.12654633116123934,
+   0.8726910031648588,
+   -0.38179306724047035
+  ],
+  [
+   -0.6155133616848288,
+   2.624901953146476,
+   -0.6980224988959434,
+   0.8628113547552607,
+   -0.4570481636795696,
+   -0.004213548493138736,
+   0.21597636026107364
+  ],
+  [
+   0.6672962109395059,
+   -2.566277390168981,
+   -0.7025493166808255,
+   0.9200367321391035,
+   -0.09371925852381825,
+   -0.38039117714433474,
+   0.007187798501116206
+  ],
+  [
+   -0.7942517873451447,
+   0.8008741291500117,
+   -2.366167052797696,
+   0.4246892055491403,
+   -0.45488444749041523,
+   -0.4157654824514075,
+   -0.6632181252976492
+  ]
+ ],
+ "s": 13.1128,
+ "s_plus": "13.11280+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "dodintet_n15_submission_341_f9ea5643db11",
+ "title": "15 dodecahedra in a tetrahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 9.917168484298788,
+ "density": 0.43258936736892134,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/341",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "a274faf446ae198d4716a67042d657a130afb7a0bda01fb2b669a6ee453d236f",
+  "method": "1,317 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\ntetindod 64 to 70: largely the same 70-piece cluster (the first three layers of the 600-cell) as joegun's earlier records, found separately and relaxed further. Looking at the structure of his 70 gave us the idea of the 600-cell.\nIn the other sets we did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96",
+  "archive": "https://github.com/user-attachments/files/36963051/flinnmen-packings-part1.zip",
+  "archive_sha256": "6af4b3a8763709ca26f1adcd46476e99ef3eeba8de7aeaac8da39bafc0159d96"
+ },
+ "previous_record": {
+  "s_full": 13.1386466397818,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/316)",
+  "date": "2026-12-27"
+ },
+ "case_id": "dodintet_n15"
+}
