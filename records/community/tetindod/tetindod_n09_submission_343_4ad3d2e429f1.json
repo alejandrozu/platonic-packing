@@ -1,0 +1,131 @@
+{
+ "problem": "min/tetrahedron_in_dodecahedron",
+ "piece": "tetrahedron",
+ "container": "dodecahedron",
+ "n": 9,
+ "s_full": 0.717994376917,
+ "pieces": [
+  [
+   0.20614018223671302,
+   -0.00882391391288677,
+   -0.44156714955761905,
+   0.22625828746979382,
+   0.43546834809703516,
+   0.22280489193150244,
+   -0.8423375126920724
+  ],
+  [
+   -0.27688243626063785,
+   0.12898655479895185,
+   0.3008808865792691,
+   0.3761812242109292,
+   -0.0866079380999979,
+   -0.849035103650229,
+   -0.36073001591062326
+  ],
+  [
+   -0.2591411133267614,
+   -0.027194291199001536,
+   -0.4455589075857155,
+   0.4590000433412442,
+   -0.7295242298949022,
+   -0.47842957690156757,
+   0.1679836246625635
+  ],
+  [
+   -0.3790703864353894,
+   -0.33581152400864916,
+   0.014796173713214436,
+   0.30969249731602577,
+   -0.5583668269896044,
+   0.6199912152145655,
+   0.4559911585551752
+  ],
+  [
+   0.1570551613857783,
+   0.3946406384387628,
+   -0.19221885111835044,
+   0.032567240171010925,
+   -0.3004612171932356,
+   0.34519795283661076,
+   0.8885385783340057
+  ],
+  [
+   0.45676597844146016,
+   -0.23839911286387563,
+   0.03415092582196779,
+   0.2821887537949993,
+   -0.9316998041378848,
+   -0.07604930207454882,
+   0.21568839990835525
+  ],
+  [
+   0.1666139969300502,
+   0.4000667370047451,
+   0.21588154637458093,
+   0.46189945884509653,
+   -0.6578928239753334,
+   -0.5947743920307678,
+   -0.008327344402540772
+  ],
+  [
+   -0.019763022483522075,
+   -0.443998444957403,
+   0.27442266335209453,
+   0.764836755662511,
+   -0.5293042820455092,
+   -0.2936129289171023,
+   0.2205746181423725
+  ],
+  [
+   0.14566335511526257,
+   -0.37977405869064756,
+   -0.18922106608197142,
+   0.7335399338162895,
+   0.6418886495174234,
+   -0.1731258021897489,
+   -0.1411580098104535
+  ]
+ ],
+ "s": 0.71799,
+ "s_plus": "0.71799+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "tetindod_n09_submission_343_4ad3d2e429f1",
+ "title": "9 tetrahedra in a dodecahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/343",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.5172774717049502,
+ "density": 0.37394485708106134,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/343",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "ed12cc0ec471969fe477d98de9a309d117dc1ca60c3e32bc4f4f9910c7f67697",
+  "method": "75 native records for tetindod (unit tetrahedra in a dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #267, #275, #284, #303. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 75 discovered / 75 certified / 75 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and dodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 17, 28, 30-33, 35-69, 71-100 grew out of packings by FlinnMen (#341); n = 21-22 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 0.7180096275 | 0.7179943769 | 0.00212% |\n| 11 | 0.7352654684 | 0.7352432491 | 0.00302% |\n| 17 | 0.7774869068 | 0.7768864179 | 0.0772% |\n| 21 | 0.8151137288 | 0.8149405769 | 0.0212% |\n| 22 | 0.8228756424 | 0.8213470870 | 0.186% |\n| 28 | 0.9171619961 | 0.9075",
+  "archive": "https://github.com/user-attachments/files/36980818/tetindod-batch.zip",
+  "archive_sha256": "964d32f41b01eaaf14c5cefd51a437aae3adf4b1ae7d4362d279d93372841817"
+ },
+ "previous_record": {
+  "s_full": 0.7180096275015,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/284)",
+  "date": "2026-12-27"
+ },
+ "case_id": "tetindod_n09"
+}
