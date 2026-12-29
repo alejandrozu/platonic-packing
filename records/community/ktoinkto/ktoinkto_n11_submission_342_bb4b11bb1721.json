@@ -1,0 +1,149 @@
+{
+ "problem": "min/triakis_octahedron_in_triakis_octahedron",
+ "piece": "triakis_octahedron",
+ "container": "triakis_octahedron",
+ "n": 11,
+ "s_full": 2.7641568673883,
+ "pieces": [
+  [
+   1.8448376519849872,
+   0.9702424444143849,
+   2.01232605678817,
+   1.0,
+   -1.178263489176754e-16,
+   -4.026261275527727e-17,
+   -9.241673268050243e-17
+  ],
+  [
+   -1.8448376519849976,
+   -1.3745952228305407,
+   -1.8448376519850211,
+   0.5000000000000019,
+   -0.49999999999998973,
+   -0.5000000000000067,
+   0.5000000000000016
+  ],
+  [
+   -1.8448376519850074,
+   1.8448376519850265,
+   1.374595222830493,
+   2.4569324435415417e-16,
+   2.3328401668154363e-16,
+   0.7071067811865478,
+   -0.7071067811865475
+  ],
+  [
+   -0.7824342887982002,
+   -0.7536978216143477,
+   3.1644251395977188,
+   3.4651307139996375e-14,
+   -1.419319166203717e-14,
+   0.7071067811865103,
+   -0.7071067811865848
+  ],
+  [
+   -4.259051288039692,
+   1.4330802621555947e-14,
+   -1.7950786101927833e-14,
+   2.1529756901593773e-17,
+   0.7071067811865475,
+   -2.607066998297995e-16,
+   0.7071067811865476
+  ],
+  [
+   -0.7656008560566582,
+   -3.1763281740398472,
+   0.7656008560567477,
+   0.5000000000000068,
+   -0.5000000000000069,
+   0.4999999999999811,
+   -0.5000000000000054
+  ],
+  [
+   1.8448376519849785,
+   -2.012326056788277,
+   -0.9702424444143957,
+   0.5000000000000417,
+   0.4999999999999755,
+   0.49999999999996664,
+   -0.5000000000000162
+  ],
+  [
+   -1.7391741739488838e-14,
+   4.259051288039691,
+   -2.7704410248824425e-14,
+   0.49999999999999617,
+   -0.5000000000000034,
+   0.5000000000000004,
+   0.5000000000000002
+  ],
+  [
+   4.259051288039653,
+   1.3898823929789341e-14,
+   -1.8860214926394885e-14,
+   0.6532814824381882,
+   -0.2705980500730985,
+   0.2705980500730985,
+   0.6532814824381884
+  ],
+  [
+   0.03067470813000994,
+   0.02091958108820991,
+   -4.219711405703766,
+   0.7076981655300328,
+   -0.0028707315576531863,
+   0.7065090695849208,
+   -2.0988566152247664e-16
+  ],
+  [
+   1.4719076221831655,
+   1.8447530148605595,
+   -1.8022088730803187,
+   0.7040470333196808,
+   0.000437547319866871,
+   -0.7101496594936093,
+   0.0022460069479474185
+  ]
+ ],
+ "s": 2.76415,
+ "s_plus": "2.76415+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "ktoinkto_n11_submission_342_bb4b11bb1721",
+ "title": "11 triakis octahedra in a triakis octahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.5208403566503752,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "5bd37f7b973130c8db6de50174ae807471c18eda61c959dc06edd6cd00c83934",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.7802788996353,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ktoinkto_n11"
+}

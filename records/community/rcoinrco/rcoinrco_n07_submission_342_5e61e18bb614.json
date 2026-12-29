@@ -1,0 +1,113 @@
+{
+ "problem": "min/rhombicuboctahedron_in_rhombicuboctahedron",
+ "piece": "rhombicuboctahedron",
+ "container": "rhombicuboctahedron",
+ "n": 7,
+ "s_full": 2.5313385575849,
+ "pieces": [
+  [
+   -1.1700694735940944,
+   -0.09710763320634529,
+   -1.4100753620265765,
+   0.5114745676617585,
+   0.5129710730620786,
+   0.515761713824505,
+   -0.4574322894041984
+  ],
+  [
+   0.9103026413298219,
+   1.4652546451126398,
+   1.0244123353250283,
+   0.6271299867470859,
+   -0.3368770983929328,
+   0.2612270435595336,
+   0.6519066129547268
+  ],
+  [
+   1.1709233880874081,
+   -0.9153929779528515,
+   1.3649535805222293,
+   0.2349381027702604,
+   -0.64042809967928,
+   -0.6602707654410456,
+   0.3141630998570528
+  ],
+  [
+   -1.4910843264940343,
+   1.0960982530449677,
+   0.7350295630541576,
+   0.005967973806422149,
+   0.6961923520362374,
+   0.716133725382832,
+   0.04932625694500055
+  ],
+  [
+   0.7838625984273893,
+   -1.5573412915841025,
+   -1.0002064005381077,
+   0.02267291236799507,
+   0.0010202688381040987,
+   -0.7379890514949263,
+   -0.6744309141564244
+  ],
+  [
+   1.207179822403434,
+   0.8524271940046917,
+   -1.339463098141551,
+   0.3151895496530201,
+   0.6190598402847385,
+   0.6676046192673702,
+   0.26781436531491404
+  ],
+  [
+   -1.2468242200772794,
+   -1.3507367946427105,
+   0.7820598778048825,
+   0.5057881218369588,
+   -0.5060805552555213,
+   0.48175297026167446,
+   -0.5059396436779383
+  ]
+ ],
+ "s": 2.53133,
+ "s_plus": "2.53133+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "rcoinrco_n07_submission_342_5e61e18bb614",
+ "title": "7 rhombicuboctahedra in a rhombicuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.4315661137097656,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "886cfc73b7cdd5b8b60399cbdf430c6cba7bef0d11a96ada0bf4b138cff722cb",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.5332279218272,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by Alejandro Zarzuelo)",
+  "date": "2026-11-13"
+ },
+ "case_id": "rcoinrco_n07"
+}

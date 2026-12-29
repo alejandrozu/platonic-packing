@@ -1,0 +1,131 @@
+{
+ "problem": "min/prism5_l3_in_cube",
+ "piece": "prism5_l3",
+ "container": "cube",
+ "n": 9,
+ "s_full": 4.4742591841289,
+ "pieces": [
+  [
+   -1.3913227430255861,
+   1.4047065181876202,
+   -0.5560134692559904,
+   0.9661906828800626,
+   -1.571495284933611e-17,
+   -4.696629033342925e-17,
+   0.2578285560518044
+  ],
+  [
+   -1.3167145388293442,
+   0.013884029475387815,
+   -0.737129439491493,
+   0.3593249508182313,
+   -5.322039874845481e-17,
+   -7.882055479688519e-18,
+   0.93321250512382
+  ],
+  [
+   1.5489385267859308,
+   1.0000040949075544,
+   0.3178255987790625,
+   4.09592159810048e-17,
+   0.5877852522924732,
+   0.8090169943749475,
+   -1.2563570154511226e-16
+  ],
+  [
+   0.49795217881320736,
+   0.10492174628879307,
+   -0.7371294394914918,
+   5.8473236913373266e-15,
+   0.8090169943749483,
+   0.5877852522924719,
+   6.986354591687715e-16
+  ],
+  [
+   1.5489385267859308,
+   -0.7901606023299387,
+   -0.7177827154475079,
+   6.027092218380823e-17,
+   -8.385875955890858e-17,
+   -1.0,
+   -1.5016417961640985e-15
+  ],
+  [
+   0.28957475108739894,
+   -1.4440167862228919,
+   -0.7371294394914915,
+   2.259601889205578e-16,
+   -0.28238933917867154,
+   -0.9592998807037523,
+   3.209803674454554e-16
+  ],
+  [
+   -0.46368389255598735,
+   -0.6347994356392155,
+   1.5489385267859193,
+   0.6047588665964663,
+   -0.6519117688232865,
+   -0.2738814445516483,
+   -0.36642422582705114
+  ],
+  [
+   -1.3913227430255861,
+   -1.460732419611807,
+   -0.7371294394914927,
+   9.298163980830241e-19,
+   0.5437788691367136,
+   -0.8392285394815866,
+   -9.007609568822317e-18
+  ],
+  [
+   0.0971117974859134,
+   1.548938531828851,
+   -0.7371294394914926,
+   6.59752234103999e-17,
+   -0.15643446504023087,
+   0.9876883405951379,
+   2.64668326972336e-17
+  ]
+ ],
+ "s": 4.47425,
+ "s_plus": "4.47425+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pr5l3incub_n09_submission_342_a9d7b0ffb7d4",
+ "title": "9 prism5 l3s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.594768373559851,
+ "density": 0.5186200727740644,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "174bf03897572ec50b60812950a52c90780e3932723cce716ec529582b4f580f",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 4.5388420834121,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/196) (their packing for n + 1 minus one piece)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr5l3incub_n09"
+}

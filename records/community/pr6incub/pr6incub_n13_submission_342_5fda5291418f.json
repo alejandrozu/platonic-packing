@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism6_in_cube",
+ "piece": "prism6",
+ "container": "cube",
+ "n": 13,
+ "s_full": 3.7320512807746,
+ "pieces": [
+  [
+   -1.3660255403872545,
+   1.0000000633975874,
+   -0.8660254903871535,
+   0.3535533905932736,
+   -0.6123724356957945,
+   0.3535533905932739,
+   -0.6123724356957947
+  ],
+  [
+   1.0000001000001997,
+   -0.8660255269897681,
+   1.1629541062337119,
+   0.2588190451025208,
+   -2.1725382635595563e-17,
+   9.79036791867382e-17,
+   -0.9659258262890683
+  ],
+  [
+   1.0000001000002015,
+   -0.8660255269897682,
+   0.11712252731162918,
+   1.9648220510766725e-16,
+   0.25881904510252074,
+   0.9659258262890683,
+   -4.880260572151194e-17
+  ],
+  [
+   -1.3660255403872543,
+   0.8660254537845391,
+   1.0000001000002006,
+   0.18301270189222035,
+   -0.6830127018922192,
+   0.18301270189222035,
+   -0.6830127018922191
+  ],
+  [
+   -0.8660254903871537,
+   -1.0000001366028164,
+   1.366025540387255,
+   1.871364709882304e-17,
+   6.666794718215974e-17,
+   1.0,
+   -3.0543482572731855e-17
+  ],
+  [
+   1.3660255403872548,
+   0.8660254537845393,
+   -1.0000001000002008,
+   0.6830127018922194,
+   0.1830127018922194,
+   -0.6830127018922194,
+   -0.1830127018922194
+  ],
+  [
+   -0.3660097097064313,
+   0.9914963294566232,
+   0.8660209383770047,
+   0.6093416309106441,
+   -0.3587445870385158,
+   -0.6093475278464943,
+   0.35874878176390695
+  ],
+  [
+   0.6496895180248413,
+   1.0000000633975874,
+   0.8660254903871543,
+   0.3535533905932737,
+   -0.6123724356957946,
+   -0.3535533905932735,
+   0.6123724356957947
+  ],
+  [
+   -1.3660255403872545,
+   -0.784086327595524,
+   1.1206313654810174e-15,
+   0.6830127018922195,
+   -0.1830127018922193,
+   -0.6830127018922193,
+   0.18301270189221922
+  ],
+  [
+   -0.3660254403870533,
+   -0.79588482982286,
+   4.579669976578771e-16,
+   0.5,
+   -0.5000000000000001,
+   -0.49999999999999983,
+   0.5000000000000001
+  ],
+  [
+   0.005685318072627871,
+   0.8660254537845394,
+   -1.0000001000002012,
+   0.1830127018922194,
+   -0.6830127018922193,
+   0.18301270189221938,
+   -0.6830127018922194
+  ],
+  [
+   -1.000000100000202,
+   -0.8660255269897681,
+   -1.3660255403872539,
+   6.307553700407856e-17,
+   0.7071067811865476,
+   -0.7071067811865475,
+   -3.3600305168933134e-17
+  ],
+  [
+   0.8660254903871534,
+   -1.000000136602816,
+   -1.3660255403872534,
+   0.5000000000000001,
+   -2.4782780202815446e-16,
+   1.763112834555169e-16,
+   0.8660254037844387
+  ]
+ ],
+ "s": 3.73205,
+ "s_plus": "3.73205+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pr6incub_n13_submission_342_5fda5291418f",
+ "title": "13 hexagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.2324494817125795,
+ "density": 0.6497591902619291,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "f3a927f6ec5f92f89ad0e78a33c4c89ce066d6097014e59258bf8a93084c94a1",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 3.7536590711629,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/199)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr6incub_n13"
+}

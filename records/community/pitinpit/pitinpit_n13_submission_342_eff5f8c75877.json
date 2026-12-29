@@ -1,0 +1,167 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 13,
+ "s_full": 2.948168262076,
+ "pieces": [
+  [
+   0.05760929917215078,
+   0.006386158112157153,
+   -0.013830569155124104,
+   0.7915418001606492,
+   -0.41175024562464085,
+   -0.24215917326745642,
+   -0.38115908572262697
+  ],
+  [
+   -1.2759928075080356,
+   1.6508907180785142,
+   -1.1480545011192083,
+   0.6664509589684458,
+   0.5847763597227208,
+   0.43455335109263454,
+   -0.15825016099089415
+  ],
+  [
+   2.5562439020612375,
+   0.11052017731929246,
+   0.001569754139676382,
+   0.4784832566958806,
+   0.5070131446685722,
+   0.6928067881214908,
+   0.18441854171360741
+  ],
+  [
+   -0.0832339166240983,
+   -0.01475743012314778,
+   2.5307294178753703,
+   0.7236900738508011,
+   0.6349708303647558,
+   0.14459022739909702,
+   0.22842589112531014
+  ],
+  [
+   -0.10401877148564638,
+   -0.004810080081918746,
+   -2.5707785658296296,
+   0.10367307253053565,
+   0.3134059262104405,
+   0.8062885088858457,
+   -0.4908436206032364
+  ],
+  [
+   1.1851473834610937,
+   1.6109294172988764,
+   -1.3054857617379112,
+   0.16027268727076555,
+   0.943594063609422,
+   0.08827205308497114,
+   0.27595462213963645
+  ],
+  [
+   -2.540388617894655,
+   -0.1321634250040321,
+   -0.13390026721500695,
+   0.4359530369413704,
+   0.06695884951939787,
+   -0.875605140503776,
+   -0.19691901882753127
+  ],
+  [
+   -1.4052833856016922,
+   1.4986851622269437,
+   1.3177828368216324,
+   0.20624274309180754,
+   -0.39962274279446447,
+   0.5356451509375196,
+   -0.7147376208375475
+  ],
+  [
+   1.3304144397832582,
+   -1.6584933936815085,
+   -1.1044825553546302,
+   0.6911405262257941,
+   -0.5916675416007748,
+   -0.40870819847835604,
+   -0.07219350193060699
+  ],
+  [
+   -1.1898429820063698,
+   -1.6169445793045778,
+   1.2573298994794653,
+   0.08617687111168315,
+   -0.442536706121556,
+   0.8671351318633516,
+   -0.21168720723938905
+  ],
+  [
+   -1.0792203093516457,
+   -1.7180443067461064,
+   -1.1754196661966776,
+   0.4948081253252013,
+   -0.5035046493929553,
+   -0.6930041711556203,
+   0.14626416482771515
+  ],
+  [
+   1.1860311784781916,
+   1.5671315519610294,
+   1.351022772372464,
+   0.3250048570953517,
+   -0.15370132914857712,
+   -0.7267766188489639,
+   0.5852721508639026
+  ],
+  [
+   1.4539137262739623,
+   -1.4561563844841856,
+   1.3722115121493206,
+   0.4363600476990097,
+   0.2372441635117419,
+   -0.4026499062373446,
+   0.7688811147757432
+  ]
+ ],
+ "s": 2.94816,
+ "s_plus": "2.94816+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pitinpit_n13_submission_342_eff5f8c75877",
+ "title": "13 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5073253370780211,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "67278a3a24c824fb4d4651880614ba9e7e95e3f6bae7d78c45cc33fa7ae43573",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.9592750926469,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/218)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pitinpit_n13"
+}

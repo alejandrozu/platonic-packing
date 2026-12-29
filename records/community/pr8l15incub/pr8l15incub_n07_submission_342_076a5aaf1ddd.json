@@ -1,0 +1,113 @@
+{
+ "problem": "min/prism8_l15_in_cube",
+ "piece": "prism8_l15",
+ "container": "cube",
+ "n": 7,
+ "s_full": 4.5522851029193,
+ "pieces": [
+  [
+   -1.0690356349886636,
+   1.0690356349886645,
+   -1.526142451459611,
+   3.627808911510629e-17,
+   -0.19509032201612828,
+   0.9807852804032305,
+   -9.585079108669571e-17
+  ],
+  [
+   1.069035634988664,
+   1.4614918622605106,
+   -1.764219901688891e-08,
+   0.3928474791935511,
+   -0.39284747919355106,
+   -0.5879378012096794,
+   -0.5879378012096794
+  ],
+  [
+   0.9519128236564735,
+   -0.8661552363069827,
+   -1.509784509407893,
+   0.6875488743128805,
+   0.004181578208794799,
+   0.00011140019211519675,
+   -0.726126054776147
+  ],
+  [
+   -1.0690356349886643,
+   1.0690356349886645,
+   1.526142416175212,
+   0.5555702330196022,
+   -4.1681760165065943e-17,
+   1.2718139458297678e-18,
+   0.8314696123025453
+  ],
+  [
+   -1.5211967457317639,
+   -1.0690356349886638,
+   -1.7642198948909435e-08,
+   0.5879378012096792,
+   0.39284747919355106,
+   -0.5879378012096796,
+   -0.3928474791935512
+  ],
+  [
+   1.066671042060161,
+   -1.058808085494544,
+   0.006755588003301455,
+   0.8303911973152913,
+   0.004479782994682353,
+   -0.003369189816929782,
+   0.5571526178037531
+  ],
+  [
+   0.8373520896909938,
+   -0.9730143634317366,
+   1.5229404407569667,
+   0.0012584874033756941,
+   0.9974305198474243,
+   -0.07162820012104917,
+   0.0004186093305694544
+  ]
+ ],
+ "s": 4.55228,
+ "s_plus": "4.55228+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pr8l15incub_n07_submission_342_076a5aaf1ddd",
+ "title": "7 prism8 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.7011071634277406,
+ "density": 0.5374110843123225,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "bc2542dd960ba55de75e206bea0cfe05cfa6dd544bf6bcb1bc8b0616122e51fe",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 4.5798989877923,
+  "found_by": "joegun",
+  "date": "2026-12-27"
+ },
+ "case_id": "pr8l15incub_n07"
+}

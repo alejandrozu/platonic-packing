@@ -1,0 +1,176 @@
+{
+ "problem": "min/truncated_tetrahedron_in_truncated_tetrahedron",
+ "piece": "truncated_tetrahedron",
+ "container": "truncated_tetrahedron",
+ "n": 14,
+ "s_full": 2.8809742466329,
+ "pieces": [
+  [
+   -0.6562865385752141,
+   1.104008763438494,
+   -1.5125392666738393,
+   0.5831234500992719,
+   0.03711075510971727,
+   0.5686731609799452,
+   0.5789651714745766
+  ],
+  [
+   -1.9950742890974726,
+   -0.5808606100880308,
+   0.5808606100880319,
+   0.5000000000000003,
+   -0.4999999999999995,
+   -0.4999999999999997,
+   -0.5000000000000006
+  ],
+  [
+   -0.5775471065949026,
+   1.2203619230021507,
+   -0.27817058964020436,
+   0.25571363951384746,
+   -0.938740384730518,
+   0.03199841480253411,
+   -0.22880805513072777
+  ],
+  [
+   1.1240777413771221,
+   -1.5240939548860317,
+   -0.6530974094884439,
+   0.2961423249738614,
+   0.2961423249738619,
+   0.2961423249738619,
+   -0.8584283138837087
+  ],
+  [
+   1.2879674516343047,
+   1.2879674527956857,
+   1.2879674490120627,
+   1.4596482878293412e-15,
+   4.83943255176476e-16,
+   0.7071067811865476,
+   -0.7071067811865475
+  ],
+  [
+   0.5808606127102741,
+   -0.5808606100880311,
+   -1.9950742917197148,
+   0.5000000000000009,
+   -0.4999999999999997,
+   -0.5000000000000003,
+   0.4999999999999993
+  ],
+  [
+   0.5808606127102742,
+   1.9950742917197157,
+   0.5808606100880324,
+   0.49999999999999994,
+   -0.5,
+   -0.5,
+   -0.5
+  ],
+  [
+   -1.2879674501734422,
+   -1.2879674490120618,
+   1.2879674490120627,
+   0.7071067811865472,
+   -3.6990785878873393e-16,
+   0.7071067811865478,
+   -1.5040658069765346e-16
+  ],
+  [
+   1.9950742905583345,
+   0.5808606138716556,
+   0.580860610088032,
+   0.49999999999999944,
+   -0.5000000000000002,
+   -0.5000000000000001,
+   -0.5000000000000001
+  ],
+  [
+   -0.21369196700765855,
+   -0.12257796563111685,
+   0.7429801986525489,
+   0.6056631003540756,
+   -0.7442613725638991,
+   -0.2701457714379932,
+   -0.07917373524699696
+  ],
+  [
+   0.5808606127102739,
+   0.5808606138716551,
+   1.995074287936092,
+   7.851789355028894e-17,
+   -1.0,
+   1.9425464062968248e-16,
+   9.994613620178727e-17
+  ],
+  [
+   -0.5963211761546696,
+   -0.34357655202054,
+   -0.7674937726739378,
+   0.799767367446011,
+   0.3752738187096337,
+   0.3918745452132717,
+   0.25685805374458814
+  ],
+  [
+   -0.5808606112494126,
+   -1.9950742879360914,
+   0.5808606100880308,
+   0.4999999999999999,
+   0.5000000000000001,
+   0.5000000000000001,
+   0.49999999999999983
+  ],
+  [
+   1.1411601673699046,
+   0.0029221712029285016,
+   -0.10860734082690025,
+   5.780356127879324e-16,
+   0.8162901645279773,
+   -0.3922461681134904,
+   -0.4240439964144892
+  ]
+ ],
+ "s": 2.88097,
+ "s_plus": "2.88097+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "tteintte_n14_submission_342_e8186fe980df",
+ "title": "14 truncated tetrahedra in a truncated tetrahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.4101422641752297,
+ "density": 0.5854770924590317,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "e27e963665427db45169a78bac912969a25cd6b7df2d88826bc101a4df0d9618",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.8963701063992,
+  "found_by": "joegun",
+  "date": "2026-12-28"
+ },
+ "case_id": "tteintte_n14"
+}

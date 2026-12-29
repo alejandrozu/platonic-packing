@@ -1,0 +1,176 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 14,
+ "s_full": 2.98414180464,
+ "pieces": [
+  [
+   -1.2908001212590698,
+   1.337110326543926,
+   -1.5301360097093966,
+   0.9734247693582856,
+   0.1524029958775923,
+   -0.10437926773887998,
+   0.13536068008693866
+  ],
+  [
+   -1.3745946334994792,
+   1.448121464392008,
+   1.3786050543942348,
+   0.2558052762393691,
+   -0.39694283763377314,
+   0.5997317948883217,
+   -0.6460045034667947
+  ],
+  [
+   0.002250837541868544,
+   0.0038789825128119,
+   2.5832027288463864,
+   0.16744950935234976,
+   0.6829849401014108,
+   0.17012557914377804,
+   -0.6903256628094627
+  ],
+  [
+   1.0864379908695627,
+   1.0693162283404607,
+   -1.7987065737518413,
+   0.6967524923750307,
+   -0.5926399529487638,
+   0.04893694011607634,
+   -0.4011471381303195
+  ],
+  [
+   2.6010469185458716,
+   -0.003057066178405976,
+   -0.06452053461278823,
+   0.6742729961714891,
+   -0.596212397379522,
+   -0.07760508128067803,
+   -0.4287938376473077
+  ],
+  [
+   1.41109057076967,
+   -1.3901287118139893,
+   -1.5231173266550355,
+   0.7614614279478598,
+   0.36798731368858206,
+   0.4688196397891148,
+   0.25489208708759886
+  ],
+  [
+   -0.06040561891566555,
+   -2.5892257236299665,
+   -0.05471649932993509,
+   0.5923856639857096,
+   0.6078964730043868,
+   0.3170391047080784,
+   -0.42311618888780095
+  ],
+  [
+   1.4345737022760918,
+   1.4372584949373277,
+   1.381653460298863,
+   0.7817342559901315,
+   0.5953645888299572,
+   -0.1828063667358406,
+   0.0318495158477047
+  ],
+  [
+   1.4490311372797104,
+   -1.4507962629484703,
+   1.4016117374335555,
+   0.45216145524100276,
+   0.14360222666691164,
+   0.09256372437976383,
+   -0.8754201138993728
+  ],
+  [
+   -1.1325950498522306,
+   -1.229946764135431,
+   -1.672322281350355,
+   0.4505200708610853,
+   0.04694120655379392,
+   0.8746030095958989,
+   -0.1729097003767949
+  ],
+  [
+   -2.608168971632757,
+   -0.006260895416915104,
+   -0.1677631840721917,
+   0.44905177009290775,
+   0.13273868951500958,
+   0.21239605891534136,
+   -0.8576834277514607
+  ],
+  [
+   -1.421719623961914,
+   -1.3949922323472832,
+   1.4013625784336134,
+   0.6617752687978045,
+   0.20446088233029722,
+   -0.7208873748464333,
+   0.023887946569933878
+  ],
+  [
+   0.12445840783206816,
+   2.585321234843028,
+   -0.15194762665420095,
+   0.2172062385258728,
+   0.7343303880097297,
+   -0.40272906119391216,
+   0.5013877087252855
+  ],
+  [
+   0.05997149321854093,
+   -0.06154878097924484,
+   -0.0177665388743002,
+   0.0386415092898992,
+   -0.2981600490304065,
+   0.7138930234591154,
+   0.6324272052800917
+  ]
+ ],
+ "s": 2.98414,
+ "s_plus": "2.98414+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pitinpit_n14_submission_342_944e5e180320",
+ "title": "14 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.4101422641752297,
+ "density": 0.5268289906567156,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "888eb135ef04a8607cc8f7811c35d83dbaf082cad00aff8146020a27db936da7",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 3.0061364246353,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/218)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pitinpit_n14"
+}

@@ -1,0 +1,194 @@
+{
+ "problem": "min/triakis_octahedron_in_triakis_octahedron",
+ "piece": "triakis_octahedron",
+ "container": "triakis_octahedron",
+ "n": 16,
+ "s_full": 2.9987162415676,
+ "pieces": [
+  [
+   2.41122314977114,
+   2.410932979998808,
+   0.0005957060572858181,
+   0.0006569212172714955,
+   -0.0030711717306225726,
+   0.00012539289412229123,
+   0.9999950603054685
+  ],
+  [
+   4.817833429626203,
+   -0.007367949304171127,
+   2.408236661470869e-05,
+   0.00010432928415829777,
+   0.7071103047508512,
+   6.73275187352735e-05,
+   0.7071032467027456
+  ],
+  [
+   -1.1425496179949437,
+   -3.1166894158104315,
+   1.2306149451226083,
+   0.7003599529237179,
+   0.713353773644212,
+   0.0028612482373413573,
+   -0.024781913299307904
+  ],
+  [
+   2.377677258156271,
+   -0.04267890160369777,
+   -2.413131647678463,
+   0.5072381673837559,
+   -0.493466978244336,
+   -0.516783424684002,
+   -0.48180356464377416
+  ],
+  [
+   -2.4115893205852363,
+   -0.044653132073123096,
+   -2.3906537867176283,
+   0.9998587663651844,
+   0.012864975391735341,
+   0.0033426005497659297,
+   0.010284296399184326
+  ],
+  [
+   -0.03321819484615603,
+   2.3858599819760262,
+   2.4150420844646456,
+   0.7053301580518578,
+   0.7086654558591725,
+   -0.01730028721383158,
+   -0.0018275329741090432
+  ],
+  [
+   -0.10608748078852659,
+   -2.50281747626493,
+   -2.278567360657974,
+   0.0075249023245466794,
+   -0.7123842151565413,
+   -0.003116916598359957,
+   -0.701742396233635
+  ],
+  [
+   -0.01016413932694271,
+   2.395665233467456,
+   -2.40779971380204,
+   0.48620183663834465,
+   0.511356132314893,
+   -0.4929190241171402,
+   0.5090712284708891
+  ],
+  [
+   2.3961274077170907,
+   -2.420312131360083,
+   0.0186720314176301,
+   0.7098323772315936,
+   -0.004860199577021975,
+   -0.7043502497028125,
+   0.00225841479842615
+  ],
+  [
+   -2.375762402755783,
+   -0.08300450788401847,
+   2.4078665863549595,
+   0.021078690466980826,
+   -0.999533406177926,
+   0.020892832740456398,
+   0.007221376782156204
+  ],
+  [
+   -4.8182041607146475,
+   -0.002907314372408192,
+   0.0019262033392925817,
+   0.00359315002439858,
+   -0.9999932393074032,
+   -0.0004392076136250036,
+   0.0006463041551267377
+  ],
+  [
+   -0.0006483009825851762,
+   4.8246179386819525,
+   -4.490161995053305e-05,
+   0.27063503310559794,
+   -0.27069370415161564,
+   -0.6532915427676754,
+   -0.6532164706564282
+  ],
+  [
+   -0.0036306638488293828,
+   -0.0031951791158374428,
+   -4.818703614342543,
+   0.6533044522703523,
+   0.2714261657100819,
+   -0.6532229733690983,
+   0.2698534348021022
+  ],
+  [
+   5.7840553529444066e-11,
+   -5.094021297675392e-11,
+   4.82532771026979,
+   0.2705980500730985,
+   0.6532814824381884,
+   0.27059805007309845,
+   -0.6532814824381883
+  ],
+  [
+   2.4014459009248923,
+   0.0012241095893719782,
+   2.4111467301967737,
+   0.7080013829221146,
+   -0.009103785726259783,
+   -0.7061345992619086,
+   -0.0050090509128627525
+  ],
+  [
+   -2.413164441208921,
+   2.396463077078494,
+   -0.014614290642979236,
+   0.4993497586772005,
+   0.5074039725875755,
+   0.5014292640135322,
+   -0.49169067542736267
+  ]
+ ],
+ "s": 2.99871,
+ "s_plus": "2.99871+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "ktoinkto_n16_submission_342_94a9fb61459c",
+ "title": "16 triakis octahedra in a triakis octahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.5198420997897464,
+ "density": 0.5933539898707931,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "df0aa8f3f5aa0117690626a3d9422be2b786516a9a4b0ed5f8c55b10c03635c9",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.9992271640731,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "ktoinkto_n16"
+}

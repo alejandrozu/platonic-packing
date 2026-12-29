@@ -1,0 +1,167 @@
+{
+ "problem": "min/rhombic_dodecahedron_in_rhombic_dodecahedron",
+ "piece": "rhombic_dodecahedron",
+ "container": "rhombic_dodecahedron",
+ "n": 13,
+ "s_full": 2.8807915227746,
+ "pieces": [
+  [
+   -0.8025505778225758,
+   0.9697424895253957,
+   -0.7552067206470835,
+   0.8886712294670805,
+   -0.11773913042261412,
+   -0.4431189518262933,
+   -0.00682184851497784
+  ],
+  [
+   -1.80893897149712e-16,
+   -6.693510030730821e-17,
+   -1.9948805182067548,
+   0.4999999999999999,
+   0.4999999999999999,
+   0.5,
+   0.5000000000000003
+  ],
+  [
+   -0.002240478170975283,
+   -1.971399323992328,
+   -9.47781564306261e-05,
+   0.007124767042573306,
+   0.006454302536072098,
+   0.7073066440663327,
+   -0.7068414892555361
+  ],
+  [
+   -2.30333516215051e-16,
+   1.6816661634773133e-15,
+   1.994880518206752,
+   0.5000000000000002,
+   -0.49999999999999994,
+   0.5000000000000001,
+   -0.49999999999999994
+  ],
+  [
+   0.7768831099322049,
+   0.9817065236821977,
+   -0.8070497109475736,
+   0.33189644232996773,
+   0.6874362864526902,
+   0.5462309942733599,
+   0.3448301096655889
+  ],
+  [
+   -1.9948805182067546,
+   -2.1265187228936e-16,
+   -1.0677590309875119e-15,
+   8.093426697579857e-17,
+   -0.7071067811865475,
+   -1.5883978251176512e-16,
+   0.7071067811865476
+  ],
+  [
+   1.994880518206754,
+   4.534819424857339e-16,
+   -6.891556323555737e-16,
+   0.7071067811865475,
+   -2.795353990042399e-17,
+   -9.425130732402433e-17,
+   -0.7071067811865476
+  ],
+  [
+   0.8785691925872031,
+   -0.8469714855651698,
+   -0.8798735436277156,
+   0.014068996405209377,
+   -0.7849128970339759,
+   -0.5836074408278975,
+   -0.2076443170910143
+  ],
+  [
+   0.8798735436277308,
+   -0.8469714855651863,
+   0.878569192587215,
+   0.01406899640520666,
+   0.20764431709097894,
+   -0.5836074408279217,
+   -0.7849128970339672
+  ],
+  [
+   -0.9005949102960678,
+   0.9372875205833755,
+   0.8335555198829839,
+   0.22797198011814188,
+   -0.8284630795431895,
+   -0.452745704259268,
+   0.23811557989683857
+  ],
+  [
+   -0.8785691925872647,
+   -0.8469714855652479,
+   0.8798735436277925,
+   0.20764431709084544,
+   0.583607440828014,
+   0.7849128970339341,
+   -0.014068996405198316
+  ],
+  [
+   0.8135878491384548,
+   1.0021624422416557,
+   0.8094602860017379,
+   0.7359449552355004,
+   -0.10727954346407602,
+   0.21825836072194485,
+   -0.6318539470419775
+  ],
+  [
+   -0.8798735436278368,
+   -0.8469714855652906,
+   -0.8785691925872984,
+   0.5649655148960574,
+   0.2658460742707385,
+   -0.5594994836501824,
+   0.5450689493708564
+  ]
+ ],
+ "s": 2.88079,
+ "s_plus": "2.88079+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "rdoinrdo_n13_submission_342_ce185fee30b5",
+ "title": "13 rhombic dodecahedra in a rhombic dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5437607565618724,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "819d07dd684cfdbdc3577f439201c1afc91cf353a64b66f1f8d89431775ef4f0",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.8933651004067,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/218)",
+  "date": "2026-12-16"
+ },
+ "case_id": "rdoinrdo_n13"
+}

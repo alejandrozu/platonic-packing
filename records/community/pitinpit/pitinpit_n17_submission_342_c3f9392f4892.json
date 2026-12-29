@@ -1,0 +1,203 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 17,
+ "s_full": 3.2013401980928,
+ "pieces": [
+  [
+   -2.1028026228627446,
+   -0.2619136054997703,
+   1.6795316500165853,
+   0.5484453177400224,
+   0.7850778025012805,
+   0.17439978260682698,
+   0.22900937381578543
+  ],
+  [
+   -0.38289795451041697,
+   -2.192707039421141,
+   -1.6641874988097056,
+   0.302245228834637,
+   -0.26045118182775767,
+   -0.912147772489168,
+   0.0938053552536914
+  ],
+  [
+   1.6641870601748134,
+   -0.38289757242993094,
+   2.192706994885832,
+   0.3978868887878434,
+   -0.7113162972098388,
+   0.02955313016444708,
+   0.5786551317943166
+  ],
+  [
+   -2.192707077758277,
+   1.6641873913485838,
+   0.38289803887186324,
+   0.46081915658044026,
+   0.14738929748037835,
+   0.8291525779559084,
+   0.28005017833560386
+  ],
+  [
+   1.7454304655012303,
+   -1.0177248305526891,
+   -1.7281259205024486,
+   0.5188929606544677,
+   0.16024492113149327,
+   -0.48860737559982304,
+   -0.6828868816606862
+  ],
+  [
+   1.728125861144042,
+   1.7454304526801288,
+   1.0177249179528736,
+   0.7124102971997524,
+   0.36956366463425155,
+   0.5961842474652893,
+   -0.021415165189876822
+  ],
+  [
+   -1.0177249396615438,
+   1.7281258892589861,
+   -1.74543044479573,
+   0.4064231811506349,
+   0.7650711295665132,
+   -0.4367087032661434,
+   0.2424291092645875
+  ],
+  [
+   -0.030345701914351444,
+   -0.08118889817938407,
+   -2.915301153782139,
+   0.9176687803746875,
+   0.2977288192100673,
+   0.1934440040776492,
+   -0.1783843519589636
+  ],
+  [
+   2.9153011726165494,
+   -0.030345602209781893,
+   0.08118884457064716,
+   0.4217846173146555,
+   0.30244009248251236,
+   -0.317499816058202,
+   -0.793613000056644
+  ],
+  [
+   -0.0811887348762815,
+   2.915301190279493,
+   0.030345585558048605,
+   0.859415916401395,
+   0.262922392863185,
+   -0.010648765820618312,
+   0.438363663815268
+  ],
+  [
+   1.4846124142238908,
+   -2.0663008557929574,
+   0.41765695949356146,
+   0.0231794073699269,
+   -0.042633576969221106,
+   -0.7239379663260849,
+   -0.6881561698484152
+  ],
+  [
+   -0.4176570763368904,
+   1.4846123794100898,
+   2.066300848221784,
+   0.5282917897028306,
+   0.5167464021026793,
+   0.4564533571235086,
+   0.495511123605914
+  ],
+  [
+   1.4624459300902417,
+   1.4995319927915094,
+   -1.501176765448534,
+   0.1925541199589345,
+   -0.7086776295161346,
+   0.6195237089669962,
+   -0.27728920342849495
+  ],
+  [
+   -0.261913395671173,
+   -1.6795316959959554,
+   2.1028030177794146,
+   0.03861469614669947,
+   0.9429431190278007,
+   -0.1673249282114076,
+   0.2852534801166646
+  ],
+  [
+   -2.066300899877783,
+   -0.41765702166864205,
+   -1.4846123065093142,
+   0.05079731089277689,
+   -0.7157741409807444,
+   0.015015570426097916,
+   -0.6963200018340123
+  ],
+  [
+   -0.07067643165220357,
+   -0.0556373523970394,
+   0.11318255873519883,
+   0.7805368904953048,
+   -0.5475239503245003,
+   -0.19729092848338994,
+   0.22815778736465853
+  ],
+  [
+   -1.6795315551845114,
+   -2.102802668423607,
+   0.261913591326965,
+   0.1673243189218391,
+   0.038614736216246594,
+   -0.9429432388910988,
+   0.2852534358668741
+  ]
+ ],
+ "s": 3.20134,
+ "s_plus": "3.20134+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pitinpit_n17_submission_342_c3f9392f4892",
+ "title": "17 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.571281590658235,
+ "density": 0.5181475363636285,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "ac9d7408508709e0b9a386f68e583e2aad91d96c9e5b1222f46905855cbb02a7",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 3.2107061501211,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/227)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pitinpit_n17"
+}

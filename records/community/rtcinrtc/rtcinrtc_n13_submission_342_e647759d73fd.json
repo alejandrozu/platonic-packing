@@ -1,0 +1,167 @@
+{
+ "problem": "min/rhombic_triacontahedron_in_rhombic_triacontahedron",
+ "piece": "rhombic_triacontahedron",
+ "container": "rhombic_triacontahedron",
+ "n": 13,
+ "s_full": 2.8475477854236,
+ "pieces": [
+  [
+   -1.5513588693012361,
+   -0.104372469112084,
+   -2.5699413839589456,
+   0.5492664886981844,
+   0.2866612791656653,
+   0.7301346675046547,
+   0.2881579475359636
+  ],
+  [
+   1.5361683974935894,
+   0.07406259294578761,
+   -2.6156953862039196,
+   0.8281134642897785,
+   0.34199326993756224,
+   -0.2711325944841127,
+   0.35178943956251635
+  ],
+  [
+   1.648799560753474,
+   0.09240825549244237,
+   2.5437395652139276,
+   0.6581758363065047,
+   -0.3391657741329191,
+   0.6360904296335902,
+   0.2171637895405345
+  ],
+  [
+   2.5985211254436136,
+   1.4927481238124594,
+   0.0010452590438075858,
+   0.6030449890984028,
+   -0.18255275508696697,
+   -0.08642125478276674,
+   -0.7717140658658732
+  ],
+  [
+   0.10503638046080986,
+   2.581647629964021,
+   -1.6039664533829379,
+   0.14686542539107128,
+   -0.07053332799383562,
+   -0.42383506402455057,
+   0.8909654510530243
+  ],
+  [
+   2.598090864139453,
+   -1.5054538797038945,
+   -0.02699239814543358,
+   0.3922353594448124,
+   0.905279356565502,
+   -0.14479366438939362,
+   -0.07520308590903227
+  ],
+  [
+   -0.09312150490332113,
+   -2.5618627908595824,
+   1.6304464799715563,
+   0.4136267175460231,
+   -0.8954710990672194,
+   0.15307407525938743,
+   -0.060106378621008726
+  ],
+  [
+   -1.5150560285772154,
+   -0.04273115812741631,
+   2.6446860778591765,
+   0.6158445451053214,
+   0.5053812972843189,
+   -0.10986833640744098,
+   -0.594351906932501
+  ],
+  [
+   -2.589576021743766,
+   1.5274835024151754,
+   -0.038875010689651865,
+   0.008541275057117943,
+   -0.927141335788423,
+   -0.3111736085425872,
+   -0.20858325781194054
+  ],
+  [
+   -0.09334043713440181,
+   2.564773477063423,
+   1.5418139427736228,
+   0.12508718291905233,
+   0.2073514408373189,
+   0.9525982033579493,
+   -0.18416090684852343
+  ],
+  [
+   -2.6294619407209083,
+   -1.4742825465311158,
+   -0.001685398521321435,
+   0.28837543608581345,
+   0.5216083823388185,
+   0.7629682142351368,
+   -0.2502874495515992
+  ],
+  [
+   -0.015898003900024937,
+   0.0016510834092566323,
+   -0.012582185077312404,
+   0.12622254883440298,
+   0.6203035757675832,
+   -0.34395793638350763,
+   -0.693530302189094
+  ],
+  [
+   0.04264850039596994,
+   -2.588752977038321,
+   -1.5309508417040196,
+   0.5907446460878235,
+   -0.20771981815939863,
+   -0.5672890703887862,
+   0.5348423607754207
+  ]
+ ],
+ "s": 2.84754,
+ "s_plus": "2.84754+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "rtcinrtc_n13_submission_342_e647759d73fd",
+ "title": "13 rhombic triacontahedra in a rhombic triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5630283844173455,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "1831fd5ee27ac4a0ca4c995d5518ba2c8d6c3512477e4fc35fc77244c2c058c1",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.8506162762301,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/227)",
+  "date": "2026-12-16"
+ },
+ "case_id": "rtcinrtc_n13"
+}

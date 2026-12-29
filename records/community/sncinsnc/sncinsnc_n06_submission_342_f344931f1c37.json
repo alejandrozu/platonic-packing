@@ -1,0 +1,104 @@
+{
+ "problem": "min/snub_cube_in_snub_cube",
+ "piece": "snub_cube",
+ "container": "snub_cube",
+ "n": 6,
+ "s_full": 2.3623072608155,
+ "pieces": [
+  [
+   -0.810730197072202,
+   -0.475092627560783,
+   -1.3824175198066766,
+   0.38501950198716617,
+   -0.514475563682,
+   0.27971471127246583,
+   -0.7133264033816527
+  ],
+  [
+   0.6846618573583618,
+   1.4323752060605675,
+   -0.6667818616010333,
+   0.2781891737974249,
+   0.24961427327048685,
+   -0.483230507219901,
+   -0.7917018220602692
+  ],
+  [
+   -0.5495014812941446,
+   -1.4484397741203239,
+   0.8424793870222117,
+   0.2421737445718696,
+   0.32791694964673906,
+   0.47815451088307215,
+   0.7779399818087428
+  ],
+  [
+   -1.4193286912678675,
+   0.8181559301001274,
+   0.5401205033299233,
+   0.29903489560662583,
+   -0.7695117784223608,
+   -0.31589219182942224,
+   -0.4675915709462623
+  ],
+  [
+   0.846301195914564,
+   0.46012465898332605,
+   1.5565905795156005,
+   0.5,
+   -0.4999999999999999,
+   0.5000000000000002,
+   0.5
+  ],
+  [
+   1.4264003554727123,
+   -0.8874067362498829,
+   -0.54055484327487,
+   0.5669138232175117,
+   0.4775765994089815,
+   -0.468460330726898,
+   -0.48070180702500226
+  ]
+ ],
+ "s": 2.3623,
+ "s_plus": "2.36230+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "sncinsnc_n06_submission_342_f344931f1c37",
+ "title": "6 snub cubes in a snub cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.8171205928321397,
+ "density": 0.4551369511533277,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "bfca104f664af852cb6ab09a1388ddc81c5b3719fed011e5c6a2afbb57aaf529",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.3706340447055,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "sncinsnc_n06"
+}

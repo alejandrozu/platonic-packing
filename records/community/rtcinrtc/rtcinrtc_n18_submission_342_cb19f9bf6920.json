@@ -1,0 +1,212 @@
+{
+ "problem": "min/rhombic_triacontahedron_in_rhombic_triacontahedron",
+ "piece": "rhombic_triacontahedron",
+ "container": "rhombic_triacontahedron",
+ "n": 18,
+ "s_full": 3.2415820280089,
+ "pieces": [
+  [
+   0.23947860259195652,
+   0.11740941949451666,
+   0.07368372909630942,
+   0.4289670276407062,
+   -0.21244080336121487,
+   0.8416581892057906,
+   0.24993536525903853
+  ],
+  [
+   -1.0705247499641874,
+   2.4774349493513395,
+   2.113103382611955,
+   0.863734829984771,
+   -0.30754825720722734,
+   -0.03916688465814502,
+   0.3972935540707295
+  ],
+  [
+   1.906426954369914,
+   -1.1831080851439453,
+   -2.592725370850988,
+   0.03522278639909885,
+   0.9942071922882677,
+   0.08708895224402317,
+   -0.052220001126016796
+  ],
+  [
+   -0.5786590917922207,
+   3.2806123373023945,
+   -0.7731476207746245,
+   0.49690983152493307,
+   -0.8383199394696331,
+   -0.055503327232361545,
+   0.21730089527572316
+  ],
+  [
+   2.711758738649354,
+   0.07655501134119172,
+   2.0968377582565303,
+   0.8658129924711846,
+   0.22078158598494554,
+   0.006887451890073785,
+   0.4489720663521581
+  ],
+  [
+   3.2081778835794603,
+   -2.0094013572872176,
+   0.008079777351255058,
+   0.5788756312397515,
+   0.7779482920831473,
+   0.062151311824047706,
+   0.23629784772664247
+  ],
+  [
+   -1.8685322290965685,
+   1.2109156125826226,
+   -2.5929570484654243,
+   0.4474238492248545,
+   -0.46654639881430476,
+   -0.5784917539656109,
+   0.49748733400159006
+  ],
+  [
+   -3.2190418440679323,
+   -0.8486478885844716,
+   -0.8282123193894134,
+   0.543158819743383,
+   0.2925645142127692,
+   -0.363499895053553,
+   -0.698034617948478
+  ],
+  [
+   0.6113556837796922,
+   -3.2775311568977026,
+   -0.8108438102446175,
+   0.02925832740774632,
+   -0.7521952093936095,
+   -0.30903786362787594,
+   0.5812417019510243
+  ],
+  [
+   -3.1397391330488027,
+   2.058079248290335,
+   0.03471875934894621,
+   0.7742319685817786,
+   0.0384411444694065,
+   -0.587549477856404,
+   0.23210503723214046
+  ],
+  [
+   -2.705801264626365,
+   -0.07967421445879284,
+   2.10561647680139,
+   0.7408095800897487,
+   0.3704527921940754,
+   0.04473118285255687,
+   -0.5585382852441493
+  ],
+  [
+   1.0490986990618547,
+   1.6491475543234755,
+   -2.635110571984511,
+   0.8049202165048079,
+   0.4974680520318931,
+   -0.30745216447291146,
+   0.10050944647329814
+  ],
+  [
+   1.1153074862219945,
+   -2.499802099920268,
+   2.0634379842310517,
+   0.562293311626032,
+   -0.5204711816554135,
+   -0.3940226209441241,
+   0.5076240291309808
+  ],
+  [
+   -1.0154742028516779,
+   -1.627078824779351,
+   -2.6615932110488716,
+   0.8051323721009291,
+   0.07918560843113187,
+   -0.4673529604003552,
+   0.35647259812999155
+  ],
+  [
+   1.679567699308969,
+   2.626895264444153,
+   1.0213858233824933,
+   0.5313445763959863,
+   0.8039698154369204,
+   -0.09022767343669102,
+   -0.2513253746582227
+  ],
+  [
+   0.009489180988087154,
+   -0.03442976674498069,
+   3.280612337512285,
+   0.06140590310406287,
+   -0.8408436527590548,
+   -0.20732089044476323,
+   0.4962149887538417
+  ],
+  [
+   3.2208233040333116,
+   0.8708023538692993,
+   -0.7868616822782363,
+   0.5408194566475281,
+   -0.03122216531892892,
+   0.2158274908086082,
+   -0.812377982170572
+  ],
+  [
+   -1.6474472195093295,
+   -2.6438206100328165,
+   1.02904671895321,
+   0.4956484103118375,
+   -0.3891447308177312,
+   0.5363291959516585,
+   0.5614713041661091
+  ]
+ ],
+ "s": 3.24158,
+ "s_plus": "3.24158+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "rtcinrtc_n18_submission_342_cb19f9bf6920",
+ "title": "18 rhombic triacontahedra in a rhombic triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.6207413942088964,
+ "density": 0.5284470252424565,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "076a657233bb3ff1a08a8cbced9c799fee79a0df33ddbcfe8d393a66169a01c3",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 3.2626561269165,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+  "date": "2026-12-16"
+ },
+ "case_id": "rtcinrtc_n18"
+}

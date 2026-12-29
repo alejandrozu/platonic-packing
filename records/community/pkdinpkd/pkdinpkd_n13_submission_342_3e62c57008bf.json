@@ -1,0 +1,167 @@
+{
+ "problem": "min/pentakis_dodecahedron_in_pentakis_dodecahedron",
+ "piece": "pentakis_dodecahedron",
+ "container": "pentakis_dodecahedron",
+ "n": 13,
+ "s_full": 2.9508692954889,
+ "pieces": [
+  [
+   0.006534649466998571,
+   -0.00260630481547513,
+   0.008436811295737085,
+   0.9826734670515095,
+   0.07497611817797871,
+   0.03630598710579359,
+   0.16556966556770517
+  ],
+  [
+   -4.044115400195982,
+   -0.038776208798366484,
+   2.518520491289551,
+   0.9236642120212865,
+   0.38268779169004663,
+   -0.018924890626092022,
+   -0.006027108534110071
+  ],
+  [
+   4.204521084876846,
+   0.008910615833358917,
+   -2.550050203201266,
+   0.4925353259015808,
+   0.5068033290832311,
+   -0.5146237759889967,
+   0.48551179960532875
+  ],
+  [
+   -2.4469985592994328,
+   -4.129164503307035,
+   0.2154475683600299,
+   0.19176401183153868,
+   0.7465900276365631,
+   -0.3447937090911126,
+   -0.5356745211143634
+  ],
+  [
+   2.594975872192723,
+   4.199269174082552,
+   -0.0006783248606554585,
+   0.49958681820807116,
+   0.5001035426945065,
+   -0.5001056462379326,
+   -0.5002037587404552
+  ],
+  [
+   0.21336370551266567,
+   2.681834191225857,
+   -3.9615224412497416,
+   0.6016568761386177,
+   0.638685151356493,
+   0.2629729532960388,
+   0.40116767899048544
+  ],
+  [
+   -2.5958012624783047,
+   4.200094669632321,
+   -2.376515355742397e-10,
+   0.8090169943749475,
+   -1.7153889107776455e-16,
+   0.30901699437494756,
+   0.49999999999999994
+  ],
+  [
+   -3.9872007018826294,
+   0.15754830459022415,
+   -2.657378330760851,
+   0.5978255095682009,
+   -0.2084847913668394,
+   -0.28058629153529646,
+   0.7213945417597197
+  ],
+  [
+   0.1296642409080714,
+   2.71804641260571,
+   3.9473119320302312,
+   0.9016891068225431,
+   0.40153495578492365,
+   -0.15952478158618316,
+   0.01668166599128103
+  ],
+  [
+   -1.3504035283253853e-09,
+   -2.595801260040389,
+   4.200094668307147,
+   0.8090169943749485,
+   0.49999999999999895,
+   -1.3551572395143386e-15,
+   -0.30901699437494673
+  ],
+  [
+   2.510344963085549,
+   -4.1133783283165,
+   -0.18647413460839424,
+   0.9114197462723074,
+   -0.24383835929337527,
+   -0.1775639250750782,
+   0.27987131534683896
+  ],
+  [
+   3.987925179992219,
+   -0.13177186513265063,
+   2.681245487304644,
+   0.29950378542577416,
+   -0.7223339264073384,
+   0.5887065031366076,
+   -0.20483123404709927
+  ],
+  [
+   -1.3503967242764815e-09,
+   -2.595801260040391,
+   -4.200094668782454,
+   0.3090169943749471,
+   -0.8090169943749471,
+   -4.1169333858663507e-16,
+   0.5000000000000004
+  ]
+ ],
+ "s": 2.95086,
+ "s_plus": "2.95086+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "Own search from scratch: symmetric, random and corner-to-corner built starts, patches of the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out; then pieces are taken out and put back again and again, with a soft overlap penalty (L-BFGS). Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start.",
+ "date": "2026-12-29",
+ "record_id": "pkdinpkd_n13_submission_342_3e62c57008bf",
+ "title": "13 pentakis dodecahedra in a pentakis dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5059334942210499,
+ "found_by": "FlinnMen",
+ "credit": "FlinnMen (own search, built with Claude AI); symmetric starts follow konoha-ily2 (#164)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/342",
+  "submitted_by": "Flinnmen",
+  "credit": "FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "1d54f319a879ae073364885bda8f04590671d3321074441f44d05ca6ccd93fb9",
+  "method": "1,290 packings, each more than 0.01 % smaller than the table of 29 December 2026, about 10:00 UTC (commit ff36459b2). Built with Claude AI. Every record in the ZIP has its own method and credit.\n\nMethod: our own search from scratch. Starts are symmetric patterns (some with a few pieces too many or too few), random piles, packings built corner to corner, patches cut from the 600-cell (tetrahedra only), and our own packings of neighbouring n with a piece added or left out. Then pieces are taken out and put back again and again, with a soft overlap penalty minimised by L-BFGS. Final tightening with src/fastslp.py and clearance with src/claim.py from this repository. No packing from the table was used as a start; its s values were used as targets.\n\nSources and credit:\n\nSearching for symmetric packings on this table was done earlier by konoha-ily2 (issue #164).\nPenalty search with the container size as a variable, soft pieces hardened step by step, and one piece more or less are known methods, used here before by others, joegun and Yohei Nakajima among them.\nMany records are a larger packing of ours with pieces left out. This is marked in the record.\nWe did not compare our arrangements with the earlier ones, so some may be the same arrangement, relaxed further.\n\nSHA-256 of the ZIP: 9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b",
+  "archive": "https://github.com/user-attachments/files/36963078/flinnmen-packings-part2.zip",
+  "archive_sha256": "9a1d5fb8024516f474129617ac3e6a741f8a8672bb87e760b912ea8cee45db1b"
+ },
+ "previous_record": {
+  "s_full": 2.9558476996054,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pkdinpkd_n13"
+}
