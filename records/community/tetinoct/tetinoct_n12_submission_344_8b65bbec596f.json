@@ -1,0 +1,158 @@
+{
+ "problem": "min/tetrahedron_in_octahedron",
+ "piece": "tetrahedron",
+ "container": "octahedron",
+ "n": 12,
+ "s_full": 1.8725500721943,
+ "pieces": [
+  [
+   -0.4419311923029907,
+   -0.09507832841119598,
+   -0.3018163789533628,
+   0.33905686757883097,
+   0.15773321970148702,
+   -0.8622469468793629,
+   -0.3416004604028672
+  ],
+  [
+   -0.05303131430904809,
+   -0.4735076587513785,
+   -0.20189469324775075,
+   0.22903059088428102,
+   0.9051264645774775,
+   0.10293666682713695,
+   0.34306721525554235
+  ],
+  [
+   0.05863816641436104,
+   0.10545375742235501,
+   0.7237251800503156,
+   0.07667028233771556,
+   0.3796909705353812,
+   -0.8389469868816448,
+   0.38226219784640575
+  ],
+  [
+   0.302909152375738,
+   -0.2558341152346834,
+   0.33620070484044,
+   0.4366011292119871,
+   -0.3631765773231972,
+   0.6839640021414012,
+   0.45790334288946055
+  ],
+  [
+   -0.530798588133603,
+   -0.06508341171892627,
+   0.21149878189182295,
+   0.30085839023375294,
+   0.16174815506810197,
+   0.3770681452497555,
+   -0.8608956831091265
+  ],
+  [
+   0.09679959868203036,
+   0.10935320059552023,
+   -0.7293895701173324,
+   0.2918914337590908,
+   0.864332751384483,
+   0.2738238057474523,
+   0.3045468916081291
+  ],
+  [
+   -0.06591261307175444,
+   -0.4289620735483746,
+   0.22647042422884342,
+   0.04572057136440624,
+   0.671218821596281,
+   -0.5327025523654684,
+   -0.513422743547973
+  ],
+  [
+   0.5245570413354347,
+   -0.18727502076802238,
+   -0.0058735040202193885,
+   0.44524133967826013,
+   -0.32278333004292503,
+   0.19212843014824918,
+   0.812808549177897
+  ],
+  [
+   0.31493972784728985,
+   -0.31212503762137345,
+   -0.3331956748164392,
+   0.6204756496716037,
+   0.7669883139625394,
+   -0.1634860735389471,
+   0.0033463664354962458
+  ],
+  [
+   0.0778630554867107,
+   0.7221089869501702,
+   0.08095085168732175,
+   0.4321808095853332,
+   -0.7686455257162595,
+   0.007348858621418726,
+   -0.47153981581569876
+  ],
+  [
+   0.16394179866514935,
+   0.16072093995213868,
+   -0.3293857418688147,
+   0.700851420603887,
+   -0.20603684793124385,
+   0.46229438768270137,
+   -0.5026330695936623
+  ],
+  [
+   -0.40520943754441463,
+   0.41510642865112657,
+   -0.05739483946799794,
+   0.3825327801397945,
+   -0.05055132804530782,
+   -0.37593998419182767,
+   0.8424858239977832
+  ]
+ ],
+ "s": 1.87255,
+ "s_plus": "1.87255+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "tetinoct_n12_submission_344_8b65bbec596f",
+ "title": "12 tetrahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/344",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.4422495703074083,
+ "density": 0.4568997662736497,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/344",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "9f09bb8c77d83ba4fb9648036bbdb310e5db8a9cfe2e89c4d2a603500649d5ec",
+  "method": "85 native records for tetinoct (unit tetrahedra in an octahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #273, #277, #304. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 85 discovered / 85 certified / 85 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and octahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12-13, 24-26, 29-36, 38-98 grew out of packings by FlinnMen (#342); n = 14-16, 18 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 12 | 1.8825284753 | 1.8725500722 | 0.53% |\n| 13 | 1.9046751468 | 1.9007190766 | 0.208% |\n| 14 | 1.9247243796 | 1.9193558684 | 0.279% |\n| 15 | 1.9308395357 | 1.9289205990 | 0.0994% |\n| 16 | 1.9457816524 | 1.9429911332 | 0.143% |\n| 17 | 1.9570642019 | 1.9559897916 | 0.0",
+  "archive": "https://github.com/user-attachments/files/36980916/tetinoct-batch.zip",
+  "archive_sha256": "25f9bee5fe01cf7d04c06d2b6b771d500f30ece96b6a748034afd78b3b223b78"
+ },
+ "previous_record": {
+  "s_full": 1.8769322627217,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "tetinoct_n12"
+}
