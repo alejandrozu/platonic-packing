@@ -1,0 +1,149 @@
+{
+ "problem": "min/tetrahedron_in_icosahedron",
+ "piece": "tetrahedron",
+ "container": "icosahedron",
+ "n": 11,
+ "s_full": 1.0458881773512,
+ "pieces": [
+  [
+   -0.5313480537701949,
+   -0.18446841458662538,
+   -0.03113431753157681,
+   0.10332692222191074,
+   -0.22713162167451084,
+   -0.8991940342133984,
+   0.3594229575509722
+  ],
+  [
+   0.3334098057960261,
+   -0.34694864503201706,
+   0.33305084160529247,
+   0.1078827883789734,
+   0.9824909058520781,
+   -0.10887455332609394,
+   -0.10592098719132242
+  ],
+  [
+   -0.24077096531658868,
+   0.14855124864500568,
+   -0.39907077876760666,
+   0.87069655357311,
+   -0.022995922314449364,
+   -0.44585529350829217,
+   -0.20632924272494865
+  ],
+  [
+   0.20995345540458354,
+   0.011132723075426773,
+   0.5461258069191064,
+   0.7076833441965055,
+   -0.5459894931273204,
+   0.0679630313606624,
+   -0.443238969529634
+  ],
+  [
+   0.3380963185308633,
+   0.3560629819008982,
+   0.3172614005518434,
+   0.772085406173357,
+   -0.6165084496069017,
+   -0.00404847825099319,
+   0.1542240803547493
+  ],
+  [
+   -0.3570755765903525,
+   -0.31340269561300926,
+   0.32693670330407865,
+   0.6249874071514258,
+   -0.7652256608703857,
+   -0.15427274577824032,
+   0.004510959727373416
+  ],
+  [
+   0.29748770523213536,
+   0.32900346928010227,
+   -0.3472542054785912,
+   0.4550790408575096,
+   -0.6680618425004065,
+   0.39539169279796155,
+   0.43619015398508654
+  ],
+  [
+   -0.20488895053805417,
+   0.05827385145183227,
+   0.4966315621143125,
+   0.019339840793717325,
+   0.4559940358129405,
+   0.6777475759574638,
+   0.576501199604027
+  ],
+  [
+   0.48621947214248973,
+   -0.23214525118196686,
+   -0.041429803963296805,
+   0.3904983197240686,
+   0.4009690182363984,
+   0.811249638550237,
+   -0.16914175315198723
+  ],
+  [
+   -0.02240757662585429,
+   -0.5511698350328644,
+   0.19353363025891276,
+   0.8144655099181795,
+   -0.43209493168005075,
+   0.18223331606667992,
+   0.3416590723008446
+  ],
+  [
+   0.539881402470625,
+   0.20042143488727016,
+   -0.0311511587784602,
+   0.4509354186955505,
+   0.6948222237074633,
+   0.07237745645471173,
+   0.5555545242415282
+  ]
+ ],
+ "s": 1.04588,
+ "s_plus": "1.04588+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "tetinico_n11_submission_345_bbccd8ae2489",
+ "title": "11 tetrahedra in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/345",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 0.8407059752930514,
+ "density": 0.5193697380346692,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/345",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "111823cd09230bd35f99f54f6eb62dca517d1ece54334f84d34f99c0afd62d2d",
+  "method": "69 native records for tetinico (unit tetrahedra in an icosahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #264, #306. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 69 discovered / 69 certified / 69 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and icosahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 31-32, 34-36, 38-41, 43, 45-60, 62-90, 93-100 grew out of packings by FlinnMen (#341).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 10 | 1.0382875731 | 1.0382854261 | 0.000207% |\n| 11 | 1.0464107512 | 1.0458881774 | 0.0499% |\n| 12 | 1.0517490169 | 1.0517363605 | 0.0012% |\n| 13 | 1.0560212894 | 1.0559872201 | 0.00323% |\n| 26 | 1.3423040219 | 1.3421992950 | 0.0078% |\n| 31 | 1.4647828316 | 1.4408350395 | 1.64% |\n| 32 | 1.4893066073 | 1",
+  "archive": "https://github.com/user-attachments/files/36980995/tetinico-batch.zip",
+  "archive_sha256": "e87e2c60bd664446f6729817731c2f2121bca1680f17fb3d35d87e77f73a99f8"
+ },
+ "previous_record": {
+  "s_full": 1.0464107511524,
+  "found_by": "joegun",
+  "date": "2026-12-24"
+ },
+ "case_id": "tetinico_n11"
+}
