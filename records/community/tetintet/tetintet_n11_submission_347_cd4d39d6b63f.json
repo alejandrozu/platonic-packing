@@ -1,0 +1,149 @@
+{
+ "problem": "min/tetrahedron_in_tetrahedron",
+ "piece": "tetrahedron",
+ "container": "tetrahedron",
+ "n": 11,
+ "s_full": 2.7967235230779,
+ "pieces": [
+  [
+   0.3881524244289809,
+   -0.19021443690310583,
+   -0.20508903548771676,
+   0.5821799597732419,
+   -0.6583583535121278,
+   0.13806968790302523,
+   0.45669194659155965
+  ],
+  [
+   0.6352375203377916,
+   -0.6352375203377917,
+   -0.6352375203377919,
+   6.3428074182667376e-15,
+   -4.8717568155167643e-17,
+   1.0,
+   -1.7008358593579681e-16
+  ],
+  [
+   -0.14173170631985563,
+   -0.3510389325805434,
+   0.09899115459557499,
+   0.5120624451766621,
+   -0.6924433427397393,
+   -0.4684168138739392,
+   -0.19723072229067487
+  ],
+  [
+   0.08626549084247634,
+   0.30306269328310365,
+   -0.24130053071024618,
+   0.9075015873914211,
+   0.24408630386980618,
+   0.24467484600513656,
+   -0.23874037127723147
+  ],
+  [
+   0.6352375203377912,
+   0.6352375203377888,
+   0.6352375203377911,
+   1.0,
+   1.746959694080508e-16,
+   -1.172490734492993e-16,
+   3.0103077230784094e-17
+  ],
+  [
+   0.3790332060262716,
+   0.394901089442323,
+   0.39490108944232233,
+   0.39927198415686405,
+   -0.8249053537778136,
+   0.02636138546409071,
+   -0.39927198415685883
+  ],
+  [
+   -0.09417548955832633,
+   -0.23070552359143007,
+   -0.31035650718802366,
+   0.5759096473368176,
+   0.07059910986086146,
+   -0.5759096473368182,
+   0.575909647336818
+  ],
+  [
+   -0.6352375203377731,
+   -0.635237520337784,
+   0.6352375203377851,
+   0.4999999999999997,
+   -0.5000000000000002,
+   0.5000000000000001,
+   -0.5000000000000002
+  ],
+  [
+   -0.635237520337792,
+   0.6352375203377888,
+   -0.6352375203377845,
+   1.0,
+   -1.414048051806742e-17,
+   3.277497520288708e-15,
+   -3.038495922992505e-15
+  ],
+  [
+   0.02785456255163902,
+   -0.02685172077822435,
+   0.5247043103466521,
+   0.5231674965131432,
+   0.5722354728204799,
+   0.4902712421920917,
+   -0.3980909987898693
+  ],
+  [
+   -0.4032276563345485,
+   0.267210435408574,
+   -0.10306078759460105,
+   0.15362432450903016,
+   0.927711590638759,
+   0.2479063572456519,
+   -0.23300903319579513
+  ]
+ ],
+ "s": 2.79672,
+ "s_plus": "2.79672+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-29",
+ "record_id": "tetintet_n11_submission_347_cd4d39d6b63f",
+ "title": "11 tetrahedra in a tetrahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/347",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693157,
+ "density": 0.5028565128981162,
+ "found_by": "joegun, konoha-ily2",
+ "credit": "joegun, konoha-ily2 (search started from a packing by konoha-ily2)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/347",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-29",
+  "witness_sha256": "6aab699e219ee8124d6d9c2938b1c07a81d4be55c8258bafd241acb58d4d0d52",
+  "method": "79 native records for tetintet (unit tetrahedra in a tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #307, #338. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 79 discovered / 79 certified / 79 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and tetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 28, 33, 40-41, 44, 48-99 grew out of packings by FlinnMen (#338, #342); n = 17, 21-23, 25, 27, 29-32, 34 grew out of packings by Alejandro Zarzuelo; n = 35-38, 42-43, 47, 100 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 11, 45-46 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 11 | 2.7982693120 | 2.7967235231 | 0.0552% |\n| 17 | 3.0893679551 | 3.0885744874 | 0.0257% |\n| 21 | 3.29827165",
+  "archive": "https://github.com/user-attachments/files/36981121/tetintet-batch.zip",
+  "archive_sha256": "20dd24ea7497c771e5ecbc0299a4c6507a4ace9e7594e9ceb050ea9f49f184c9"
+ },
+ "previous_record": {
+  "s_full": 2.7982693120125,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/108)",
+  "date": "2026-11-11"
+ },
+ "case_id": "tetintet_n11"
+}
