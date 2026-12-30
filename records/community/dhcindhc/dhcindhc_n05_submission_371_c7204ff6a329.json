@@ -1,0 +1,95 @@
+{
+ "problem": "min/deltoidal_hexecontahedron_in_deltoidal_hexecontahedron",
+ "piece": "deltoidal_hexecontahedron",
+ "container": "deltoidal_hexecontahedron",
+ "n": 5,
+ "s_full": 2.3251282051087,
+ "pieces": [
+  [
+   1.4815383200481331,
+   -2.397179357473979,
+   0.9156410374262952,
+   1.0,
+   4.766353695842721e-14,
+   -7.65683939703619e-14,
+   2.957668602551465e-14
+  ],
+  [
+   1.5981195716480445,
+   2.2103617496785774e-12,
+   -2.5858117850153524,
+   1.0,
+   9.700541680056911e-15,
+   -4.7607616793899365e-14,
+   -5.71920563446937e-14
+  ],
+  [
+   1.4815383200483174,
+   2.397179357474098,
+   0.9156410374266568,
+   1.0,
+   2.8533920267427836e-14,
+   -1.4080719269685349e-14,
+   4.0174692803513727e-14
+  ],
+  [
+   -2.3971793574744784,
+   -0.9156410374257161,
+   -1.4815383200479817,
+   1.0,
+   1.0236703985847578e-14,
+   -4.7502264415038726e-14,
+   -1.746325987215526e-14
+  ],
+  [
+   -1.5981195716514707,
+   1.9743840539131425e-12,
+   2.585811785015487,
+   1.0,
+   1.6051587156533477e-14,
+   5.645754193864804e-15,
+   7.28527845664686e-14
+  ]
+ ],
+ "s": 2.32512,
+ "s_plus": "2.32512+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "dhcindhc_n05_submission_371_c7204ff6a329",
+ "title": "5 deltoidal hexecontahedra in a deltoidal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/371",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7099759466766968,
+ "density": 0.39776749569474956,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/371",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "e5501f216011ea5f4847c1e825cb5e8c68baded0702367a99f0b8f7e3c8df84a",
+  "method": "27 native records for dhcindhc (deltoidal hexecontahedra in a deltoidal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 27 discovered / 27 certified / 27 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 59-72, 85, 87-90, 93, 97-98 grew out of packings by FlinnMen (#341); n = 4 grew out of packings by konoha-ily2, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 4 | 2.2041155787 | 2.2008267308 | 0.149% |\n| 5 | 2.3389330668 | 2.3251282051 | 0.59% |\n| 8 | 2.6309152491 | 2.6226610588 | 0.314% |\n| 9 | 2.7041939667 | 2.7005893471 | 0.133% |\n| 10 | 2.7855950601 | 2.7849346220 | 0.0237% |\n| 59 | 4.7536976396 | 4.7307045826 | 0.484% |\n| 60 | 4.7817693422 | 4.7433355533 | 0.804% |\n| 61",
+  "archive": "https://github.com/user-attachments/files/36992381/dhcindhc-batch.zip",
+  "archive_sha256": "de0feae7e15f02fc0701731ba818c071453d1a5443cf213d5623d0ee1deb2a30"
+ },
+ "previous_record": {
+  "s_full": 2.3389330668193,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by PingYou Ltd)",
+  "date": "2026-11-28"
+ },
+ "case_id": "dhcindhc_n05"
+}
