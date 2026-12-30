@@ -1,0 +1,158 @@
+{
+ "problem": "min/prism5_l3_in_cube",
+ "piece": "prism5_l3",
+ "container": "cube",
+ "n": 12,
+ "s_full": 4.5863880427741,
+ "pieces": [
+  [
+   -0.7931938545480683,
+   1.4528945185354396,
+   -0.01579891185478414,
+   0.055801707059709355,
+   -0.7049015317682487,
+   -0.055801707059709105,
+   0.7049015317682475
+  ],
+  [
+   -1.5780932074896104,
+   -0.3301632778796631,
+   -0.7699688725491124,
+   2.39178452261198e-15,
+   -0.33552522056845474,
+   -0.9420312236664398,
+   1.904899120392006e-15
+  ],
+  [
+   -0.7542411756350156,
+   1.6050029611514576,
+   1.4724738666841852,
+   0.6984085683647557,
+   0.11061469185159162,
+   -0.6983936782232993,
+   -0.1106170502183119
+  ],
+  [
+   1.5570265928902658,
+   0.7317242713732997,
+   0.00017841280927040348,
+   0.42691209822583115,
+   -0.4041259657797323,
+   0.5757172477720275,
+   0.5683114593150651
+  ],
+  [
+   1.4425431000107773,
+   -0.7931938495252022,
+   1.484149502241841,
+   0.572083079784319,
+   0.5720830797843198,
+   0.41559710035620817,
+   -0.4155971003562079
+  ],
+  [
+   0.7951691851449655,
+   -1.5975360810247206,
+   -0.7931938488828973,
+   3.101662073790838e-16,
+   -0.4472545343721442,
+   0.8944067203926613,
+   -1.0281099389749279e-16
+  ],
+  [
+   0.006798639920910654,
+   -0.2280065613453339,
+   -0.7548215393121416,
+   0.01350300107163866,
+   0.016530758405991188,
+   0.999567735515462,
+   -0.020217445562524545
+  ],
+  [
+   -0.7763199255054272,
+   0.009808075083841605,
+   1.443223674941086,
+   0.5636324223608089,
+   -0.42698325235464674,
+   -0.5636357886499165,
+   0.42698769587111257
+  ],
+  [
+   -0.7929798305171764,
+   1.403868186054407,
+   -1.5349051656493746,
+   0.05580170705970672,
+   -0.7049015317682481,
+   0.05580170705970888,
+   -0.7049015317682483
+  ],
+  [
+   -0.8127490609650228,
+   -1.6050029523987421,
+   -0.7797739766522966,
+   0.1564344650402306,
+   1.252518503411015e-15,
+   8.141707491722242e-17,
+   0.9876883405951378
+  ],
+  [
+   1.442543107490112,
+   0.7573595658420006,
+   -1.4841325692306033,
+   0.2184512796917945,
+   -0.21845127969178837,
+   0.672516942835656,
+   0.6725169428356585
+  ],
+  [
+   -0.7595923154218251,
+   -1.485667244232871,
+   1.5799887517180595,
+   0.567079062317217,
+   0.42049657167186605,
+   0.5709819524093219,
+   0.4190269446186869
+  ]
+ ],
+ "s": 4.58638,
+ "s_plus": "4.58638+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "pr5l3incub_n12_submission_405_b23a1b8f95a0",
+ "title": "12 prism5 l3s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/405",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.956554548707297,
+ "density": 0.6420059950446343,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/405",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "37f7d7b067a35223cbf6b56473af9b0bcda157796db62c7adee28d3ca7c33715",
+  "method": "23 native records for pr5l3incub (pentagonal prisms of height 3 in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #335, #354. Where an open submission has the same n (#333, #342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 23 discovered / 23 certified / 23 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 45, 59, 63, 66-67, 72-73, 75 grew out of packings by FlinnMen (#333, #342, #354); n = 18, 23 grew out of packings by Alejandro Zarzuelo; n = 76 grew out of packings by Alejandro Zarzuelo, PingYou Ltd (#354).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 12 | 4.5868421953 | 4.5863880428 | 0.0099% |\n| 18 | 5.4404533336 | 5.3812525269 | 1.09% |\n| 19 | 5.5294666835 | 5.3921670882 | 2.48% |\n| 20 | 5.5294667010 | 5.5275303859 | 0.035% |\n| 21 | 5.5498427533 ",
+  "archive": "https://github.com/user-attachments/files/37014582/pr5l3incub-batch.zip",
+  "archive_sha256": "b62874ff438cddf36730386d8c79fa1ac6752df2083995fce0fe5457cc55d338"
+ },
+ "previous_record": {
+  "s_full": 4.5868421952741,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/214)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr5l3incub_n12"
+}
