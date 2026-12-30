@@ -1,0 +1,95 @@
+{
+ "problem": "min/rhombicuboctahedron_in_rhombicuboctahedron",
+ "piece": "rhombicuboctahedron",
+ "container": "rhombicuboctahedron",
+ "n": 5,
+ "s_full": 2.3177562506875,
+ "pieces": [
+  [
+   -1.5906724038290923,
+   -0.35780346669976426,
+   -0.6588780812543925,
+   0.923879532508326,
+   -6.89060121719421e-11,
+   0.3826834323722378,
+   -2.892961626184771e-11
+  ],
+  [
+   1.1436049890026219,
+   0.8572021933031145,
+   -1.0152211185444677,
+   0.8790355098439748,
+   0.11777801417016323,
+   0.3641084299827675,
+   0.2843412791470143
+  ],
+  [
+   -0.5782940300802948,
+   1.5312797013639217,
+   0.5782940323993806,
+   0.9214718951426791,
+   -0.06665536028696384,
+   -0.3816861563144573,
+   -0.027609554235268684
+  ],
+  [
+   0.6588780836436776,
+   -1.590672402683701,
+   -0.6588780813252987,
+   1.0,
+   -2.6315327689385e-13,
+   -1.4655783458045638e-13,
+   -3.847145805595759e-13
+  ],
+  [
+   0.6588780835734668,
+   -0.3578034667007119,
+   1.5906724061477373,
+   0.9238795325083435,
+   -2.8710239297763998e-11,
+   -0.38268343237219554,
+   -6.851044486158431e-11
+  ]
+ ],
+ "s": 2.31775,
+ "s_plus": "2.31775+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "rcoinrco_n05_submission_380_ef1840bda2b3",
+ "title": "5 rhombicuboctahedra in a rhombicuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/380",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7099759466766968,
+ "density": 0.40157504932802024,
+ "found_by": "joegun, konoha-ily2, Michael Sinko (PolyPack)",
+ "credit": "joegun, konoha-ily2, Michael Sinko (PolyPack) (search started from a packing by konoha-ily2, Michael Sinko (PolyPack))",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/380",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Michael Sinko (PolyPack)",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "31c20bff06a7aadacbc3f9bbb142da51c838c31a251c94983c423120a93a92b7",
+  "method": "41 native records for rcoinrco (rhombicuboctahedra in a rhombicuboctahedron), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 41 discovered / 41 certified / 41 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and rhombicuboctahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 9-11, 20, 22-23, 26-27, 29-32, 46-47, 49, 52-53, 55-59, 61-70 grew out of packings by FlinnMen (#342); n = 5 grew out of packings by konoha-ily2, Michael Sinko (PolyPack).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within abou",
+  "archive": "https://github.com/user-attachments/files/36992491/rcoinrco-batch.zip",
+  "archive_sha256": "db84411d94b18905701a64416ae6a98631f37eea6f7f9d6532a0f09ccfdf35ce"
+ },
+ "previous_record": {
+  "s_full": 2.3281646117103,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by PolyPack (Michael Sinko using Opus 5.5))",
+  "date": "2026-11-13"
+ },
+ "case_id": "rcoinrco_n05"
+}

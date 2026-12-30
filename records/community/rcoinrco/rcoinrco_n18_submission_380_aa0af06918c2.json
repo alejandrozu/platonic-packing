@@ -1,0 +1,212 @@
+{
+ "problem": "min/rhombicuboctahedron_in_rhombicuboctahedron",
+ "piece": "rhombicuboctahedron",
+ "container": "rhombicuboctahedron",
+ "n": 18,
+ "s_full": 3.2349446938323,
+ "pieces": [
+  [
+   -1.2672863499134186,
+   0.7141335361319151,
+   2.548002751083207,
+   1.0,
+   1.6655574923900567e-16,
+   -1.4069279727678482e-16,
+   -6.376499810972391e-16
+  ],
+  [
+   -0.07368957311819296,
+   -0.03564181868122654,
+   0.1635251300449397,
+   0.979928025085183,
+   -0.1170887583256695,
+   0.09576620025682471,
+   -0.1298465371689814
+  ],
+  [
+   -1.6259693799393873,
+   -1.6790696999293766,
+   -1.318557480755171,
+   0.9632914475240987,
+   -0.15806737353315375,
+   0.21412613499178818,
+   -0.03513247592663736
+  ],
+  [
+   2.2334158027486413,
+   -1.4976482179098103,
+   1.2016973793918384,
+   1.0,
+   -1.4931362760970431e-16,
+   -9.564715119187141e-17,
+   3.3651901141142586e-16
+  ],
+  [
+   -1.1174723074811983,
+   2.5185477404861647,
+   -1.2967413577012918,
+   1.0,
+   5.953161828258838e-16,
+   -3.8710844559941465e-16,
+   8.125488664888658e-15
+  ],
+  [
+   -2.6301146531856316,
+   0.6410902042972438,
+   -0.5267637431779618,
+   0.9960954505280711,
+   0.020853488557685262,
+   0.08576573640078344,
+   0.001795525517768011
+  ],
+  [
+   -1.1174723074810362,
+   0.5054094725055915,
+   -2.697816793515464,
+   1.0,
+   8.082566483224418e-16,
+   -2.8885760781009655e-16,
+   1.3613638463619682e-15
+  ],
+  [
+   1.0978776781390214,
+   2.697365857169682,
+   -0.06938461575646854,
+   0.9997791461476269,
+   -0.0002302816299973152,
+   -0.021013261186449132,
+   0.00022080082273498398
+  ],
+  [
+   -2.591706986327971,
+   -1.1326208392108512,
+   1.2047462629776464,
+   0.9999618873896033,
+   0.00597818484613482,
+   0.0033661584594419014,
+   -0.005399449175017421
+  ],
+  [
+   0.6607198650217138,
+   -1.130612058786397,
+   -2.684677039401068,
+   1.0,
+   2.493022661880347e-17,
+   9.066209976679398e-17,
+   3.129010846810017e-16
+  ],
+  [
+   1.2076719547923664,
+   1.333600724740337,
+   2.374280245880473,
+   0.9998348185855078,
+   -0.012803529868580242,
+   0.000255742402983514,
+   0.012897277341075118
+  ],
+  [
+   2.6960496807506034,
+   0.8960754890182012,
+   0.43226633853074187,
+   0.9988043117103659,
+   -0.04885485943099003,
+   -8.67036629088331e-05,
+   -0.001772597313378486
+  ],
+  [
+   0.31532151307752854,
+   -1.1174723046718762,
+   2.6978167935154644,
+   1.0,
+   1.602928755507302e-16,
+   -1.6953041256585087e-16,
+   -6.592788369744177e-16
+  ],
+  [
+   2.602772812396844,
+   -0.9341549640020703,
+   -1.212516282981459,
+   1.0,
+   1.194667767369196e-16,
+   3.421848684323451e-17,
+   4.1785649598430927e-16
+  ],
+  [
+   -1.1174723074811668,
+   2.6978167935154542,
+   1.1174723046720065,
+   1.0,
+   5.575183025303234e-16,
+   -4.975188159726186e-16,
+   -3.4134984574588552e-15
+  ],
+  [
+   -0.7362396158481295,
+   -2.6959880413373725,
+   0.9090863378240969,
+   0.9999850856826422,
+   0.0018368769511007495,
+   0.005143365248854169,
+   -9.4478668680481e-06
+  ],
+  [
+   0.9503084485643571,
+   -2.6976309062987758,
+   -0.8232164185883045,
+   0.9999739266850648,
+   -0.0001589471589848123,
+   0.007219418768333859,
+   -2.604804925305562e-05
+  ],
+  [
+   1.3678855118160715,
+   1.3541129838258232,
+   -2.1529414901839856,
+   0.9993835864177982,
+   0.009426422217038342,
+   -0.03380995223374308,
+   0.0006905742808756849
+  ]
+ ],
+ "s": 3.23494,
+ "s_plus": "3.23494+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "rcoinrco_n18_submission_380_aa0af06918c2",
+ "title": "18 rhombicuboctahedra in a rhombicuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/380",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.6207413942088964,
+ "density": 0.5317064450466713,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/380",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Michael Sinko (PolyPack)",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "14c932b8ad36795e09afed623df844c2c412a8d4784be74788847557dc4ed186",
+  "method": "41 native records for rcoinrco (rhombicuboctahedra in a rhombicuboctahedron), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 41 discovered / 41 certified / 41 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and rhombicuboctahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 9-11, 20, 22-23, 26-27, 29-32, 46-47, 49, 52-53, 55-59, 61-70 grew out of packings by FlinnMen (#342); n = 5 grew out of packings by konoha-ily2, Michael Sinko (PolyPack).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within abou",
+  "archive": "https://github.com/user-attachments/files/36992491/rcoinrco-batch.zip",
+  "archive_sha256": "db84411d94b18905701a64416ae6a98631f37eea6f7f9d6532a0f09ccfdf35ce"
+ },
+ "previous_record": {
+  "s_full": 3.2485283180606,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/151; refinement of the packing by PingYou Ltd)",
+  "date": "2026-12-16"
+ },
+ "case_id": "rcoinrco_n18"
+}
