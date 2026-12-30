@@ -1,0 +1,158 @@
+{
+ "problem": "min/dodecahedron_in_octahedron",
+ "piece": "dodecahedron",
+ "container": "octahedron",
+ "n": 12,
+ "s_full": 7.4247118853815,
+ "pieces": [
+  [
+   -3.0587923900793754,
+   0.10532303531047903,
+   0.1128340534634828,
+   0.3830306748523589,
+   0.5942158370687531,
+   -0.6929061766364226,
+   0.1416900542660721
+  ],
+  [
+   1.1872276906167836,
+   1.1970965322646054,
+   -0.9370727869086035,
+   0.6256584235680019,
+   -0.6373332862261428,
+   -0.38098269477901037,
+   -0.23918613163290162
+  ],
+  [
+   -0.10532304595757068,
+   -0.11283406411061858,
+   3.0587923687851672,
+   0.6240054674703855,
+   -0.2933745924732456,
+   -0.185434742999075,
+   -0.7001160483427656
+  ],
+  [
+   0.11283405346349332,
+   -3.0587923794322793,
+   0.1053230246633717,
+   0.9455467867298528,
+   -0.21968031916973843,
+   -0.19710056047450672,
+   -0.1372341084970038
+  ],
+  [
+   -0.11283407475773381,
+   3.058792379432263,
+   -0.10532304595755153,
+   0.6929061766364385,
+   0.5942158370687639,
+   -0.14169005426604062,
+   0.383030674852325
+  ],
+  [
+   1.197096521617468,
+   -0.9370727762615271,
+   1.187227690616827,
+   0.3185000833596079,
+   -0.7529366527036936,
+   -0.3895895294442285,
+   0.4241038698982894
+  ],
+  [
+   -1.1970965429116558,
+   0.937072776261496,
+   -1.1872277119110415,
+   0.06817808775308767,
+   0.5174763982047356,
+   0.24176437045744614,
+   -0.8179975029477176
+  ],
+  [
+   0.10532302466339451,
+   0.11283406411056841,
+   -3.0587923900793745,
+   0.06411526880294317,
+   -0.3374559535603815,
+   -0.08035939769785842,
+   -0.9357110018133897
+  ],
+  [
+   -1.1872277119110322,
+   -1.197096532264585,
+   0.9370727656143923,
+   0.6256584235679878,
+   -0.6373332862261433,
+   -0.3809826947790374,
+   -0.23918613163289434
+  ],
+  [
+   0.9370727656144623,
+   -1.1872277012638648,
+   -1.1970965429116316,
+   0.32141144169111674,
+   0.07673571290214866,
+   0.06506085024397346,
+   -0.9415802681030271
+  ],
+  [
+   -0.9370727869086681,
+   1.1872277012638595,
+   1.1970965216174718,
+   0.3819674943788734,
+   -0.9023552509151572,
+   0.1870501761746096,
+   0.06977152697781977
+  ],
+  [
+   3.058792368785165,
+   -0.1053230353104696,
+   -0.11283407475771949,
+   0.6080908331694924,
+   -0.2774599581723502,
+   -0.20134937729997343,
+   0.7160306826436583
+  ]
+ ],
+ "s": 7.42471,
+ "s_plus": "7.42471+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "dodinoct_n12_submission_385_ac1b6ecf2d4b",
+ "title": "12 dodecahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.799595312187052,
+ "density": 0.47660023664546286,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "5148081b86f6f19cab9ec83b31a99e2f96d80e69eef43b6b15cd8ad4781c9a43",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 7.4249476686275,
+  "found_by": "joegun",
+  "date": "2026-12-27"
+ },
+ "case_id": "dodinoct_n12"
+}

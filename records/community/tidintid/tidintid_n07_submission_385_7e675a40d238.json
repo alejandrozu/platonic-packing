@@ -1,0 +1,113 @@
+{
+ "problem": "min/truncated_icosidodecahedron_in_truncated_icosidodecahedron",
+ "piece": "truncated_icosidodecahedron",
+ "container": "truncated_icosidodecahedron",
+ "n": 7,
+ "s_full": 2.5340894566341,
+ "pieces": [
+  [
+   3.7258878587228574,
+   3.130050257970996,
+   -3.2860159377157596,
+   0.1036557858884314,
+   -0.44057422268792285,
+   -0.8916592313701658,
+   -0.00967716214338332
+  ],
+  [
+   -1.4995054356201418,
+   -4.2655508670255395,
+   3.138939374326662,
+   0.4171543982015029,
+   -0.8503637386323404,
+   0.2837930388595179,
+   -0.14941630157131763
+  ],
+  [
+   5.103024252130027,
+   -0.6026574816002004,
+   2.726466538175688,
+   0.11106880252754527,
+   0.2744999670974656,
+   0.9407614899118631,
+   0.1651705429772484
+  ],
+  [
+   -0.845884986277358,
+   2.65898461012022,
+   5.090122077090956,
+   0.3311022852355814,
+   -0.9409052038096705,
+   0.0011892901506314606,
+   -0.0711846875711057
+  ],
+  [
+   -4.2992099061288105,
+   -2.1454136588511226,
+   -3.1271381985330233,
+   0.6304271561803865,
+   -0.18217116306705536,
+   0.7310988219290799,
+   0.18673451922721399
+  ],
+  [
+   2.8426982203234537,
+   -3.984716374018314,
+   -3.0314281016690305,
+   0.8001821699601298,
+   -0.1547236997348602,
+   0.26801606305153824,
+   -0.5137474686697819
+  ],
+  [
+   -3.005480726314343,
+   4.754021405420507,
+   -1.4567593792090976,
+   0.05333670382700461,
+   -0.4376556905751289,
+   -0.6996013451860371,
+   -0.5622905390863029
+  ]
+ ],
+ "s": 2.53408,
+ "s_plus": "2.53408+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "tidintid_n07_submission_385_7e675a40d238",
+ "title": "7 truncated icosidodecahedra in a truncated icosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.4301621697717519,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "a6fb4aecd18d820f7b779cd285331a9e387de4eb008c420b0fae058909764b97",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.5350043679243,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tidintid_n07"
+}

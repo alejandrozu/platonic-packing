@@ -1,0 +1,167 @@
+{
+ "problem": "min/cuboctahedron_in_cuboctahedron",
+ "piece": "cuboctahedron",
+ "container": "cuboctahedron",
+ "n": 13,
+ "s_full": 2.8562703689211,
+ "pieces": [
+  [
+   -0.020743869317368966,
+   1.302209325877803,
+   1.302209322133661,
+   0.010450008368696369,
+   1.3821306869776878e-16,
+   0.7018238611664288,
+   0.7122738695351245
+  ],
+  [
+   1.2615075972368701,
+   -1.28095179732055,
+   -0.06109606012672016,
+   0.4717964885738372,
+   -0.48921719642726774,
+   -0.5044777063491925,
+   -0.5325193441424445
+  ],
+  [
+   -0.004073117684517947,
+   1.309467816021026,
+   -1.0227357327019817,
+   0.6613350982736518,
+   0.24396340501345384,
+   -0.24581409613307809,
+   -0.6653519181214547
+  ],
+  [
+   0.06043181732849989,
+   -0.021873636506170926,
+   0.03576124048614292,
+   0.40424291372968385,
+   0.031547226447711,
+   -0.07741894770162998,
+   -0.9108231144078222
+  ],
+  [
+   -1.2833963087525624,
+   0.04720492541022835,
+   -1.0224248779128133,
+   0.6715250795361184,
+   0.26574833697153755,
+   -0.653546248681589,
+   -0.22651531909585013
+  ],
+  [
+   -0.06865056813546248,
+   -1.1480135419219684,
+   -1.1650856404559349,
+   0.9453686289730387,
+   -0.1925196453347971,
+   -0.11550309657828739,
+   -0.2363754982958852
+  ],
+  [
+   -1.2830305534075244,
+   1.0237110731752155,
+   0.012593942443861573,
+   0.6583596244715433,
+   0.22842098817250972,
+   0.666806745974766,
+   0.26411213631813013
+  ],
+  [
+   1.1538010828476293,
+   -0.017926175375818188,
+   -1.1933947970319512,
+   0.8137753522528156,
+   0.1915711404857003,
+   -0.42673886834152197,
+   -0.34491174587916157
+  ],
+  [
+   1.1596231890788133e-09,
+   -1.3125812655797575,
+   1.3125812573721152,
+   0.5000000000000001,
+   0.5000000000000002,
+   -0.5000000000000001,
+   0.49999999999999983
+  ],
+  [
+   1.1619717266980127,
+   -0.009459528116401588,
+   1.1711327956127864,
+   0.3558006910297059,
+   0.8589788537856351,
+   -0.14089882068175758,
+   0.34015984381227354
+  ],
+  [
+   -1.312581262188428,
+   -1.0009232000832486,
+   0.01968709575937135,
+   0.6473199835412703,
+   -0.28456429661524546,
+   -0.6473199835412706,
+   0.2845642966152456
+  ],
+  [
+   1.023154115673546,
+   1.2795180474259853,
+   -0.0481363141375109,
+   0.633540511702962,
+   0.650562351274119,
+   0.31050781326316435,
+   -0.2810337080109198
+  ],
+  [
+   -1.3125812621884287,
+   -2.2317511847489106e-09,
+   1.0206102936108685,
+   2.4059289104196906e-17,
+   -8.729963133236969e-18,
+   -0.4024346876404401,
+   -0.9154486999191934
+  ]
+ ],
+ "s": 2.85627,
+ "s_plus": "2.85627+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "cboincbo_n13_submission_385_43699c2bd194",
+ "title": "13 cuboctahedra in a cuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5578859302934279,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #341)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "9cbed6eaa693eb2a553cb45e39a33a689114a70f94d4cd7a7715de37a220d681",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.8595178503218,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "cboincbo_n13"
+}

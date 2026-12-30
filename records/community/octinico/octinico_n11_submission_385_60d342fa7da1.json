@@ -1,0 +1,149 @@
+{
+ "problem": "min/octahedron_in_icosahedron",
+ "piece": "octahedron",
+ "container": "icosahedron",
+ "n": 11,
+ "s_full": 1.6874391091332,
+ "pieces": [
+  [
+   0.040972775672726836,
+   0.3980006637916698,
+   0.8177583875672023,
+   0.5731368884720401,
+   0.3775473244095514,
+   -0.21836448750431475,
+   0.6937500093699135
+  ],
+  [
+   0.008374247507131108,
+   0.5563435653881269,
+   -0.7191443854269719,
+   0.002385621832034843,
+   -0.03971347548508727,
+   0.9773585130926491,
+   0.20781598966079537
+  ],
+  [
+   0.7411989967689472,
+   -0.10078084214230029,
+   -0.5266904436561675,
+   0.4158087649572388,
+   -0.6506454738711915,
+   -0.6311623258931615,
+   -0.07346874634021745
+  ],
+  [
+   -0.7351541108903319,
+   0.016154471575103302,
+   -0.5230591481005354,
+   0.6388042205728959,
+   -0.03774756605416119,
+   -0.2837362071674887,
+   0.714141480224647
+  ],
+  [
+   -0.350246747784823,
+   -0.8086358614644125,
+   0.061929239361436524,
+   0.3573842261248611,
+   -0.2815072161536542,
+   -0.875101887885426,
+   -0.16500572108238415
+  ],
+  [
+   0.5008407486738196,
+   0.7503143335126037,
+   -0.06626176714089733,
+   0.005578219985764108,
+   -0.9530500177055724,
+   0.25534787328304354,
+   -0.16267148128367606
+  ],
+  [
+   0.7791810018369207,
+   0.07950258582914185,
+   0.45603405330458513,
+   0.04883724806237037,
+   -0.2885487722378568,
+   -0.033081636280785566,
+   0.955646448527229
+  ],
+  [
+   0.005815397432996198,
+   -0.5113071234584105,
+   0.7410929157454175,
+   0.5063976805229218,
+   0.8420010152690294,
+   0.0922515937065529,
+   0.1615095133592128
+  ],
+  [
+   -0.486348438511217,
+   0.7656701608734057,
+   0.113532899827886,
+   0.39173490923759396,
+   0.30634012411612316,
+   0.6522772645734823,
+   0.5720435816978178
+  ],
+  [
+   -0.07618452543856392,
+   -0.5077305296022239,
+   -0.747665907826553,
+   0.43012457478204846,
+   0.5110012359448075,
+   -0.14884803002609165,
+   0.7291878022764732
+  ],
+  [
+   -0.7966648109891395,
+   -0.0025474696000530733,
+   0.42324474644526583,
+   0.12029296071310251,
+   0.6305129964455364,
+   -0.698090924514023,
+   -0.3172570346380107
+  ]
+ ],
+ "s": 1.68743,
+ "s_plus": "1.68743+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "octinico_n11_submission_385_60d342fa7da1",
+ "title": "11 octahedra in an icosahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.334537549576141,
+ "density": 0.4946614460302966,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "6cd2c516d6294be94da5a328b613f6b1966fa7e8314f4cd7f58dfca402818154",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 1.6874476210547,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/321)",
+  "date": "2026-12-27"
+ },
+ "case_id": "octinico_n11"
+}

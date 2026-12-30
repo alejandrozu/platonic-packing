@@ -1,0 +1,212 @@
+{
+ "problem": "min/truncated_cuboctahedron_in_truncated_cuboctahedron",
+ "piece": "truncated_cuboctahedron",
+ "container": "truncated_cuboctahedron",
+ "n": 18,
+ "s_full": 3.2472882874016,
+ "pieces": [
+  [
+   0.34283882076046895,
+   0.06535961137960936,
+   0.030827868921497952,
+   0.9783166940982436,
+   -0.09088035290036145,
+   -0.16801425261765376,
+   -0.0800525978511657
+  ],
+  [
+   -0.3453801164099549,
+   0.4907748922677863,
+   -4.2600354653354,
+   0.9998222387306975,
+   0.008243950329736042,
+   -0.003087513981519692,
+   -0.01667319645152098
+  ],
+  [
+   0.8283947360739978,
+   4.299459800949277,
+   -2.6216349479338077,
+   0.9883770434820166,
+   0.0008470020890104462,
+   0.15201978724314552,
+   0.0002946044093162913
+  ],
+  [
+   -4.301789550745693,
+   0.5539347051283552,
+   1.0715113242994383,
+   0.9998382947508834,
+   0.01798289046969573,
+   1.97414998813432e-08,
+   -1.9111661896863595e-08
+  ],
+  [
+   2.8842190238106022,
+   -3.0183732341465626,
+   -2.2355583420610547,
+   0.816349186481568,
+   -0.42160978734054205,
+   1.5975224360651467e-10,
+   -0.3947393987804426
+  ],
+  [
+   0.15173537637009013,
+   -4.0181099252387655,
+   0.5592236165335236,
+   0.9903028284690107,
+   -0.12241263902792839,
+   0.0031462874349574947,
+   -0.06561672506207528
+  ],
+  [
+   4.139575436369451,
+   2.8291449901216947,
+   0.15544638771547106,
+   0.9802993001310449,
+   -0.18199151632704014,
+   0.0754721982090624,
+   -0.014011332736763506
+  ],
+  [
+   -3.768567292122986,
+   -3.2459391900133867,
+   0.1784807380978989,
+   0.9996883760692477,
+   0.017651498118156014,
+   0.017651497562959213,
+   2.061968563923802e-10
+  ],
+  [
+   -2.3138207674666673,
+   -1.785771219635087,
+   4.038467876511181,
+   0.9999969181747853,
+   0.0014118459919925494,
+   0.0014333220369891304,
+   -0.0014546201446031994
+  ],
+  [
+   0.44878214059239857,
+   4.301682503473207,
+   1.4720097702839607,
+   0.9990185676141949,
+   -3.0892870482064904e-06,
+   0.044293336223904696,
+   -4.3802908019807224e-05
+  ],
+  [
+   -1.790969033313949,
+   2.0451985636238437,
+   4.301789616045592,
+   0.999999997662018,
+   -4.585949344038915e-13,
+   7.42507860021603e-13,
+   -6.838102234204745e-05
+  ],
+  [
+   4.3017896168755225,
+   -0.8590426470145985,
+   1.2308731815546528,
+   0.9832002697795036,
+   -0.18253007835836652,
+   -4.182271654562455e-12,
+   -1.9145574250411123e-12
+  ],
+  [
+   1.5165261651808501,
+   -2.311658396454643,
+   4.301789615730448,
+   0.9999958005283809,
+   -1.0759442197019746e-10,
+   7.911626210484795e-11,
+   -0.0028980899922139104
+  ],
+  [
+   -4.200027958663722,
+   0.045969372467118345,
+   -2.804379570136543,
+   0.9999668845360874,
+   -0.0013697727206454543,
+   0.002945226953489744,
+   -0.007461849105793198
+  ],
+  [
+   -1.2388810618884638,
+   -3.3791528091795633,
+   -3.5201167296149714,
+   0.9999241874968114,
+   0.00710913168282989,
+   0.00710913154969285,
+   0.0071091317449354634
+  ],
+  [
+   -2.8892545508549157,
+   3.9463904033593047,
+   -0.9638630280781323,
+   0.8658883784267678,
+   -0.3656034721641477,
+   -0.31694602442473085,
+   -0.12695130896662685
+  ],
+  [
+   3.586808272393656,
+   0.8218809523071658,
+   -3.3501254982817925,
+   0.9910445715881915,
+   -0.11965778340706228,
+   -0.00546655386952322,
+   -0.05901515724352712
+  ],
+  [
+   2.2094356936525825,
+   1.5519877478269837,
+   4.301789615984352,
+   0.9997257573974803,
+   1.3222590369055323e-11,
+   1.8692137957667567e-11,
+   -0.023418155265402536
+  ]
+ ],
+ "s": 3.24728,
+ "s_plus": "3.24728+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "tcointco_n18_submission_385_eff266a576af",
+ "title": "18 truncated cuboctahedra in a truncated cuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.6207413942088964,
+ "density": 0.525666095650518,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "dd0a0f4c03e2470563c572cb73d0b44d962c1d9b8525346248148fe88082cb05",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 3.2547010577052,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/227)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tcointco_n18"
+}

@@ -1,0 +1,149 @@
+{
+ "problem": "min/antiprism5_in_antiprism5",
+ "piece": "antiprism5",
+ "container": "antiprism5",
+ "n": 11,
+ "s_full": 2.7269516611373,
+ "pieces": [
+  [
+   -1.3804637340631536,
+   -0.1732663369905309,
+   -0.270763565592572,
+   8.661522240583778e-16,
+   0.5877852522924746,
+   -0.8090169943749465,
+   1.4494547003290272e-15
+  ],
+  [
+   1.0868618820072462,
+   -0.8451474273416991,
+   -0.5376381548419182,
+   0.7927528780389845,
+   -0.15379830885981072,
+   -0.04832279493918682,
+   -0.5878382958280574
+  ],
+  [
+   -0.453956047085767,
+   -1.3971330527170172,
+   -0.7345163105742526,
+   3.3566976540450794e-16,
+   -0.9510565162951513,
+   0.30901699437495456,
+   -1.1326141419969964e-15
+  ],
+  [
+   0.7553137240822962,
+   1.0042174860054578,
+   -0.7345163105742621,
+   1.653354605448445e-15,
+   -0.9510565162951546,
+   -0.30901699437494423,
+   5.265950572043115e-15
+  ],
+  [
+   1.4652506520968727,
+   0.22428403127409957,
+   0.40196809815085294,
+   0.5589838179634912,
+   0.08955245053743348,
+   0.7641725456730022,
+   0.30912419882199843
+  ],
+  [
+   -1.180668916028467,
+   0.7538439396074895,
+   0.644585065788978,
+   0.024145315869221258,
+   0.040543293026259426,
+   -0.9987922041437898,
+   -0.013688610366013482
+  ],
+  [
+   -0.6924367007457866,
+   1.2238667157264864,
+   -0.257555003254189,
+   0.8090169943749462,
+   -5.858279466232236e-15,
+   3.08982501091203e-15,
+   -0.5877852522924748
+  ],
+  [
+   -1.1899658378681164,
+   -0.8361222669169798,
+   0.7026188538561047,
+   0.3060139414442324,
+   -0.01021131265593339,
+   -0.01895363649642886,
+   -0.9517835659429984
+  ],
+  [
+   0.21963989373350676,
+   -0.014858509096245542,
+   0.38610109079973925,
+   0.7676384756294928,
+   -0.4693272421056106,
+   -0.3905822933728297,
+   -0.19470126515868091
+  ],
+  [
+   0.30312124395214024,
+   1.3202225427899392,
+   0.6472483331781126,
+   0.05183964958508025,
+   -0.9725000875766732,
+   0.2266539236534458,
+   0.013573108956950668
+  ],
+  [
+   0.4150049805247826,
+   -1.3851434056928398,
+   0.6647437182368299,
+   0.9998787628187317,
+   -0.0013801099348691734,
+   -0.015298309424675333,
+   0.0025527807185641684
+  ]
+ ],
+ "s": 2.72695,
+ "s_plus": "2.72695+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap5inap5_n11_submission_385_6dfad30c35cd",
+ "title": "11 pentagonal antiprisms in a pentagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.5424508155523781,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "fae2618ac1638983be3e0d9de1fd7fda3bb01b079e1386fdaca664c26c416319",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.7292426424321,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "ap5inap5_n11"
+}

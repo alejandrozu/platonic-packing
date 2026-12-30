@@ -1,0 +1,203 @@
+{
+ "problem": "min/dodecahedron_in_cube",
+ "piece": "dodecahedron",
+ "container": "cube",
+ "n": 17,
+ "s_full": 6.4774290548285,
+ "pieces": [
+  [
+   -1.9308470679335017,
+   -1.9165308686914369,
+   0.3329906928345386,
+   0.5610710538026589,
+   0.5916480583819761,
+   0.13933578626848253,
+   0.5619051399146973
+  ],
+  [
+   -0.42525563775978176,
+   -1.9541935817046543,
+   -1.8512667301245267,
+   0.8448387344048247,
+   0.2504785468727402,
+   0.3617145902997481,
+   0.30441840543906024
+  ],
+  [
+   1.9287321497010317,
+   0.2973335280813969,
+   -0.3205196877561197,
+   0.35273739380923486,
+   0.3541073000945798,
+   0.7904380880550501,
+   -0.3541073000945798
+  ],
+  [
+   -0.3582244985184538,
+   1.888466741712096,
+   2.1242079028193714,
+   0.4459300233244668,
+   0.8005706112452484,
+   -0.34992518826974384,
+   -0.19438485877926343
+  ],
+  [
+   1.8725511098699639,
+   -2.125198062840609,
+   0.4162292999276474,
+   0.8455746260454101,
+   -0.1219834700401063,
+   -0.2187900999765112,
+   0.47143873088388444
+  ],
+  [
+   -0.30909956598400706,
+   -0.29967338228196166,
+   0.29964962942735923,
+   0.003495411989673474,
+   -0.004387658277419763,
+   0.7092374234374653,
+   0.7049473794161155
+  ],
+  [
+   1.929697424260782,
+   1.9296974242607479,
+   -1.9296974242162848,
+   0.7071067811865475,
+   7.913541864745811e-16,
+   -1.4945234695162759e-15,
+   -0.7071067811865476
+  ],
+  [
+   -1.610812224880901,
+   2.1251980630026317,
+   -1.8655714510762993,
+   0.49846592281166546,
+   -0.16035083895607494,
+   0.5015293847777164,
+   0.688685420526733
+  ],
+  [
+   -2.1251980628405933,
+   -0.29733540456268914,
+   -1.5619057192112689,
+   9.141140874303377e-16,
+   -0.4869645202069915,
+   1.2319972940837109e-14,
+   0.8734217515379238
+  ],
+  [
+   -0.2564569858429057,
+   -1.9316081234141367,
+   1.9296974241431868,
+   0.24343394984214875,
+   0.22433130390716183,
+   0.21252521944428218,
+   0.9193739224340239
+  ],
+  [
+   0.29729173739738507,
+   0.3205455158637366,
+   -1.9251038389397623,
+   0.707096113205363,
+   -0.005346085999044408,
+   -0.0012620397093354805,
+   0.7070961132053629
+  ],
+  [
+   0.31907921733253514,
+   1.929664125521385,
+   -0.2973522507290513,
+   0.35277628672690603,
+   0.35378838558117043,
+   -0.7905858760979305,
+   0.35405739967625693
+  ],
+  [
+   -1.9143133398961845,
+   1.5969359963705854,
+   0.34458787572528543,
+   0.896685094547124,
+   -0.2655344496031001,
+   -0.25945017899352535,
+   0.24110765626836012
+  ],
+  [
+   1.643452051012832,
+   -0.3143394376898355,
+   2.0077374374113175,
+   0.24627667479656926,
+   0.23626261778421695,
+   -0.9396052348191822,
+   -0.02588006161668894
+  ],
+  [
+   -1.9296974240986875,
+   -0.21300588492977338,
+   1.9299450199771988,
+   0.5775975768333924,
+   0.5664711258516766,
+   -0.5733476507325383,
+   -0.12947576689097748
+  ],
+  [
+   2.1215889806074233,
+   1.9297061385633696,
+   1.5929103555903485,
+   0.3929808756929325,
+   -0.5878486466256566,
+   0.7065134700674179,
+   0.028960604505010458
+  ],
+  [
+   1.9547332472564845,
+   -1.626565578173235,
+   -2.0191766288914628,
+   0.6995362912733116,
+   -0.10319388156077954,
+   0.23737943160843525,
+   0.6660713215934586
+  ]
+ ],
+ "s": 6.47742,
+ "s_plus": "6.47742+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "dodincub_n17_submission_385_2ae4a7e769a8",
+ "title": "17 dodecahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 5.069340887317618,
+ "density": 0.4793431150935261,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "3f9f106493266c7401128e5da863c8c30a3c3932091f07e01150ef9e80791dfb",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 6.4781076443582,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/260)",
+  "date": "2026-12-27"
+ },
+ "case_id": "dodincub_n17"
+}

@@ -1,0 +1,158 @@
+{
+ "problem": "min/snub_cube_in_snub_cube",
+ "piece": "snub_cube",
+ "container": "snub_cube",
+ "n": 12,
+ "s_full": 2.8805992404687,
+ "pieces": [
+  [
+   -0.06461011599472773,
+   1.1964918327670373,
+   -1.9773048217152733,
+   0.5764740903685791,
+   -0.16601034460921174,
+   -0.7985612545459516,
+   -0.04917429566802032
+  ],
+  [
+   -1.947378901976738,
+   0.0003470261263182374,
+   1.3817096848186807,
+   0.20819327385945013,
+   0.39945310899669695,
+   0.7361978530450679,
+   -0.50507969233022
+  ],
+  [
+   1.2826409039769746,
+   -1.9606163019045173,
+   -0.1052995598480758,
+   0.21038281903562653,
+   -0.8964961992648378,
+   -0.26141686900268196,
+   -0.2893006304161085
+  ],
+  [
+   0.1127068460270896,
+   -1.1979994073111113,
+   2.015068657335879,
+   0.16360779516536922,
+   0.3850363562416768,
+   -0.14385346833510898,
+   -0.8968197552358105
+  ],
+  [
+   -2.0401415016407647,
+   -0.13727129170987257,
+   -1.115348700028137,
+   0.23493323543078934,
+   0.4627017721327631,
+   -0.2817718978352459,
+   -0.8070427761559766
+  ],
+  [
+   1.2094015870304498,
+   2.072585731484017,
+   -0.051757533977287606,
+   0.6754034621196299,
+   -0.27937694572498645,
+   0.5819451169740315,
+   0.3565369074643977
+  ],
+  [
+   0.07693336017887836,
+   1.2627720896560592,
+   2.0117924758650885,
+   0.48821810890882106,
+   0.3246701228187635,
+   0.7440643052746121,
+   0.3203134388353888
+  ],
+  [
+   -0.14071344298009605,
+   -1.240051328597833,
+   -1.9709595448608535,
+   0.5422527873062939,
+   -0.6342653672043541,
+   -0.2954047466668588,
+   -0.4651939318933237
+  ],
+  [
+   -1.165325045435428,
+   -2.0730126939631623,
+   0.14389002838574003,
+   0.06747366021714253,
+   0.45472208059660263,
+   -0.8862973355518406,
+   0.05614416789397129
+  ],
+  [
+   -1.3225173716742014,
+   1.9585216866676192,
+   -0.016261510881184348,
+   0.027008666945210643,
+   -0.49766351927083663,
+   0.5979997065543424,
+   0.6276925238185722
+  ],
+  [
+   1.9018670969703038,
+   0.08912318391498458,
+   -1.348364201035114,
+   0.782177412354638,
+   0.31584658646399877,
+   0.4847488236601593,
+   0.23120987734379753
+  ],
+  [
+   2.0368120472682083,
+   0.02010639344286896,
+   1.1294505849594603,
+   0.3440507123702654,
+   0.13430351698591309,
+   -0.5752661623856475,
+   -0.729835950784022
+  ]
+ ],
+ "s": 2.88059,
+ "s_plus": "2.88059+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "sncinsnc_n12_submission_385_b35325ca35b3",
+ "title": "12 snub cubes in a snub cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5020335260568146,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "42e3a09f2cd7fb424b35b5bffbdd50ef9d92f2c2c5985133559c5e60780d9499",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.885755155231,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "sncinsnc_n12"
+}

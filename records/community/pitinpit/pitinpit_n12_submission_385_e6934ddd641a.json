@@ -1,0 +1,158 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 12,
+ "s_full": 2.8939865186479,
+ "pieces": [
+  [
+   -1.3238055016761903,
+   1.3962061408378585,
+   1.3490248807892686,
+   0.1779078040051028,
+   -0.3527121868750691,
+   -0.6733252930377132,
+   0.624960779777072
+  ],
+  [
+   -1.9050036896849376,
+   0.7307305455054371,
+   -0.9123720638079781,
+   0.7881239132232807,
+   -0.3671080101655599,
+   -0.2380935684810174,
+   -0.4329016735078314
+  ],
+  [
+   0.1552156560146038,
+   -2.3388876537114984,
+   0.5250908030970999,
+   0.49999999999999145,
+   0.4999999999999909,
+   -0.5000000000000087,
+   0.5000000000000091
+  ],
+  [
+   1.8688629501497827,
+   -0.6986750052347277,
+   0.9253500444199796,
+   0.09905026340100376,
+   0.3350846408903256,
+   -0.12947906117354407,
+   -0.9279776406127527
+  ],
+  [
+   0.02819918169916019,
+   0.3761585229434246,
+   -2.365643486093004,
+   0.6295724647937004,
+   -0.3700645302970852,
+   -0.0583079153870365,
+   -0.6806547891499779
+  ],
+  [
+   -0.1442704444244641,
+   -0.4880634175129828,
+   2.355783656584807,
+   0.7071067811865446,
+   -0.7071067811865505,
+   6.847778742387255e-16,
+   -6.68864646491767e-16
+  ],
+  [
+   1.0870390091496003,
+   1.447460213486242,
+   1.4892812747226334,
+   0.6950059467324264,
+   0.6110746873324416,
+   0.02776540144483633,
+   0.37786709699407495
+  ],
+  [
+   1.2984756859905684,
+   -1.3483479121069477,
+   -1.3376004647865456,
+   0.6953059949124414,
+   -0.6638567312576863,
+   -0.20451044720835632,
+   0.18444319121430966
+  ],
+  [
+   -1.8512319867629352,
+   -0.943834831309796,
+   0.7243213034378991,
+   0.29880949190273215,
+   -0.16245943763561918,
+   0.763062042604214,
+   -0.549596340788978
+  ],
+  [
+   -0.054527843234391034,
+   2.264263958722876,
+   -0.5181308618202767,
+   0.3019410738310242,
+   0.35808801679461244,
+   0.5059634174449295,
+   -0.7242966107675209
+  ],
+  [
+   1.8687484590855714,
+   0.9403056337118305,
+   -0.7941887084851225,
+   0.3675319253814409,
+   0.01858862297864378,
+   0.7287750334933761,
+   -0.5774614250994584
+  ],
+  [
+   -1.07419087144614,
+   -1.5344623318679915,
+   -1.4266936496352542,
+   0.24671022023196462,
+   -0.8346146967395489,
+   0.4692280429076401,
+   -0.14959083851797997
+  ]
+ ],
+ "s": 2.89398,
+ "s_plus": "2.89398+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "pitinpit_n12_submission_385_e6934ddd641a",
+ "title": "12 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.49509864191673253,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "cdce0eb0cde90f0d39f97326d076ba8b356f8b13a85dca04f1195601239fa019",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.8950347059676,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "pitinpit_n12"
+}

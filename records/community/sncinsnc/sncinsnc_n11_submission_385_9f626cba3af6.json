@@ -1,0 +1,149 @@
+{
+ "problem": "min/snub_cube_in_snub_cube",
+ "piece": "snub_cube",
+ "container": "snub_cube",
+ "n": 11,
+ "s_full": 2.861388098112,
+ "pieces": [
+  [
+   -0.5952133834038952,
+   1.2179907883141308,
+   -1.9092716331619723,
+   0.9371265026337401,
+   0.28708108305457664,
+   0.13547596026791425,
+   -0.1449987379364136
+  ],
+  [
+   0.40691310032328515,
+   1.1413175779879168,
+   2.004959751244508,
+   0.37134272237898647,
+   -0.5921136818385605,
+   -0.2709786854004391,
+   0.6618734942376806
+  ],
+  [
+   0.3972380426715108,
+   -1.3468561541920878,
+   1.9269456266804506,
+   0.25424328290257203,
+   -0.4627096394232459,
+   -0.8369973342146997,
+   0.14385967190710133
+  ],
+  [
+   -1.2252742223873094,
+   1.9728637951786436,
+   0.3357474835160139,
+   0.3398492441897752,
+   -0.4676029987024849,
+   0.7106836144162368,
+   0.4009722272531555
+  ],
+  [
+   1.0926785187727546,
+   -2.012490657529484,
+   -0.5362239603751083,
+   0.2625029101297079,
+   0.37738188559946845,
+   0.6069452158198404,
+   0.6482998068704261
+  ],
+  [
+   -1.2633633028734694,
+   -1.9768922481436613,
+   0.12535124672390632,
+   0.9482462799019372,
+   -0.08750240791826423,
+   0.007727133610520949,
+   -0.30514359352083387
+  ],
+  [
+   -1.7568662744107089,
+   -0.05236710773047493,
+   1.4597179846866672,
+   0.27248558916568133,
+   0.11252916092321977,
+   -0.9328658065916958,
+   -0.20700284667359634
+  ],
+  [
+   -0.6197720157111613,
+   -1.13993845966728,
+   -2.1268470862567224,
+   0.7165073602251143,
+   -2.8719431292621257e-16,
+   -2.071091519403725e-16,
+   0.697579531482424
+  ],
+  [
+   1.5797151881339866,
+   0.15167882526579793,
+   -1.653919484851808,
+   0.04771005236796582,
+   0.729753611801835,
+   -0.37081958944159027,
+   -0.5724301259119696
+  ],
+  [
+   2.1268470861363067,
+   -0.1158271528635806,
+   0.7724018282026077,
+   0.7057015045218078,
+   0.04455767628206309,
+   -0.7057015045218076,
+   -0.04455767628206315
+  ],
+  [
+   1.1779843744300484,
+   2.0169087148653646,
+   -0.22967984814541353,
+   0.7394189130065496,
+   -0.20951221503236303,
+   0.5670156131260421,
+   -0.29640782262238646
+  ]
+ ],
+ "s": 2.86138,
+ "s_plus": "2.86138+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "sncinsnc_n11_submission_385_9f626cba3af6",
+ "title": "11 snub cubes in a snub cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.46952896195260174,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "a6b2af99a6ecd37a18c17fe9b67df36d1b448a843456ff6f1ef7cf4e25259c44",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.8658472274605,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "sncinsnc_n11"
+}

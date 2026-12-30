@@ -1,0 +1,158 @@
+{
+ "problem": "min/disdyakis_triacontahedron_in_disdyakis_triacontahedron",
+ "piece": "disdyakis_triacontahedron",
+ "container": "disdyakis_triacontahedron",
+ "n": 12,
+ "s_full": 2.768818599033,
+ "pieces": [
+  [
+   0.046499551715167696,
+   -5.904668758589285,
+   3.703099093153399,
+   0.7163128856843809,
+   -0.6231457079614313,
+   0.060640021905705256,
+   -0.3080715244793603
+  ],
+  [
+   6.20165589699391,
+   -3.7564789221743875,
+   -0.006727745606834733,
+   0.28521527347988396,
+   0.03801847628839209,
+   -0.7840199665661977,
+   -0.5500177590405989
+  ],
+  [
+   3.8484968975157647,
+   0.0974424232728382,
+   6.106797384042403,
+   0.009841379737399791,
+   0.7825262224239824,
+   0.3865895863830383,
+   -0.4879593734768374
+  ],
+  [
+   3.8647819973687256,
+   -0.011686107830505783,
+   -6.138288279851648,
+   0.7968024337166902,
+   -0.04116858149564533,
+   0.5125357420924662,
+   0.3173612178551767
+  ],
+  [
+   -3.676115965499962,
+   0.05777066438707977,
+   -6.218669375937581,
+   0.014741267658481782,
+   -0.4681194301997951,
+   -0.8228900847293414,
+   -0.3217122977931953
+  ],
+  [
+   0.05885385874598751,
+   -6.134043721514308,
+   -3.857320497833104,
+   0.7980591026680107,
+   -0.02669704901107009,
+   0.528620153255349,
+   -0.2880098432260978
+  ],
+  [
+   6.191526740798206,
+   3.7801039068439137,
+   -0.03381374483544228,
+   0.7920777369008224,
+   0.3748771550258954,
+   -0.007112609449115893,
+   0.4816942890803114
+  ],
+  [
+   -5.998168972796752,
+   3.9461798972134234,
+   -0.043457528120314705,
+   0.4644619413695515,
+   -0.5507532223026077,
+   0.5098453539140457,
+   -0.47011031496318306
+  ],
+  [
+   0.12149008681689687,
+   6.177471211868977,
+   3.721101168915432,
+   0.7891156171605372,
+   -0.28439048205459144,
+   -0.05758343520562754,
+   -0.5413896419955049
+  ],
+  [
+   -6.016575111634319,
+   -3.5871604856950716,
+   -0.06942463377341726,
+   0.33254232940674516,
+   0.6685922390748443,
+   0.25028379232200376,
+   -0.6162451138163599
+  ],
+  [
+   -3.798819997932954,
+   0.1464035924148081,
+   6.118796314161521,
+   0.07727954155587229,
+   -0.3381054267332042,
+   -0.5035591696988428,
+   0.7912905632463237
+  ],
+  [
+   0.11929411750539734,
+   6.130113890545804,
+   -3.817156373401405,
+   0.05176602190719503,
+   -0.5154623399260368,
+   -0.7862875505140422,
+   0.3367057216628585
+  ]
+ ],
+ "s": 2.76881,
+ "s_plus": "2.76881+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "dtcindtc_n12_submission_385_ba34b50b06b5",
+ "title": "12 disdyakis triacontahedra in a disdyakis triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5653244062533631,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "ede5f6110caeb9e27a6fd38eb97c3003925cd4a8c5892b8ed9c12382ee1da088",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.7697569035538,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/218)",
+  "date": "2026-12-16"
+ },
+ "case_id": "dtcindtc_n12"
+}

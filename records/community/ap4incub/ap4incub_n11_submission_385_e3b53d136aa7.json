@@ -1,0 +1,149 @@
+{
+ "problem": "min/antiprism4_in_cube",
+ "piece": "antiprism4",
+ "container": "cube",
+ "n": 11,
+ "s_full": 2.5509170246938,
+ "pieces": [
+  [
+   0.5735164599101098,
+   -0.8476022675439819,
+   0.5739744894552635,
+   0.7030334397408152,
+   0.7106768244646433,
+   -0.02174246502954851,
+   0.01448098717239179
+  ],
+  [
+   -0.5735164599132193,
+   0.5739744892397487,
+   -0.8476022673247502,
+   0.00019095343287809123,
+   0.6887434060046015,
+   -0.7249668582009711,
+   0.007452431293223884
+  ],
+  [
+   -0.6221769027153052,
+   0.6221769021671818,
+   0.8550102046912222,
+   0.831469612293224,
+   -1.924088844834566e-11,
+   7.838804072127492e-12,
+   -0.5555702330335525
+  ],
+  [
+   0.6221769026977145,
+   0.8550102044741982,
+   0.6221769024012882,
+   0.6935199226647358,
+   -0.6935199226534657,
+   0.13794968963770857,
+   0.13794968966507248
+  ],
+  [
+   0.6894179832766184,
+   0.6732409642900666,
+   -0.6092320616996676,
+   0.7070569550528342,
+   -0.008394183703989358,
+   -0.16093944873075317,
+   0.688548105678608
+  ],
+  [
+   -0.6894179832765516,
+   -0.6092320619044376,
+   0.6732409645068226,
+   0.37307565914032165,
+   -0.6006784102565673,
+   -0.49402918338296103,
+   -0.5059003518229873
+  ],
+  [
+   -0.6202210606252465,
+   0.5732003512049464,
+   0.007068379985841269,
+   0.00712676638401041,
+   0.5433046945215633,
+   -0.8395043203654534,
+   -0.0013092744084458325
+  ],
+  [
+   0.6202210606236717,
+   0.007068379765747896,
+   0.5732003514146343,
+   0.5945449945810342,
+   0.5926934009557073,
+   0.3892138185833065,
+   -0.37913504890209787
+  ],
+  [
+   2.722027014962823e-07,
+   -0.622176903272095,
+   -0.6221769030552269,
+   0.6935198839433151,
+   -0.13794970897191025,
+   0.6935199455102111,
+   -0.13794975008795754
+  ],
+  [
+   -0.8526277805694628,
+   -0.6221805757459887,
+   -0.6195683023771175,
+   0.3922714460236295,
+   0.5883222863658124,
+   0.395075880122961,
+   0.5864427072996148
+  ],
+  [
+   0.8526277805670008,
+   -0.6195683025964419,
+   -0.6221805755290697,
+   0.5887847138827315,
+   0.3946134526047267,
+   -0.5859802797870932,
+   -0.39273387353530786
+  ]
+ ],
+ "s": 2.55091,
+ "s_plus": "2.55091+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap4incub_n11_submission_385_e3b53d136aa7",
+ "title": "11 square antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.191634886344287,
+ "density": 0.6341844921074015,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "5a0fe587be9eb23b3b6ff54d5ce35a6bcc69a40fe5910d5c3b02f769e0672832",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.5856389129279,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; search started from the packing of Alejandro Zarzuelo)",
+  "date": "2026-12-20"
+ },
+ "case_id": "ap4incub_n11"
+}

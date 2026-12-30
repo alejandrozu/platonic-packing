@@ -1,0 +1,122 @@
+{
+ "problem": "min/pentakis_dodecahedron_in_pentakis_dodecahedron",
+ "piece": "pentakis_dodecahedron",
+ "container": "pentakis_dodecahedron",
+ "n": 8,
+ "s_full": 2.5831380857546,
+ "pieces": [
+  [
+   -0.034885634465552144,
+   3.6297010064283612,
+   1.6773242439837517,
+   0.9990952359356654,
+   -0.002782200663760969,
+   -0.028128115596557892,
+   -0.031777004313030294
+  ],
+  [
+   2.20527119830489,
+   -3.2693373052708696,
+   -0.09244193118149507,
+   0.997592173994493,
+   -0.050601805316950424,
+   0.04531632920149886,
+   0.013990782369411002
+  ],
+  [
+   -3.390215008679691,
+   0.1672432314989923,
+   2.009668180398963,
+   0.9975963045469063,
+   0.05922543048468745,
+   -0.022614124397405698,
+   -0.02797432601508902
+  ],
+  [
+   1.3247473681006434,
+   -0.2528393610923588,
+   -3.7643394827974217,
+   0.9990958103472841,
+   -0.001979573470672402,
+   0.01561735619130569,
+   0.039493559234027725
+  ],
+  [
+   -2.3087352948020206,
+   -2.629713911477493,
+   -1.7290400029373516,
+   0.9988401593049594,
+   0.027629292626955345,
+   0.03386814708936264,
+   0.020196706694677796
+  ],
+  [
+   -2.4534877933820916,
+   2.273954705662289,
+   -2.270013303513443,
+   0.99857261113461,
+   0.041221218595535125,
+   -0.020249217637855164,
+   0.027267574412860505
+  ],
+  [
+   1.0872929360877448,
+   -0.5681215138767659,
+   3.7054135953813776,
+   0.9988350831341641,
+   -0.011683600518051326,
+   0.007950854183337392,
+   -0.046138423218151675
+  ],
+  [
+   3.8233696400425226,
+   1.3123768648753817,
+   0.0535241790179703,
+   0.9985730089188881,
+   -0.0518880493288706,
+   -0.007720358175080981,
+   -0.009998613162413184
+  ]
+ ],
+ "s": 2.58313,
+ "s_plus": "2.58313+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "pkdinpkd_n08_submission_385_c88c22ff36df",
+ "title": "8 pentakis dodecahedra in a pentakis dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.0,
+ "density": 0.46413799186015764,
+ "found_by": "joegun, konoha-ily2, PingYou Ltd",
+ "credit": "joegun, konoha-ily2, PingYou Ltd (search started from a packing by konoha-ily2, PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "7349bb02dce93a3248c66c6acfd5a7bc3af1a0703b62c6710f19fa0502ab5c37",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 2.5850153859374,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/151; refinement of the packing by PingYou Ltd)",
+  "date": "2026-11-28"
+ },
+ "case_id": "pkdinpkd_n08"
+}

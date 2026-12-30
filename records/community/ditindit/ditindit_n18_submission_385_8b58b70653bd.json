@@ -1,0 +1,212 @@
+{
+ "problem": "min/deltoidal_icositetrahedron_in_deltoidal_icositetrahedron",
+ "piece": "deltoidal_icositetrahedron",
+ "container": "deltoidal_icositetrahedron",
+ "n": 18,
+ "s_full": 3.2003306071007,
+ "pieces": [
+  [
+   -1.2781368927244667,
+   -1.8096564060595792,
+   1.8327314082110513,
+   0.7071067811865491,
+   6.0183287291488936e-15,
+   -0.7071067811865459,
+   8.233423151619862e-14
+  ],
+  [
+   1.6258099668312906,
+   -0.0012335518382208456,
+   -2.3438234842246204,
+   0.8043627871415058,
+   0.5325786569042088,
+   0.2452783008399096,
+   0.09591160518490321
+  ],
+  [
+   -1.7017785440343445,
+   -0.00042150439279430404,
+   -2.3116855125385807,
+   0.8378832211087393,
+   0.2103857320630148,
+   0.05886432822632441,
+   -0.5002244919945611
+  ],
+  [
+   2.0112686399747766,
+   -1.920818626255104,
+   -0.7359476662164542,
+   1.0979656479642586e-14,
+   -0.3826834323650802,
+   -0.9238795325112908,
+   1.333148161770512e-15
+  ],
+  [
+   -0.004244838710158701,
+   0.04412975302879914,
+   3.0916998583996196,
+   0.5000000000000001,
+   -0.5000000000000007,
+   -0.49999999999997685,
+   0.5000000000000225
+  ],
+  [
+   2.8590367536481343,
+   -0.0007696555471854688,
+   0.6093033591466758,
+   0.5000000000000088,
+   -0.4999999999999951,
+   0.4999999999999873,
+   0.500000000000009
+  ],
+  [
+   -0.04018519685948247,
+   -1.9484912850238996,
+   -2.2880005004036583,
+   0.9232666364274305,
+   -0.3841376234955526,
+   1.5113382645215096e-16,
+   -0.004123624033302173
+  ],
+  [
+   2.013096989600874,
+   1.9226048843119554,
+   -0.7297473816954811,
+   0.6532814824381883,
+   -0.27059805007309495,
+   0.6532814824381894,
+   0.2705980500730994
+  ],
+  [
+   -2.048271600631171,
+   -1.9075301271929441,
+   -0.6599031158139337,
+   0.6532814824381952,
+   0.27059805007308113,
+   0.6532814824381815,
+   -0.27059805007311594
+  ],
+  [
+   1.377142216007345,
+   1.792193750118944,
+   1.7989553294858176,
+   0.4591230047408353,
+   0.7317454729523253,
+   0.46539566418764833,
+   0.19277319597615847
+  ],
+  [
+   -2.045249949762302,
+   1.9002352166844858,
+   -0.6744929368307139,
+   0.6532814824382032,
+   0.2705980500730666,
+   -0.6532814824381747,
+   0.27059805007312726
+  ],
+  [
+   -0.009265819717062558,
+   3.086000185694181,
+   0.052868999168442316,
+   3.1553457364202564e-16,
+   -3.065740306807064e-14,
+   -1.7696006042415788e-15,
+   -1.0
+  ],
+  [
+   -0.1683892496415465,
+   0.02019979211441302,
+   0.32190999604459924,
+   0.2296370819980291,
+   0.8436528769692229,
+   0.4474750075945541,
+   0.18783703397157234
+  ],
+  [
+   -0.0055042765351124715,
+   -3.0847647928822397,
+   0.05961304443192214,
+   0.7071067811865568,
+   0.7071067811865382,
+   -6.5193742863562965e-15,
+   5.292441258933704e-15
+  ],
+  [
+   -1.2878634400689415,
+   1.816534113644629,
+   1.8258537006261326,
+   0.2705980500731203,
+   -0.6532814824382274,
+   0.2705980500730466,
+   -0.6532814824381618
+  ],
+  [
+   1.3769365858079041,
+   -1.7077888107501904,
+   1.7874549857000546,
+   0.47964581381161886,
+   -0.6134525604389178,
+   -0.6273584298603035,
+   -0.00610326692357992
+  ],
+  [
+   -0.03226013229093544,
+   1.9441711684660306,
+   -2.2930726204999208,
+   0.6532814824382654,
+   -0.27059805007324444,
+   -0.6532814824380706,
+   0.2705980500730501
+  ],
+  [
+   -2.7582733179812715,
+   2.4177594401433034e-14,
+   0.8533374676720165,
+   0.9238795325112819,
+   -3.797936886892815e-14,
+   3.796850184551015e-14,
+   0.3826834323651016
+  ]
+ ],
+ "s": 3.20033,
+ "s_plus": "3.20033+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ditindit_n18_submission_385_8b58b70653bd",
+ "title": "18 deltoidal icositetrahedra in a deltoidal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.6207413942088964,
+ "density": 0.5491461840137263,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #341)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/385",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, PingYou Ltd, Alejandro Zarzuelo, konoha-ily2, Trainjumper, Michael Sinko (PolyPack), Berthold, Kamp, M",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "8c29e747e21b1aeec90a5fcc49745bcb295b2f1fd53bb01c8b1ae9f2f32f37da",
+  "method": "1804 native records in 41 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 1353 of them grew out of packings by @Flinnmen (#341, #342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #260, #261, #263, #265, #274, #283, #286, #297, #299, #310, #311, #314, #316, #318, #321, #326, #330, #332, #336, #337, #338. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 1804 discovered / 1804 certified / 1804 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 1353, PingYou Ltd 14, Alejandro Zarzuelo 10, konoha-ily2 10, Trainjumper 8, Michael Sinko (PolyPack) 2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik 1; 419 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 43 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): ap5inap5 n21",
+  "archive": "https://github.com/user-attachments/files/36995431/mixed-batch.zip",
+  "archive_sha256": "df9355e028cce4d470eaad920a1be07f30bf996df37eb4346eeaf32a29280db8"
+ },
+ "previous_record": {
+  "s_full": 3.2015608249679,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "ditindit_n18"
+}
