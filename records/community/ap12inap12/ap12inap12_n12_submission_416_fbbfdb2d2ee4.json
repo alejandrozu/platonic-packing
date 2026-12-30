@@ -1,0 +1,158 @@
+{
+ "problem": "min/antiprism12_in_antiprism12",
+ "piece": "antiprism12",
+ "container": "antiprism12",
+ "n": 12,
+ "s_full": 2.9366701954962,
+ "pieces": [
+  [
+   3.583749891665898,
+   0.6883750365608602,
+   -0.8276931917364558,
+   0.0007149607591555992,
+   -0.09548357503997347,
+   0.9954285580925164,
+   0.002088411490182412
+  ],
+  [
+   -2.6030261125228553,
+   -2.583613358173559,
+   0.08022970482903498,
+   0.06742308162537358,
+   0.11962463386565372,
+   -0.9854993554769489,
+   -0.09967494866396907
+  ],
+  [
+   0.9683349822215542,
+   -3.6138753452989696,
+   -0.8361766878456132,
+   0.9659258262890683,
+   1.1641219521959292e-16,
+   5.794553218814424e-16,
+   -0.2588190451025205
+  ],
+  [
+   -2.6436984212282963,
+   2.6466038187980443,
+   -0.8361766878456144,
+   0.7071067811865477,
+   -1.6849847936161185e-16,
+   7.722949532114534e-18,
+   -0.7071067811865474
+  ],
+  [
+   -0.14768307373819609,
+   3.7017875105839426,
+   0.8361766866842686,
+   6.633629363387488e-19,
+   0.6087614290087204,
+   -0.7933533402912354,
+   -5.923951957905648e-18
+  ],
+  [
+   -3.538244975258002,
+   -1.0993306257277387,
+   -0.8361766878456119,
+   0.7071067811865503,
+   4.661423618272251e-16,
+   7.702186932122542e-17,
+   0.7071067811865448
+  ],
+  [
+   -3.438400717752677,
+   1.206288907869395,
+   0.3988275008989716,
+   0.09639516118557258,
+   -0.37984813475070506,
+   0.9170345185572754,
+   -0.07396660868827186
+  ],
+  [
+   3.2401119982009043,
+   1.8706795373658662,
+   0.8361766866842663,
+   0.5000000000000018,
+   -2.5904088517085134e-15,
+   -6.638672681075769e-16,
+   0.8660254037844377
+  ],
+  [
+   0.045446246264216214,
+   0.01978722831294783,
+   -0.1360718967797683,
+   0.8476849987320125,
+   0.18644053056544393,
+   0.020095979092651477,
+   -0.4962521769337556
+  ],
+  [
+   -0.2823151963816637,
+   -3.647748914904989,
+   0.43895034117920045,
+   0.01901667001098356,
+   -0.7617979007789176,
+   0.6384251797567917,
+   0.10823869217168229
+  ],
+  [
+   1.0629618085954495,
+   3.508781956405704,
+   -0.5577916603505786,
+   0.004935213035669877,
+   -0.6815246885953681,
+   0.7317348200434323,
+   0.007993475044377685
+  ],
+  [
+   3.1349474450504444,
+   -1.9323478606539044,
+   0.31578437608454035,
+   0.12784194968448048,
+   0.11220493062680745,
+   -0.07508905077732327,
+   0.9825620203820545
+  ]
+ ],
+ "s": 2.93667,
+ "s_plus": "2.93667+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap12inap12_n12_submission_416_fbbfdb2d2ee4",
+ "title": "12 dodecagonal antiprisms in a dodecagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/416",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.4738225431224955,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/416",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, konoha-ily2, Alejandro Zarzuelo, FlinnMen, Trainjumper, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "838cf6fe23c29e8963e66f79a4dff82724895ae1a840f4b915872b6c8527b17e",
+  "method": "33 native records for ap12inap12 (dodecagonal antiprisms in a dodecagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #353. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 33 discovered / 33 certified / 33 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism12 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 10-11, 26-27, 51-52, 95, 97-100 grew out of packings by konoha-ily2; n = 24, 47, 65-67, 72, 74 grew out of packings by Alejandro Zarzuelo; n = 61, 63-64, 71 grew out of packings by FlinnMen (#353); n = 28, 50 grew out of packings by Trainjumper; n = 44, 56 grew out of packings by konoha-ily2, PingYou Ltd; n = 29 grew out of packings by konoha-ily2, Trainjumper; n = 54 grew out of packings by Alejandro Zarzuelo, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 2 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator u",
+  "archive": "https://github.com/user-attachments/files/37014795/ap12inap12-batch.zip",
+  "archive_sha256": "6251ee8e44d96a6afd98831f848e3c3ef8a8d73e31ae103b638a9554a4a0a91c"
+ },
+ "previous_record": {
+  "s_full": 2.9450593988348,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "ap12inap12_n12"
+}
