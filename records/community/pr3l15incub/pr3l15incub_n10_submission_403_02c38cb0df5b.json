@@ -1,0 +1,140 @@
+{
+ "problem": "min/prism3_l15_in_cube",
+ "piece": "prism3_l15",
+ "container": "cube",
+ "n": 10,
+ "s_full": 2.3023089562408,
+ "pieces": [
+  [
+   0.8033334221021318,
+   0.6903355910215659,
+   -0.3624457644622367,
+   9.223088399360121e-19,
+   -0.8951099283777427,
+   -0.44584550700841696,
+   -3.3607372806992953e-19
+  ],
+  [
+   -0.573804058930648,
+   -0.15115427728524594,
+   -0.4011542718581547,
+   0.866025403784439,
+   -5.992007682668005e-15,
+   3.462899189727092e-15,
+   0.49999999999999933
+  ],
+  [
+   0.39297436875937775,
+   -0.7333251311447507,
+   0.40115433481902446,
+   0.3936285362173088,
+   -1.2879704675918276e-15,
+   5.387882451942647e-16,
+   -0.9192695880292238
+  ],
+  [
+   0.04110537369750377,
+   -0.34024233391315234,
+   -0.6511543151595325,
+   0.31802512284601003,
+   0.387928949096238,
+   0.5911946637555924,
+   -0.6315536566585462
+  ],
+  [
+   -0.24834187777122052,
+   0.8624792313997491,
+   -0.40115427185815783,
+   0.7071067811865475,
+   -2.8132146085045917e-15,
+   2.823327037856846e-15,
+   -0.7071067811865477
+  ],
+  [
+   -0.19230244111773975,
+   -0.3134672395722747,
+   0.6511543781203889,
+   0.6315536566585515,
+   -0.5911946637555848,
+   0.38792894909624775,
+   0.31802512284600193
+  ],
+  [
+   -0.8624792435255711,
+   0.34884580931750103,
+   -0.40115427185815616,
+   3.0459161892473793e-15,
+   1.0,
+   2.6887767593285988e-17,
+   -2.3696294777647435e-18
+  ],
+  [
+   0.8033334221021252,
+   -0.2501662597977839,
+   0.3622476344069413,
+   0.8951099283777428,
+   5.135415265420517e-15,
+   2.2861466234625445e-15,
+   0.44584550700841685
+  ],
+  [
+   -0.862479243525571,
+   -0.6511543638879675,
+   -0.4011542718581567,
+   3.769240633984128e-15,
+   -0.5000000000000057,
+   -0.8660254037844355,
+   2.1828811213931085e-15
+  ],
+  [
+   0.4555124058393695,
+   0.2295167660484582,
+   0.4011543348190262,
+   0.4458455070084169,
+   6.705213955882108e-17,
+   8.118559117394497e-16,
+   -0.8951099283777427
+  ]
+ ],
+ "s": 2.3023,
+ "s_plus": "2.30230+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "pr3l15incub_n10_submission_403_02c38cb0df5b",
+ "title": "10 prism3 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/403",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.865795172362064,
+ "density": 0.5322321270045748,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/403",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "527f894eb9a0c4a214c2d25ac2153cbb2d1e7d23a64fa2a04572c255613fb687",
+  "method": "28 native records for pr3l15incub (triangular prisms of height 1.5 in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #301, #326, #359. Where an open submission has the same n (#333, #342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 28 discovered / 28 certified / 28 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 10, 17, 43, 53, 73-75, 78-79, 81, 85-88, 92-95 grew out of packings by FlinnMen (#333, #342, #359).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of",
+  "archive": "https://github.com/user-attachments/files/37014559/pr3l15incub-batch.zip",
+  "archive_sha256": "e33a47f9dedf95f5d0522c1ac7d3c57c272b0072769ae6737d56e4b861e797ee"
+ },
+ "previous_record": {
+  "s_full": 2.3036211571179,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "pr3l15incub_n10"
+}
