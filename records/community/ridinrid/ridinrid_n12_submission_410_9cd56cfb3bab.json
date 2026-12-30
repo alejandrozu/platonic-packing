@@ -1,0 +1,158 @@
+{
+ "problem": "min/rhombicosidodecahedron_in_rhombicosidodecahedron",
+ "piece": "rhombicosidodecahedron",
+ "container": "rhombicosidodecahedron",
+ "n": 12,
+ "s_full": 2.8333006165004,
+ "pieces": [
+  [
+   2.363898197957487,
+   1.7470773694874315,
+   -2.745114434920895,
+   0.29657705055904515,
+   -0.08679605920906079,
+   0.636009824757066,
+   0.7071067811865199
+  ],
+  [
+   0.6168208284701944,
+   1.0797531953189337,
+   3.824867630239894,
+   0.6203107219774977,
+   0.25263671498894497,
+   0.4798717480877374,
+   0.5666678072968054
+  ],
+  [
+   -3.8248676302398854,
+   -0.616820828470095,
+   -1.0797531953189696,
+   0.7071067811865472,
+   -1.4130832128153975e-15,
+   0.15613807666928844,
+   0.6896527394377665
+  ],
+  [
+   2.7451144349207657,
+   -2.3638981979573908,
+   -1.7470773694875692,
+   0.6203107219775419,
+   -0.6360098247569586,
+   0.1404389738896541,
+   0.43701602444892634
+  ],
+  [
+   -0.6168208284701291,
+   -1.0797531953189523,
+   -3.8248676302398694,
+   0.6203107219775036,
+   -0.43701602444883314,
+   0.6360098247570324,
+   -0.14043897388978033
+  ],
+  [
+   1.0797531953189512,
+   3.8248676302398676,
+   0.6168208284700846,
+   0.6203107219775442,
+   0.06934201746027653,
+   -0.7764487986467715,
+   0.08679605920905573
+  ],
+  [
+   1.7470773694873654,
+   -2.7451144349208563,
+   2.3638981979575253,
+   0.6896527394377665,
+   0.29657705055906036,
+   0.22723503309880366,
+   0.6203107219775089
+  ],
+  [
+   -2.745114434920847,
+   2.363898197957508,
+   1.7470773694875004,
+   0.479871748087762,
+   0.2808779477795327,
+   0.2965770505590935,
+   0.7764487986467766
+  ],
+  [
+   -1.7470773694875399,
+   2.7451144349205796,
+   -2.36389819795768,
+   0.689652739437701,
+   -0.620310721977671,
+   0.2965770505590873,
+   0.22723503309852486
+  ],
+  [
+   -1.079753195318996,
+   -3.8248676302398574,
+   -0.6168208284701001,
+   0.47987174808774224,
+   0.29657705055904576,
+   0.7764487986468069,
+   -0.28087794777953295
+  ],
+  [
+   -2.363898197957505,
+   -1.7470773694874484,
+   2.745114434920884,
+   0.6896527394377622,
+   0.6203107219775537,
+   0.29657705055900274,
+   0.22723503309876955
+  ],
+  [
+   3.8248676302398206,
+   0.6168208284699866,
+   1.079753195318972,
+   0.33943277419789414,
+   0.863244857855864,
+   -0.22723503309876802,
+   -0.29657705055909583
+  ]
+ ],
+ "s": 2.8333,
+ "s_plus": "2.83330+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000061e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ridinrid_n12_submission_410_9cd56cfb3bab",
+ "title": "12 rhombicosidodecahedra in a rhombicosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/410",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5275981665905569,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/410",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, konoha-ily2, FlinnMen, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "16f958d995d034f2684af5aa69624ed6fb2af3a9356ee5a2008069d45a3c2e3d",
+  "method": "57 native records for ridinrid (rhombicosidodecahedra in a rhombicosidodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #349. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 57 discovered / 57 certified / 57 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and rhombicosidodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 15-16, 19-20, 26-28, 31-32, 40, 44, 47, 49-53, 62, 76, 78, 80-81 grew out of packings by Alejandro Zarzuelo (#349); n = 9-10, 99-100 grew out of packings by konoha-ily2, Alejandro Zarzuelo (#349); n = 58, 66, 73 grew out of packings by FlinnMen (#349); n = 7, 42 grew out of packings by konoha-ily2, PingYou Ltd; n = 21, 57 grew out of packings by konoha-ily2 (#349).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 7 | 2.5484682330 | 2.5470120215 | 0.0571% |\n| 9 | 2.6995572818 | 2.6948561574 | 0.174% |\n| 10 | 2.7825616554 | 2.7773118749 | 0.189% |\n| 11 | 2.8404659367 | 2.831550724",
+  "archive": "https://github.com/user-attachments/files/37014658/ridinrid-batch.zip",
+  "archive_sha256": "5689266de4070c52b7cb16263beb562284fbf2f53c49c3eb784835bbc92bef5e"
+ },
+ "previous_record": {
+  "s_full": 2.8364197506513,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "ridinrid_n12"
+}
