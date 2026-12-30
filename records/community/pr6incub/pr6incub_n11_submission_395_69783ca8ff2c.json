@@ -1,0 +1,149 @@
+{
+ "problem": "min/prism6_in_cube",
+ "piece": "prism6",
+ "container": "cube",
+ "n": 11,
+ "s_full": 3.6871735773781,
+ "pieces": [
+  [
+   0.3435808514691603,
+   0.43462479513251123,
+   -0.8435693730316218,
+   0.3535383027238557,
+   -0.6123812267376502,
+   -0.3535369344006881,
+   0.6123818560840855
+  ],
+  [
+   -0.8436913082970768,
+   -0.9704178406212214,
+   0.31383982650224307,
+   5.5904050410958234e-15,
+   -0.4937218463658633,
+   -0.8696198815695758,
+   -2.1820772688561436e-14
+  ],
+  [
+   -0.34358658868880115,
+   0.9775612116750434,
+   0.8435866752915071,
+   0.6123724356957918,
+   0.35355339059327834,
+   -0.6123724356957919,
+   -0.3535533905932783
+  ],
+  [
+   1.343586688688993,
+   -0.8871122808733065,
+   -0.8693473516490932,
+   0.7025381222775925,
+   0.08025077411884803,
+   -0.7025381222775928,
+   -0.08025077411884812
+  ],
+  [
+   -0.8436913082970987,
+   -0.9704178406212325,
+   1.3435694989534308,
+   0.8623856021409828,
+   -1.3366225310347453e-14,
+   -1.295858383375907e-14,
+   0.5062519858923368
+  ],
+  [
+   -1.3435866886890024,
+   0.8703637611478443,
+   0.8858165940431924,
+   0.10275270038148274,
+   -0.6996012311054874,
+   0.10275270038148264,
+   -0.699601231105487
+  ],
+  [
+   -1.3435866886890027,
+   0.8443168616011404,
+   -0.8925832407075759,
+   0.4470387587442034,
+   -0.5478652646230114,
+   -0.44703875874420335,
+   0.5478652646230108
+  ],
+  [
+   1.343583554188965,
+   0.891667897636763,
+   -0.8660254537845388,
+   0.4164280453981061,
+   -0.5714785061626665,
+   -0.41642804539810585,
+   0.5714785061626669
+  ],
+  [
+   1.3435866886890024,
+   0.8435866020620472,
+   0.9775612849045642,
+   0.49999999999999983,
+   -0.5000000000000001,
+   -0.5000000000000001,
+   0.5000000000000002
+  ],
+  [
+   -0.8411178496330958,
+   -0.9775440585906408,
+   -1.2893093385459726,
+   0.5000149186982655,
+   -1.5930427202816093e-05,
+   9.197784257420936e-06,
+   -0.8660167901032805
+  ],
+  [
+   0.5987496968628637,
+   -0.7218205993417929,
+   0.860141190285963,
+   0.6959433138922438,
+   0.24918757675787284,
+   -0.6617443249394281,
+   0.12515152355717377
+  ]
+ ],
+ "s": 3.68717,
+ "s_plus": "3.68717+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "pr6incub_n11_submission_395_69783ca8ff2c",
+ "title": "11 hexagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/395",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.0573713426004745,
+ "density": 0.5701167789222042,
+ "found_by": "joegun, PingYou Ltd",
+ "credit": "joegun, PingYou Ltd (search started from a packing by PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/395",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, PingYou Ltd, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "ed063e868e7b0eb2a1fce33cf76b6d54b124a4f78be240a9f0b105899a552514",
+  "method": "24 native records for pr6incub (hexagonal prisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #326, #355. Where an open submission has the same n (#333), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 24 discovered / 24 certified / 24 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 8, 24, 73-76 grew out of packings by Alejandro Zarzuelo; n = 41, 43-46 grew out of packings by FlinnMen (#333, #355); n = 11, 15, 19, 78 grew out of packings by PingYou Ltd; n = 31-32, 55, 67 grew out of packings by konoha-ily2; n = 47-48 grew out of packings by Alejandro Zarzuelo, PingYou Ltd; n = 18 grew out of packings by konoha-ily2, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 7 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b",
+  "archive": "https://github.com/user-attachments/files/37014415/pr6incub-batch.zip",
+  "archive_sha256": "25132d10fc3130111831559828192f2496048b35d4c31020348153677098c300"
+ },
+ "previous_record": {
+  "s_full": 3.7250030797574,
+  "found_by": "PingYou Ltd (community contribution, https://github.com/alejandrozu/platonic-packing/issues/68) (their packing for n + 1 minus one piece)",
+  "date": "2026-10-15"
+ },
+ "case_id": "pr6incub_n11"
+}
