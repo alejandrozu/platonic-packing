@@ -1,0 +1,149 @@
+{
+ "problem": "min/antiprism6_in_antiprism6",
+ "piece": "antiprism6",
+ "container": "antiprism6",
+ "n": 11,
+ "s_full": 2.7659114442873,
+ "pieces": [
+  [
+   1.4052636717052485,
+   -0.9486026974022633,
+   -0.5775112088903288,
+   0.4859637496131748,
+   -0.03533111484161036,
+   0.08742680799906187,
+   0.8688771487552471
+  ],
+  [
+   1.4569618441154157,
+   -0.646049019347538,
+   0.28428999300983143,
+   0.4803566165068427,
+   -0.01559484291104966,
+   0.0706693273868547,
+   0.874082472092518
+  ],
+  [
+   1.1567804556006003,
+   1.1873259918011834,
+   0.3330659784719991,
+   0.025827362627438358,
+   0.2725885521941909,
+   -0.9569417869100386,
+   -0.09638902955112727
+  ],
+  [
+   -0.27867337493761773,
+   1.6517314337585236,
+   -0.49710513348905433,
+   0.9900829120053012,
+   -0.06939651372930031,
+   0.12019828764730046,
+   -0.021732990681885854
+  ],
+  [
+   1.487649740984333,
+   0.9043102339201587,
+   -0.6573736216590566,
+   0.05387841017427386,
+   -0.9665688843246831,
+   -0.25061455723588477,
+   0.005835449759127795
+  ],
+  [
+   -0.8947034696593952,
+   -1.582593692502744,
+   0.08748396766281168,
+   0.7712295109103009,
+   0.45631977487089675,
+   -0.4419332012730228,
+   -0.04089437828614318
+  ],
+  [
+   0.3502165319240393,
+   -1.5957631002515436,
+   0.10936457527530206,
+   0.5263921258940163,
+   -0.03207021767553869,
+   0.7879215127837927,
+   0.3179033196233111
+  ],
+  [
+   -0.08469082467998792,
+   -0.1672901151677308,
+   -0.21770555651106507,
+   0.3465101439944187,
+   -0.1548950474051261,
+   0.6846863942028977,
+   -0.6222079925489268
+  ],
+  [
+   -0.739650530155251,
+   1.5304295961938106,
+   0.5394450152236023,
+   0.5175984312896682,
+   -0.1314502222847401,
+   -0.008299682032761607,
+   -0.8454252292579884
+  ],
+  [
+   -1.6213030399717332,
+   0.32654627961442956,
+   -0.1680520299438796,
+   0.020030895361268827,
+   0.7099525976415401,
+   0.703679497757382,
+   -0.02003089536126887
+  ],
+  [
+   -1.7409650945093558,
+   -0.04320790084030497,
+   0.7554565308191461,
+   1.9571371152930897e-16,
+   -0.2588190451025202,
+   0.9659258262890684,
+   -3.900207219413696e-17
+  ]
+ ],
+ "s": 2.76591,
+ "s_plus": "2.76591+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap6inap6_n11_submission_369_00c61cbbbcc2",
+ "title": "11 hexagonal antiprisms in a hexagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.5198497882012574,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "65ea666620f8ddf82f3047d7eb48e01591b741b910f2d0d748f3d61b87d65312",
+  "method": "67 native records for ap6inap6 (hexagonal antiprisms in a hexagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 67 discovered / 67 certified / 67 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism6 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 25, 27-28, 57, 63-64, 69-70 grew out of packings by FlinnMen (#341); n = 48, 56, 88-91 grew out of packings by konoha-ily2; n = 5, 8 grew out of packings by Alejandro Zarzuelo, PingYou Ltd; n = 10 grew out of packings by konoha-ily2, Alejandro Zarzuelo, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 4 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it a",
+  "archive": "https://github.com/user-attachments/files/36992351/ap6inap6-batch.zip",
+  "archive_sha256": "ca7a99014819a9ad41bf1a95bf854d4a2bdafdb333ba2557e65afcc6ea9a358f"
+ },
+ "previous_record": {
+  "s_full": 2.8062338707222,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by joegun)",
+  "date": "2026-12-20"
+ },
+ "case_id": "ap6inap6_n11"
+}

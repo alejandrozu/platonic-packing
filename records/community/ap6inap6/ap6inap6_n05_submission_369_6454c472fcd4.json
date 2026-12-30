@@ -1,0 +1,95 @@
+{
+ "problem": "min/antiprism6_in_antiprism6",
+ "piece": "antiprism6",
+ "container": "antiprism6",
+ "n": 5,
+ "s_full": 2.147235448922,
+ "pieces": [
+  [
+   -0.9686292079923854,
+   0.2816455133512707,
+   0.49078701677425085,
+   2.1608929765952138e-09,
+   0.9662019050187184,
+   -0.25778649836288864,
+   1.253823994680317e-08
+  ],
+  [
+   -0.9706707329934591,
+   0.5563667111805612,
+   -0.423205282211526,
+   0.024264245194282098,
+   -0.2586666193412961,
+   0.9653569665860751,
+   -0.024264243392870904
+  ],
+  [
+   0.5160581540774314,
+   -0.9854319195546604,
+   0.4415171638620243,
+   0.007457823792964413,
+   -0.2592030886157195,
+   0.9653912668550689,
+   0.02788981169369495
+  ],
+  [
+   0.9576184905648019,
+   0.5731428303839408,
+   -0.41246209199844464,
+   0.042186976071637905,
+   0.263216212850614,
+   -0.9637076390575013,
+   -0.01432029206155381
+  ],
+  [
+   7.598598034695394e-09,
+   -1.1472352210069017,
+   -0.4907870317634879,
+   0.5000000000020093,
+   3.480190155768337e-11,
+   6.007300065682826e-12,
+   0.8660254037832786
+  ]
+ ],
+ "s": 2.14723,
+ "s_plus": "2.14723+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap6inap6_n05_submission_369_6454c472fcd4",
+ "title": "5 hexagonal antiprisms in a hexagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7099759466766968,
+ "density": 0.5050460737820053,
+ "found_by": "joegun, Alejandro Zarzuelo, PingYou Ltd",
+ "credit": "joegun, Alejandro Zarzuelo, PingYou Ltd (search started from a packing by Alejandro Zarzuelo, PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "690120a8c6b394f8afcf84a303e3b8aa3b244e692081e4c670ac9db771fd86e3",
+  "method": "67 native records for ap6inap6 (hexagonal antiprisms in a hexagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 67 discovered / 67 certified / 67 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism6 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 25, 27-28, 57, 63-64, 69-70 grew out of packings by FlinnMen (#341); n = 48, 56, 88-91 grew out of packings by konoha-ily2; n = 5, 8 grew out of packings by Alejandro Zarzuelo, PingYou Ltd; n = 10 grew out of packings by konoha-ily2, Alejandro Zarzuelo, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 4 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it a",
+  "archive": "https://github.com/user-attachments/files/36992351/ap6inap6-batch.zip",
+  "archive_sha256": "ca7a99014819a9ad41bf1a95bf854d4a2bdafdb333ba2557e65afcc6ea9a358f"
+ },
+ "previous_record": {
+  "s_full": 2.1472447994664,
+  "found_by": "Alejandro Zarzuelo (arrows procedure of PingYou Ltd: kicks with fixed-orientation LP and free tightening, scripts/patterns/)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap6inap6_n05"
+}

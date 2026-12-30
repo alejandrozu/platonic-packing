@@ -1,0 +1,158 @@
+{
+ "problem": "min/antiprism6_in_antiprism6",
+ "piece": "antiprism6",
+ "container": "antiprism6",
+ "n": 12,
+ "s_full": 2.8418930709568,
+ "pieces": [
+  [
+   1.5182345953439111,
+   -0.9653396832372363,
+   -0.787961458443705,
+   0.5000000000000001,
+   1.7225108836696734e-16,
+   -7.503545158765315e-17,
+   0.8660254037844386
+  ],
+  [
+   1.7707549515884726,
+   -0.16847159139619902,
+   0.617507236813218,
+   0.4915870261262806,
+   -0.0029935732118810425,
+   -0.08899752174388458,
+   0.8662636292648974
+  ],
+  [
+   0.952936443524793,
+   1.5348578644716528,
+   0.6560622304912255,
+   0.03748128949697375,
+   -0.28846102966272996,
+   0.9548754956276959,
+   -0.05998479101675611
+  ],
+  [
+   -0.09309803201544267,
+   1.7881426632893676,
+   -0.7879614584437045,
+   1.0,
+   7.967183707616006e-17,
+   1.914022448427953e-17,
+   -1.182057040267318e-17
+  ],
+  [
+   1.5025669209032368,
+   0.8755503312369567,
+   -0.35983216082638564,
+   0.016081364179100513,
+   -0.8943895080799905,
+   -0.4329092672322572,
+   -0.11134794073983607
+  ],
+  [
+   -0.7917762013348549,
+   -1.5410043411691328,
+   0.45665366327969076,
+   0.9528005623059311,
+   -0.06700810736855616,
+   -0.2104060103189853,
+   0.20835141669312612
+  ],
+  [
+   0.6055005277282621,
+   -1.6189602434043608,
+   0.1849279837844245,
+   0.23494771037191192,
+   0.30926540818330434,
+   0.9187874107165853,
+   0.0705986869631678
+  ],
+  [
+   -0.06643482036097009,
+   -0.09507353447948115,
+   0.20742467074841545,
+   0.03562529368096631,
+   0.1837092834255613,
+   0.7350944479929299,
+   -0.6516271097517209
+  ],
+  [
+   -0.843129442650554,
+   1.486246889231486,
+   0.228843738388561,
+   0.7172174102377148,
+   -0.031815081621810626,
+   -0.1076919842482756,
+   -0.6877422653596129
+  ],
+  [
+   -1.6293540805609334,
+   0.6679200304019487,
+   -0.5693711696754292,
+   0.08190705060290275,
+   0.7150553013227435,
+   0.6894043705789134,
+   -0.08190705060290246
+  ],
+  [
+   -1.8418928361691747,
+   8.917470946204824e-10,
+   0.7879614577084576,
+   1.3379764930830125e-15,
+   0.2588190451025221,
+   -0.965925826289068,
+   -2.8271619722760085e-15
+  ],
+  [
+   -1.085921215233081,
+   -1.2149359294174678,
+   -0.7879614584437047,
+   1.0,
+   3.4745804719936224e-17,
+   3.7298296569076236e-18,
+   1.5296867038748322e-16
+  ]
+ ],
+ "s": 2.84189,
+ "s_plus": "2.84189+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap6inap6_n12_submission_369_704d94fe15b7",
+ "title": "12 hexagonal antiprisms in a hexagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5228270471537438,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/369",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "20fc80094f932eaf18058ec9adac496a07ba71728861032f9017e53faf55869c",
+  "method": "67 native records for ap6inap6 (hexagonal antiprisms in a hexagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 67 discovered / 67 certified / 67 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism6 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 25, 27-28, 57, 63-64, 69-70 grew out of packings by FlinnMen (#341); n = 48, 56, 88-91 grew out of packings by konoha-ily2; n = 5, 8 grew out of packings by Alejandro Zarzuelo, PingYou Ltd; n = 10 grew out of packings by konoha-ily2, Alejandro Zarzuelo, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 4 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it a",
+  "archive": "https://github.com/user-attachments/files/36992351/ap6inap6-batch.zip",
+  "archive_sha256": "ca7a99014819a9ad41bf1a95bf854d4a2bdafdb333ba2557e65afcc6ea9a358f"
+ },
+ "previous_record": {
+  "s_full": 2.8696077893357,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/217)",
+  "date": "2026-12-20"
+ },
+ "case_id": "ap6inap6_n12"
+}
