@@ -1,0 +1,140 @@
+{
+ "problem": "min/antiprism6_in_cube",
+ "piece": "antiprism6",
+ "container": "cube",
+ "n": 10,
+ "s_full": 3.4969132722549,
+ "pieces": [
+  [
+   0.7826040781144725,
+   1.3149615075412824,
+   -0.3204118696664445,
+   0.08628516605440034,
+   0.09090616796293055,
+   0.7018225346331968,
+   -0.7012389525877007
+  ],
+  [
+   0.8266759936126339,
+   -0.7484564699158504,
+   1.1918322091015023,
+   0.25803891514191457,
+   -0.07494050766246356,
+   0.020080248508535632,
+   -0.9630143416395789
+  ],
+  [
+   -0.7758289224634094,
+   1.2923046700352858,
+   0.7762056995622167,
+   0.5649607620965998,
+   -0.5620542389627547,
+   -0.41541247169701084,
+   -0.4385736518691107
+  ],
+  [
+   -0.7826039639754605,
+   -1.3149615075412748,
+   0.32041189844848766,
+   0.4348379925740473,
+   0.4319831056103948,
+   -0.5605438412469347,
+   0.5568636446397831
+  ],
+  [
+   -0.784992081415973,
+   0.41769342360794637,
+   0.7848858637846271,
+   0.6443625943280297,
+   0.6775184376489808,
+   0.24296441784074593,
+   -0.258329064063343
+  ],
+  [
+   0.7758290366024292,
+   -1.2923046700352911,
+   -0.7762056707801784,
+   0.07873063405711102,
+   0.09733554290085211,
+   0.7085571980516273,
+   -0.6944594850949828
+  ],
+  [
+   0.7849921955549852,
+   -0.41769342360794587,
+   -0.7848858350025791,
+   0.6892669530391725,
+   0.7173163753316015,
+   0.05933093099000371,
+   -0.08275340329610319
+  ],
+  [
+   -0.8266758794736216,
+   0.7484564699158507,
+   -1.1918321803194558,
+   0.020080248508535396,
+   -0.9630143416395789,
+   -0.25803891514191496,
+   0.07494050766246342
+  ],
+  [
+   0.7849921955549845,
+   0.4197622210036944,
+   -0.25168209858554447,
+   0.41630002602363037,
+   0.4100402811333298,
+   -0.5915487380927371,
+   0.5555459896729658
+  ],
+  [
+   -0.784992081415973,
+   -0.41976222100369226,
+   0.2516821273675922,
+   0.41004028113332647,
+   -0.4163000260236304,
+   -0.5555459896729671,
+   -0.5915487380927382
+  ]
+ ],
+ "s": 3.49691,
+ "s_plus": "3.49691+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap6incub_n10_submission_368_6cfa82470463",
+ "title": "10 hexagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/368",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.8592565711431837,
+ "density": 0.5466442690968447,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #341)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/368",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "f52b973e445d2d197b5ddfc3e70136d392cfa3424461303236d95e3c06f7d31e",
+  "method": "20 native records for ap6incub (hexagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #339. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 20 discovered / 20 certified / 20 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 9-10, 13, 21-24, 29-31, 46-47, 73-80 grew out of packings by FlinnMen (#341).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 3.4594364645 | 3.4223992087 | 1.07% |\n| 10 | 3.5693126824 | 3.4969132723 | 2.03% |\n| 13 | 3.6740707820 | 3.6430515327 | 0.844% |\n| 21 | 4.4412239285 | 4.2779990670 | 3.67% |\n| 22 | 4.4952853277 | 4.4312006137 | 1.43% |\n| 23 | 4.4977476916 | 4.4413117020 | 1.26% |\n| 24 | 4.5031621714 | 4.4603374637 | 0.951% |\n| 29 | 4.8118792605 | 4.6364139029 | 3.6",
+  "archive": "https://github.com/user-attachments/files/36992337/ap6incub-batch.zip",
+  "archive_sha256": "e97f6863b419aa47c6b9c94e108058b0e88b027fa534a8aecded90938abc20db"
+ },
+ "previous_record": {
+  "s_full": 3.5015341539341,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "ap6incub_n10"
+}
