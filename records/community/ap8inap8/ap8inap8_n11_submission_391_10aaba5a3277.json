@@ -1,0 +1,149 @@
+{
+ "problem": "min/antiprism8_in_antiprism8",
+ "piece": "antiprism8",
+ "container": "antiprism8",
+ "n": 11,
+ "s_full": 2.8473586923575,
+ "pieces": [
+  [
+   0.9236792299288229,
+   -2.2299589241643036,
+   -0.7946371494433832,
+   1.6471664371732292e-11,
+   -0.8314696122779923,
+   -0.5555702330563485,
+   -1.0759603577758507e-11
+  ],
+  [
+   -1.650227819465667,
+   -1.6225932209040046,
+   -0.06565852039770403,
+   0.7071067811861108,
+   9.982857712642573e-12,
+   5.836656077680615e-14,
+   -0.7071067811869842
+  ],
+  [
+   1.1306664409777648e-11,
+   2.4136901464887375,
+   0.7946371494750174,
+   0.7071067811817632,
+   -5.934066877435013e-13,
+   -1.8858781074654475e-13,
+   0.7071067811913319
+  ],
+  [
+   2.2215760381088034,
+   0.36002312208764486,
+   -0.6699037895303495,
+   0.029455544126454822,
+   0.19851932254944357,
+   0.9786786682251941,
+   0.04370942524999546
+  ],
+  [
+   -1.6993904023910464,
+   -1.6990884863631237,
+   0.7946371494794473,
+   2.8270513864019417e-12,
+   -0.1945912926207682,
+   0.9808844115573346,
+   2.01635958458724e-12
+  ],
+  [
+   -2.049508288122469,
+   0.8537410717919075,
+   0.7759384947996907,
+   0.0015029299871149478,
+   0.5559717631009576,
+   -0.8311661970888072,
+   0.0074761388962831035
+  ],
+  [
+   0.8477703780413441,
+   -2.051747871976482,
+   0.7776490947660821,
+   0.0010096637080328362,
+   -0.9806778231616617,
+   0.19551120917310877,
+   0.0067345991543903035
+  ],
+  [
+   -2.229958924139488,
+   0.9236792298981756,
+   -0.7946371494383901,
+   1.8459073344858933e-11,
+   -0.5555702329789631,
+   0.8314696123296995,
+   -1.1381760277531875e-11
+  ],
+  [
+   0.3703175580433033,
+   2.1566713189207087,
+   -0.44605656888655587,
+   0.3087678694947708,
+   0.14640502985215514,
+   0.047708491908323894,
+   -0.9385903631518295
+  ],
+  [
+   2.4136901465119074,
+   -1.187035596858746e-11,
+   0.794637149474936,
+   3.140033985760104e-13,
+   -0.8314696122986679,
+   0.5555702330254053,
+   5.519522410147628e-13
+  ],
+  [
+   0.05442186855010773,
+   0.05442186852627286,
+   -0.16733335941699362,
+   0.9510703761595809,
+   0.218477847379551,
+   -0.21847784738062367,
+   -3.6610303025800856e-13
+  ]
+ ],
+ "s": 2.84735,
+ "s_plus": "2.84735+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap8inap8_n11_submission_391_10aaba5a3277",
+ "title": "11 octagonal antiprisms in an octagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4765035541515275,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, konoha-ily2, Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "981b00f39402e010bf3b6ce0fd60fca6bb6807a7f04bb14093e60723fc042a5a",
+  "method": "74 native records for ap8inap8 (octagonal antiprisms in an octagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism8 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 16, 35-37, 45, 47, 53, 57, 62, 64-67, 69-71, 73-75, 77, 98 grew out of packings by Alejandro Zarzuelo; n = 49, 94 grew out of packings by konoha-ily2; n = 46 grew out of packings by Trainjumper.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 8 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of the value. Conjectures from the numerics, not proofs: n17 = 3, n18 = 3, n42 = 4, n43 = 4, n44 = 4, n90 = 5, n9",
+  "archive": "https://github.com/user-attachments/files/37008843/ap8inap8-batch.zip",
+  "archive_sha256": "df6625af7d86defb5ee4985971cc07c96413de19ac6163693a6a21d72f960876"
+ },
+ "previous_record": {
+  "s_full": 2.8918183271688,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap8inap8_n11"
+}

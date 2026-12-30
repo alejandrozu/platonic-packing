@@ -1,0 +1,140 @@
+{
+ "problem": "min/antiprism8_in_antiprism8",
+ "piece": "antiprism8",
+ "container": "antiprism8",
+ "n": 10,
+ "s_full": 2.7000544709244,
+ "pieces": [
+  [
+   1.374041373057909,
+   -1.5682731628504483,
+   -0.4857568834284692,
+   0.020630203105379524,
+   0.8199532453619368,
+   0.5625782271793195,
+   -0.10371503480225285
+  ],
+  [
+   -1.1224892755509175,
+   -1.8187301263319413,
+   -0.42962042157307,
+   0.7114191190297017,
+   0.006159009618718813,
+   -0.04162744746011399,
+   -0.7015069916240858
+  ],
+  [
+   -1.6320502899716354e-10,
+   2.2212279052835893,
+   0.7312745648235218,
+   0.7071067811865472,
+   4.198035187260708e-16,
+   -1.8819499758869705e-16,
+   0.707106781186548
+  ],
+  [
+   2.0521469992992603,
+   0.8500271183725807,
+   -0.7312745649309841,
+   2.345191604485093e-16,
+   -0.19509032201612828,
+   -0.9807852804032305,
+   -8.129484088609207e-16
+  ],
+  [
+   -1.2507294896165129,
+   -1.733042754771106,
+   0.4296204214655928,
+   0.03119019519176494,
+   -0.18803846061927246,
+   0.9812597818857178,
+   -0.028248000025270396
+  ],
+  [
+   -1.9747183448953338,
+   0.669296544210567,
+   0.4857568833210048,
+   0.0879253609327408,
+   -0.5422486540552496,
+   0.8335370318414587,
+   0.05874984790660161
+  ],
+  [
+   1.2533638982452786,
+   -1.7271079612255442,
+   0.5311630168761029,
+   0.047478172597396895,
+   0.9752218521967104,
+   -0.2040568347888244,
+   -0.0710561067100911
+  ],
+  [
+   -2.0752812938941916,
+   0.4970216493748374,
+   -0.5311630169835639,
+   0.07105610671009258,
+   -0.8338759564762398,
+   0.5452960132229578,
+   0.04747817259739772
+  ],
+  [
+   -0.13479321577585895,
+   2.092495553238549,
+   -0.30642828437930764,
+   0.37252534940950266,
+   -0.06223855861995539,
+   0.04329216666055853,
+   -0.924920004202565
+  ],
+  [
+   1.9847969444829843,
+   0.6762306870096451,
+   0.3064282842718601,
+   0.027697631086473634,
+   -0.8344718352968994,
+   0.5458103207369465,
+   0.07057401154429223
+  ]
+ ],
+ "s": 2.70005,
+ "s_plus": "2.70005+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap8inap8_n10_submission_391_fa56572bec50",
+ "title": "10 octagonal antiprisms in an octagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.154434690031884,
+ "density": 0.5080218864972956,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, konoha-ily2, Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "ee9493f9de07bdf2baae113d339355e2d86e879072f9982a7a84580133851c24",
+  "method": "74 native records for ap8inap8 (octagonal antiprisms in an octagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism8 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 16, 35-37, 45, 47, 53, 57, 62, 64-67, 69-71, 73-75, 77, 98 grew out of packings by Alejandro Zarzuelo; n = 49, 94 grew out of packings by konoha-ily2; n = 46 grew out of packings by Trainjumper.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 8 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of the value. Conjectures from the numerics, not proofs: n17 = 3, n18 = 3, n42 = 4, n43 = 4, n44 = 4, n90 = 5, n9",
+  "archive": "https://github.com/user-attachments/files/37008843/ap8inap8-batch.zip",
+  "archive_sha256": "df6625af7d86defb5ee4985971cc07c96413de19ac6163693a6a21d72f960876"
+ },
+ "previous_record": {
+  "s_full": 2.7081761114106,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by Alejandro Zarzuelo (arrows procedure of PingYou Ltd: kicks with fixed-orientation LP and free tightening, scripts/patterns/))",
+  "date": "2026-12-20"
+ },
+ "case_id": "ap8inap8_n10"
+}

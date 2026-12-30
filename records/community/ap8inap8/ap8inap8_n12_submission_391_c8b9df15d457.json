@@ -1,0 +1,158 @@
+{
+ "problem": "min/antiprism8_in_antiprism8",
+ "piece": "antiprism8",
+ "container": "antiprism8",
+ "n": 12,
+ "s_full": 2.909987992198,
+ "pieces": [
+  [
+   -2.3055591694853907,
+   -0.9549938750118432,
+   -0.8215769979900882,
+   2.6968703717411314e-17,
+   -0.19509032201612905,
+   0.9807852804032303,
+   -1.7414273303215585e-17
+  ],
+  [
+   -1.764598593304669,
+   -1.7645985906987578,
+   0.8215770040896849,
+   3.95592257801378e-17,
+   0.9807852804032305,
+   -0.19509032201612844,
+   -8.468817527783367e-18
+  ],
+  [
+   -2.3134308111791557,
+   0.6450401755833876,
+   -0.037630303273768456,
+   0.11052747346109146,
+   0.5691341683347547,
+   -0.8049564876225507,
+   0.12615478222636392
+  ],
+  [
+   1.0800117378633367,
+   -2.086307557220634,
+   0.25041683394752345,
+   0.9607890540447926,
+   -0.023938480925367402,
+   -0.0878136985339766,
+   -0.2619162024550645
+  ],
+  [
+   0.9728251280819215,
+   2.092561899847669,
+   0.8215770040896847,
+   1.2427958199026815e-16,
+   -0.8314696123025452,
+   -0.5555702330196024,
+   4.950104227491271e-17
+  ],
+  [
+   -0.03820344978998465,
+   -0.09915658705446422,
+   -0.023302982949226135,
+   0.8082821851082984,
+   -0.16166505911324058,
+   -0.3910571937045391,
+   -0.4094124926652795
+  ],
+  [
+   -1.5328283260427258,
+   1.7897645917834042,
+   0.44659272619537244,
+   0.1246047605477224,
+   0.6599028454500842,
+   -0.7323912090533381,
+   0.11227201395324139
+  ],
+  [
+   2.4865648408215253,
+   0.02161788068263564,
+   0.8215770040896839,
+   4.0227659128055482e-16,
+   3.7996356283537526e-16,
+   -1.1805195397164571e-16,
+   1.0
+  ],
+  [
+   -0.4241064731527221,
+   2.3055591694853916,
+   -0.8215769979900882,
+   4.550499681894622e-16,
+   4.144146888537097e-18,
+   -2.225034431384943e-17,
+   1.0
+  ],
+  [
+   2.0403040943696897,
+   1.3482407894483763,
+   -0.03871866577351876,
+   0.3826834323650899,
+   -1.839145349834374e-18,
+   -6.395341747164568e-18,
+   0.9238795325112867
+  ],
+  [
+   2.130845919378638,
+   -1.1579508478365879,
+   -0.6455142553674054,
+   0.07357736783908005,
+   -0.8242317584507423,
+   0.5612433321369857,
+   -0.015306908075876674
+  ],
+  [
+   -0.12558548803885802,
+   -2.305559166879482,
+   -0.821576997990088,
+   0.7071067811865476,
+   9.768656708080366e-18,
+   -3.4251523181271655e-18,
+   0.7071067811865476
+  ]
+ ],
+ "s": 2.90998,
+ "s_plus": "2.90998+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "ap8inap8_n12_submission_391_c8b9df15d457",
+ "title": "12 octagonal antiprisms in an octagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.48697610901871424,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/391",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, konoha-ily2, Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "546153ce0cc55956e67321d8ad0ced157ea5606d8b91c10d323faa70e36dc54e",
+  "method": "74 native records for ap8inap8 (octagonal antiprisms in an octagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 74 discovered / 74 certified / 74 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism8 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 16, 35-37, 45, 47, 53, 57, 62, 64-67, 69-71, 73-75, 77, 98 grew out of packings by Alejandro Zarzuelo; n = 49, 94 grew out of packings by konoha-ily2; n = 46 grew out of packings by Trainjumper.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 8 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of the value. Conjectures from the numerics, not proofs: n17 = 3, n18 = 3, n42 = 4, n43 = 4, n44 = 4, n90 = 5, n9",
+  "archive": "https://github.com/user-attachments/files/37008843/ap8inap8-batch.zip",
+  "archive_sha256": "df6625af7d86defb5ee4985971cc07c96413de19ac6163693a6a21d72f960876"
+ },
+ "previous_record": {
+  "s_full": 2.9131474961765,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "ap8inap8_n12"
+}
