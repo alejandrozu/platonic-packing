@@ -1,0 +1,167 @@
+{
+ "problem": "min/truncated_cube_in_truncated_cube",
+ "piece": "truncated_cube",
+ "container": "truncated_cube",
+ "n": 13,
+ "s_full": 2.9652667431161,
+ "pieces": [
+  [
+   -0.04192694991768688,
+   2.3722867124556224,
+   -2.372286712455656,
+   0.5,
+   -0.5,
+   0.49999999999999994,
+   0.5
+  ],
+  [
+   -2.3717984833890204,
+   2.3722867124556215,
+   0.041926949917651404,
+   0.5000000000000018,
+   -0.499999999999998,
+   -0.499999999999998,
+   0.5000000000000024
+  ],
+  [
+   0.015296119407510442,
+   0.039905946768578136,
+   0.010151335283031731,
+   0.12870095847968904,
+   0.6437969650894518,
+   -0.75371758564977,
+   -0.029518335154646237
+  ],
+  [
+   -0.041926949917729564,
+   -2.3722867124556095,
+   -2.3722867124556566,
+   0.7071067811865475,
+   0.7071067811865478,
+   -3.252101681072337e-15,
+   -3.0599088970694814e-15
+  ],
+  [
+   -1.9086803898345885,
+   0.1371740278388573,
+   -2.372286712455686,
+   0.3366068073094628,
+   0.33660680730943765,
+   -0.6218487414741065,
+   -0.6218487414741202
+  ],
+  [
+   2.3722867124556197,
+   2.3722867124556224,
+   -0.1643034606501271,
+   0.7071067811865476,
+   7.98695605786134e-18,
+   -8.543789608142945e-17,
+   -0.7071067811865475
+  ],
+  [
+   -0.014463520763081637,
+   -2.3722867124555953,
+   2.3722867124555815,
+   0.7071067811865493,
+   5.075324569733032e-15,
+   4.1427594370366554e-15,
+   0.7071067811865457
+  ],
+  [
+   2.372286712455598,
+   -2.3722867124555997,
+   -0.04192694991775756,
+   1.731956696266227e-15,
+   0.707106781186553,
+   -0.7071067811865422,
+   -6.349196959325842e-15
+  ],
+  [
+   1.9604506796036067,
+   7.533640496498059e-07,
+   2.3722867124555242,
+   0.3720599822048339,
+   0.3720599822048229,
+   0.6013080488749124,
+   0.6013080488748936
+  ],
+  [
+   -1.9459477271061087,
+   -2.3722867124555997,
+   0.09220134515699724,
+   0.17170669037877018,
+   0.6859422807198643,
+   -0.6859422807198645,
+   -0.17170669037877004
+  ],
+  [
+   0.38497217954291585,
+   2.3722867124556255,
+   2.372286712455593,
+   1.6670772641214154e-15,
+   -0.7071067811865552,
+   -6.86872877512075e-16,
+   0.7071067811865398
+  ],
+  [
+   -2.3722867124556113,
+   0.10489618592544844,
+   1.8747934343489663,
+   0.6457094182029594,
+   0.2882001860582302,
+   -0.28820018605823267,
+   0.645709418202954
+  ],
+  [
+   2.3722867124556077,
+   -0.1251304936280959,
+   -1.8821158091337205,
+   0.33256123353738865,
+   0.9430816645169657,
+   -4.506218880582656e-15,
+   -2.0925479672993765e-15
+  ]
+ ],
+ "s": 2.96526,
+ "s_plus": "2.96526+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "tcuintcu_n13_submission_372_80f5301a6c85",
+ "title": "13 truncated cubes in a truncated cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/372",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.49859974486160363,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/372",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "d1dbcce7a654a6a9ec2c5d74a3ec5ef1818b504b99928c60c1ffe29c3d9e324d",
+  "method": "22 native records for tcuintcu (truncated cubes in a truncated cube), each more than 1e-6 relative below the archive's current certified s_full. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 22 discovered / 22 certified / 22 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 64-71, 73-74 grew out of packings by FlinnMen (#342); n = 58 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 10 | 2.7905043025 | 2.7904247891 | 0.00285% |\n| 13 | 2.9657395274 | 2.9652667431 | 0.0159% |\n| 14 | 2.9918457457 | 2.9877471353 | 0.137% |\n| 22 | 3.0482497298 | 3.0481356142 | 0.00374% |\n| 27 | 3.4852814092 | 3.4802348321 | 0.145% |\n| 29 | 3.6979691442 | 3.6957525737 | 0.0599% |\n| 31 | 3.7825055418 | 3.7802241172 | 0.0603% |\n| 58 | 4.1934897746 | 4.1870541719 | 0.153% ",
+  "archive": "https://github.com/user-attachments/files/36992386/tcuintcu-batch.zip",
+  "archive_sha256": "5990b724bef9ba831debcbeff8b7a34230fe3908e2005d56457210d047cb0356"
+ },
+ "previous_record": {
+  "s_full": 2.9657395274017,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/222)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tcuintcu_n13"
+}
