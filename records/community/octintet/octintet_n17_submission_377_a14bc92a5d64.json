@@ -1,0 +1,203 @@
+{
+ "problem": "min/octahedron_in_tetrahedron",
+ "piece": "octahedron",
+ "container": "tetrahedron",
+ "n": 17,
+ "s_full": 4.9932037983442,
+ "pieces": [
+  [
+   -1.0152204220397758,
+   0.3525525065241752,
+   -0.3523934207639959,
+   0.7294272378084872,
+   0.021422192481332838,
+   -0.683464043242711,
+   0.018812123928446674
+  ],
+  [
+   -1.0582571784361172,
+   -0.31771136927981525,
+   0.31771136927981464,
+   0.7071067811865334,
+   0.7071067811865617,
+   -2.7171059572891663e-15,
+   3.2949249371563925e-15
+  ],
+  [
+   0.3345729257311722,
+   0.35574667249220226,
+   1.0326582215043059,
+   0.7197138708097494,
+   -0.026198550530280213,
+   0.004451021610473396,
+   -0.6937620402708575
+  ],
+  [
+   -0.346071172297207,
+   0.36156851869558543,
+   0.3430518615253604,
+   0.7330361490115245,
+   0.6772775793454467,
+   0.06286560021715468,
+   -0.0010005336891032773
+  ],
+  [
+   -0.32562452447004936,
+   0.3319815686151485,
+   -1.0519001342910417,
+   0.9999694130594426,
+   0.004515637480051574,
+   0.004515637480051538,
+   -0.004515637480051771
+  ],
+  [
+   1.0575671166844807,
+   0.34389498583550404,
+   0.34458504714439053,
+   0.0006903986909899275,
+   0.7074517277499753,
+   -3.022946586093394e-17,
+   0.7067613290589847
+  ],
+  [
+   1.058257178214752,
+   1.058257178436114,
+   1.058257178214729,
+   0.7071067811865476,
+   9.817242210540788e-16,
+   0.7071067811865475,
+   -2.551127747829969e-16
+  ],
+  [
+   0.37618706438745786,
+   -0.3168504648595385,
+   -0.9989205789082212,
+   0.497726887789696,
+   0.5067581627497989,
+   0.4977268877896951,
+   0.4977268877896954
+  ],
+  [
+   -0.34395856607275427,
+   -1.0110306900594717,
+   0.3577461125754327,
+   0.5406025732230328,
+   -0.5184288829919671,
+   -0.4449714506228393,
+   0.4908979112146872
+  ],
+  [
+   -1.0454368269610752,
+   -1.051805446328933,
+   1.0518885586255082,
+   0.006397758021527625,
+   -0.7102839527601843,
+   0.7038861947386568,
+   4.335074948396664e-17
+  ],
+  [
+   -0.3452898407955691,
+   1.0309879460847553,
+   -0.3368021937851976,
+   0.02873254949836315,
+   0.6927630585763909,
+   -0.019301010922775023,
+   -0.7203341281992457
+  ],
+  [
+   0.3504445088439945,
+   -1.046778484351736,
+   -0.3505048214513353,
+   0.7130061885525372,
+   -0.0057076058169408285,
+   0.005865278894348359,
+   -0.7011099748435433
+  ],
+  [
+   1.0582333865263707,
+   -1.0518546706543144,
+   -1.0518467403129068,
+   0.7071266072019754,
+   1.5861123650171187e-05,
+   7.930561825018627e-06,
+   -0.7070869543928485
+  ],
+  [
+   0.35343106792329015,
+   1.0370283617497924,
+   0.34955335411559296,
+   0.020199842232212727,
+   0.9997437333313267,
+   0.009967862411780146,
+   -0.0022529441792214157
+  ],
+  [
+   -1.0582571784361023,
+   1.0582571784361343,
+   -1.0582571784361057,
+   0.7071067811865477,
+   -0.7071067811865474,
+   -3.796010549295112e-15,
+   4.0839128030419676e-15
+  ],
+  [
+   -0.3384012317246933,
+   -0.3163843121578212,
+   1.0190746289583505,
+   0.9991342754665716,
+   -0.034473579860131866,
+   0.021219657306445185,
+   0.009591560004154004
+  ],
+  [
+   0.3487607908248264,
+   -0.29343342377397186,
+   0.18251286855396118,
+   0.6277598823751779,
+   -0.2654912923058264,
+   0.17573432084280532,
+   -0.710316374771132
+  ]
+ ],
+ "s": 4.9932,
+ "s_plus": "4.99320+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-30",
+ "record_id": "octintet_n17_submission_377_a14bc92a5d64",
+ "title": "17 octahedra in a tetrahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/377",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 4.081655101917348,
+ "density": 0.5462243242614049,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/377",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-30",
+  "witness_sha256": "8aef005218ec314f41658a10d733dca4fe70a584d7d09e61d4681b27637fe8ca",
+  "method": "40 native records for octintet (unit octahedra in a tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #309. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 40 discovered / 40 certified / 40 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and tetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 27, 41, 45-46, 48-49, 51-52, 59-63, 65-66, 72-84, 92 grew out of packings by FlinnMen (#342).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 8 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full sits within about 2e-9 of the value. Conjectures from t",
+  "archive": "https://github.com/user-attachments/files/36992442/octintet-batch.zip",
+  "archive_sha256": "b2b9d7b264bfccda62e2ac8e5bfa236232b983ee9e529300641d8fb9937e145f"
+ },
+ "previous_record": {
+  "s_full": 4.9951669361288,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/309)",
+  "date": "2026-12-27"
+ },
+ "case_id": "octintet_n17"
+}
