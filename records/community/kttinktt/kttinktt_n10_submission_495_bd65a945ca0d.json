@@ -1,0 +1,140 @@
+{
+ "problem": "min/triakis_tetrahedron_in_triakis_tetrahedron",
+ "piece": "triakis_tetrahedron",
+ "container": "triakis_tetrahedron",
+ "n": 10,
+ "s_full": 2.5186630103792,
+ "pieces": [
+  [
+   3.135488381609616e-14,
+   -4.6697826868703606e-14,
+   1.6107852589102682,
+   5.646356392646035e-17,
+   6.925943997860685e-17,
+   8.519645282406656e-17,
+   -1.0
+  ],
+  [
+   -1.6107852589102682,
+   1.6107852589102531,
+   1.6107852589102678,
+   0.28867513459481264,
+   -0.288675134594813,
+   -0.28867513459481264,
+   0.8660254037844388
+  ],
+  [
+   -3.892524629473465e-14,
+   -5.4111531909605266e-14,
+   -1.6107852589102682,
+   0.5000000000000001,
+   0.5000000000000001,
+   -0.5,
+   -0.4999999999999999
+  ],
+  [
+   0.022664337046245084,
+   -1.6000651721773775,
+   0.01986743789567915,
+   0.5762531452789572,
+   0.5802196455515728,
+   0.57542783655864,
+   0.012660189001728767
+  ],
+  [
+   -1.6000651721773582,
+   -0.022664337046235727,
+   -0.01986743789565377,
+   0.5762531452789565,
+   -0.5754278365586396,
+   0.5802196455515738,
+   0.01266018900173417
+  ],
+  [
+   -0.02266433704626172,
+   1.600065172177318,
+   0.01986743789568891,
+   0.2794005736421223,
+   -0.8722804081954666,
+   0.28419238263506774,
+   -0.28336707391474875
+  ],
+  [
+   1.6107852589102318,
+   -1.610785258910232,
+   1.6107852589102614,
+   0.28867513459481264,
+   0.2886751345948155,
+   0.28867513459481015,
+   0.8660254037844389
+  ],
+  [
+   -1.6107852589102807,
+   -1.6107852589102882,
+   -1.6107852589102791,
+   6.441924999384929e-15,
+   0.5773502691896263,
+   0.5773502691896244,
+   0.5773502691896266
+  ],
+  [
+   1.6000651721773382,
+   0.022664337046270994,
+   -0.019867437895714723,
+   0.8722804081954638,
+   0.28336707391475086,
+   0.27940057364212634,
+   -0.28419238263506985
+  ],
+  [
+   1.6107852589102896,
+   1.6107852589102947,
+   -1.6107852589102885,
+   0.28867513459481287,
+   0.28867513459481287,
+   -0.28867513459481264,
+   -0.8660254037844388
+  ]
+ ],
+ "s": 2.51866,
+ "s_plus": "2.51866+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "kttinktt_n10_submission_495_bd65a945ca0d",
+ "title": "10 triakis tetrahedra in a triakis tetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/495",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.154434690031884,
+ "density": 0.6258781753493158,
+ "found_by": "joegun, konoha-ily2, Alejandro Zarzuelo",
+ "credit": "joegun, konoha-ily2, Alejandro Zarzuelo (search started from a packing by konoha-ily2, Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/495",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "a75bef8a0bd2e500c18a35c5ca67ac7738c3c60dec642cdf66f00bf673d2a887",
+  "method": "47 native records for kttinktt (triakis tetrahedra in a triakis tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 47 discovered / 47 certified / 47 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and triakis_tetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 19, 31, 36, 41-43, 45-46, 49-50, 54, 57, 59, 62, 66, 68-69, 71-75, 77-78 grew out of packings by FlinnMen (#385); n = 21, 52-53, 80-87, 89, 91-96 grew out of packings by Alejandro Zarzuelo; n = 8, 10 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 9, 17 grew out of packings by konoha-ily2; n = 65 grew out of packings by PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carrie",
+  "archive": "https://github.com/user-attachments/files/37044456/kttinktt-batch.zip",
+  "archive_sha256": "8a83f4ffb28ebf009e5f410c275ffab3e8c0adca8aa0e9b10cbf56fc97ed03f7"
+ },
+ "previous_record": {
+  "s_full": 2.5839315531372,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247)",
+  "date": "2026-12-20"
+ },
+ "case_id": "kttinktt_n10"
+}

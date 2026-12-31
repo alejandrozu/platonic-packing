@@ -1,0 +1,132 @@
+{
+ "problem": "min/triakis_tetrahedron_in_triakis_tetrahedron",
+ "piece": "triakis_tetrahedron",
+ "container": "triakis_tetrahedron",
+ "n": 9,
+ "s_full": 2.500000000175,
+ "pieces": [
+  [
+   -0.023052513331028944,
+   -0.022419536777381902,
+   1.5683600300643292,
+   0.28177891819433754,
+   -0.28288975540871353,
+   -0.867504829177025,
+   0.2966637809045246
+  ],
+  [
+   1.5870815058257146,
+   -1.5900130697649741,
+   1.5900130697650303,
+   0.2886751345948114,
+   -0.2886751345948117,
+   -0.8660254037844396,
+   0.28867513459481303
+  ],
+  [
+   -1.5880243065412156,
+   -1.588569329494852,
+   -1.5882716828541499,
+   0.8661242634493541,
+   -0.2885730822426239,
+   -0.2885752338999759,
+   -0.2885804408633406
+  ],
+  [
+   -1.5215886992238028,
+   1.5112850121706538,
+   1.5763395080889062,
+   0.28474544107986194,
+   -0.2901893528821102,
+   -0.2869993706708969,
+   0.8673762358357567
+  ],
+  [
+   1.590990257744706,
+   -2.819518323941508e-15,
+   4.5923351685105184e-14,
+   0.49999999999998995,
+   0.49999999999998995,
+   0.5000000000000103,
+   -0.50000000000001
+  ],
+  [
+   -0.12137576813990744,
+   -0.15156060719988845,
+   -1.5426140677178497,
+   0.882550838715904,
+   -0.27316412761448655,
+   -0.25888688865930254,
+   0.2818917440202474
+  ],
+  [
+   1.528095897583544,
+   1.5752666677044627,
+   -1.575266667704405,
+   0.28867513459481303,
+   -0.8660254037844388,
+   0.2886751345948128,
+   0.28867513459481264
+  ],
+  [
+   -1.419682721195218,
+   -0.13660014728084016,
+   0.04140178332045968,
+   0.7462784796119004,
+   -0.3940471768258866,
+   -0.32818021537078523,
+   -0.4243736555712242
+  ],
+  [
+   0.015345249475700342,
+   1.5693749128921415,
+   -0.07480445446524146,
+   0.3020094157435175,
+   -0.8605196414008606,
+   0.2775518715598897,
+   -0.3020947171984247
+  ]
+ ],
+ "s": 2.5,
+ "s_plus": "2.50000+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000025e-10,
+  "min_wall_gap": 1.00008e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "kttinktt_n09_submission_495_7cbec84d1207",
+ "title": "9 triakis tetrahedra in a triakis tetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/495",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.5759999998790399,
+ "found_by": "joegun, konoha-ily2",
+ "credit": "joegun, konoha-ily2 (search started from a packing by konoha-ily2)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/495",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "e1c46321108bc018b09c1c97075cda48d1f1f221ebbe7190b20f2297553856e8",
+  "method": "47 native records for kttinktt (triakis tetrahedra in a triakis tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 47 discovered / 47 certified / 47 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and triakis_tetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 19, 31, 36, 41-43, 45-46, 49-50, 54, 57, 59, 62, 66, 68-69, 71-75, 77-78 grew out of packings by FlinnMen (#385); n = 21, 52-53, 80-87, 89, 91-96 grew out of packings by Alejandro Zarzuelo; n = 8, 10 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 9, 17 grew out of packings by konoha-ily2; n = 65 grew out of packings by PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carrie",
+  "archive": "https://github.com/user-attachments/files/37044456/kttinktt-batch.zip",
+  "archive_sha256": "8a83f4ffb28ebf009e5f410c275ffab3e8c0adca8aa0e9b10cbf56fc97ed03f7"
+ },
+ "submitted_closed_form": "5/2",
+ "previous_record": {
+  "s_full": 2.5066576500712,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; search started from the packing of Alejandro Zarzuelo)",
+  "date": "2026-12-20"
+ },
+ "case_id": "kttinktt_n09"
+}
