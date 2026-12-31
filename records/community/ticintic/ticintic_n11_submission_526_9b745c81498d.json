@@ -1,0 +1,149 @@
+{
+ "problem": "min/truncated_icosahedron_in_truncated_icosahedron",
+ "piece": "truncated_icosahedron",
+ "container": "truncated_icosahedron",
+ "n": 11,
+ "s_full": 2.8269809408402,
+ "pieces": [
+  [
+   -1.120889321598644,
+   4.257518775451207,
+   -0.46249404486409346,
+   0.3272636495484015,
+   -0.6039904993468687,
+   -0.2482830666332307,
+   0.6829710822620384
+  ],
+  [
+   -3.2851065783267828,
+   -2.9607174685597255,
+   -0.7439893798063261,
+   0.018814497467306002,
+   0.803554433641481,
+   0.5055468860081123,
+   0.3136377415230384
+  ],
+  [
+   -3.0384298189179835,
+   0.9474429534597857,
+   -3.1593653541015096,
+   0.3042615330810639,
+   -0.513917857220398,
+   -0.8019622818526728,
+   0.013032804871160666
+  ],
+  [
+   3.329278216277492,
+   2.8926593775870746,
+   0.38103545288061946,
+   0.3272636495484118,
+   -0.248283066633219,
+   -0.6829710822620487,
+   0.6039904993468563
+  ],
+  [
+   1.4072536771616633,
+   1.9555652501283085,
+   -3.7824191982592947,
+   0.5139178572203978,
+   -0.2964153958445685,
+   0.008183625378611876,
+   0.8049592395966177
+  ],
+  [
+   3.1784964166201295,
+   -1.1293665372428108,
+   2.8667841718783786,
+   0.7289940901920148,
+   -0.24828306663321822,
+   -0.5295237082516656,
+   0.355707432713637
+  ],
+  [
+   -4.649639461425333e-10,
+   2.235506244731361,
+   3.617125086325392,
+   0.5049677643539703,
+   0.8170550059477706,
+   -0.27826008376884026,
+   8.244756668122558e-17
+  ],
+  [
+   3.908160421554513,
+   -1.32954132773349,
+   -1.752111676474866,
+   0.3200790728044076,
+   -0.4883245403296327,
+   0.8117380590200965,
+   0.013032804871165057
+  ],
+  [
+   -1.3648593983291517,
+   -2.250255858376389,
+   3.5595318699657943,
+   0.2022600587032532,
+   0.9312541488952679,
+   -0.24828306663321836,
+   0.17381627553802853
+  ],
+  [
+   1.0081222962034757,
+   -4.367971146186413,
+   0.12574122376025734,
+   0.015817539723356974,
+   -0.3214838787595657,
+   0.803554433641479,
+   0.5006977065155451
+  ],
+  [
+   -4.0220259152949085,
+   1.0790223583660898,
+   1.5019247740143016,
+   0.327263649548384,
+   0.15344737401037062,
+   -0.9312541488952791,
+   -0.04602300792998408
+  ]
+ ],
+ "s": 2.82698,
+ "s_plus": "2.82698+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ticintic_n11_submission_526_9b745c81498d",
+ "title": "11 truncated icosahedra in a truncated icosahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/526",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4868823638385424,
+ "found_by": "joegun, konoha-ily2, PingYou Ltd",
+ "credit": "joegun, konoha-ily2, PingYou Ltd (search started from a packing by konoha-ily2, PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/526",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "2ec2bc3436d0286942564d0daf27b9130b7adedc6e1a4e050643701864b46ae9",
+  "method": "78 native records for ticintic (truncated icosahedra in a truncated icosahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 78 discovered / 78 certified / 78 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_icosahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 15-16, 18, 24, 26-28, 30-31, 34, 36-45, 49-57, 72-77, 82-83, 87-88, 91-92, 95-96, 98-99 grew out of packings by Alejandro Zarzuelo; n = 25, 47, 58, 60, 62-71, 78-79 grew out of packings by FlinnMen (#342, #385); n = 7, 29, 35, 84-86, 89-90, 93-94, 97, 100 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 11, 17 grew out of packings by konoha-ily2, PingYou Ltd; n = 9 grew out of packings by PingYou Ltd; n = 21 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | curr",
+  "archive": "https://github.com/user-attachments/files/37044858/ticintic-batch.zip",
+  "archive_sha256": "9387d82e820fdae3baa2b1daa61302390c6410d29aeece630d4e433d118a3cae"
+ },
+ "previous_record": {
+  "s_full": 2.8278382446465,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by PingYou Ltd)",
+  "date": "2026-11-13"
+ },
+ "case_id": "ticintic_n11"
+}
