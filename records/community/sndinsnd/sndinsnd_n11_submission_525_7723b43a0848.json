@@ -1,0 +1,149 @@
+{
+ "problem": "min/snub_dodecahedron_in_snub_dodecahedron",
+ "piece": "snub_dodecahedron",
+ "container": "snub_dodecahedron",
+ "n": 11,
+ "s_full": 2.8223157299684,
+ "pieces": [
+  [
+   1.6041817684437842,
+   2.3329550740453526,
+   2.626063219585009,
+   0.7594336191647219,
+   0.023018999996749823,
+   0.5392632147887811,
+   0.36321603612339437
+  ],
+  [
+   2.4177307622810766,
+   -2.4776831609949084,
+   -1.6731326043489112,
+   0.6714219961313592,
+   0.17702176568610442,
+   0.2849082559159258,
+   0.6608200082437731
+  ],
+  [
+   2.7169292751382588,
+   -1.6342043942528584,
+   2.202020529544161,
+   0.02888784840522428,
+   0.11640378938795368,
+   -0.9317456367886201,
+   0.34273272145508765
+  ],
+  [
+   -0.4761716941984305,
+   -3.678160524769508,
+   1.0511453204099608,
+   0.2507901668835177,
+   0.8519077921768242,
+   -0.37100136382844695,
+   -0.2715057897363862
+  ],
+  [
+   -2.30405633039689,
+   2.5609088912776214,
+   1.7334406001670144,
+   0.9035243142728875,
+   -0.3449212194250099,
+   0.18044077998310804,
+   -0.17920460604337213
+  ],
+  [
+   -3.597175702751317,
+   -1.2051055139065818,
+   0.5662368127552438,
+   0.46079738123031605,
+   -0.6496785110678303,
+   -0.17973478775773277,
+   -0.577303223425656
+  ],
+  [
+   -1.0552203230763977,
+   -0.6822642304891552,
+   3.6525042068613773,
+   0.17677772035405723,
+   0.9621962083182496,
+   -0.08139119135777956,
+   0.19053495284007038
+  ],
+  [
+   -1.5858473046157757,
+   -2.265675257477209,
+   -2.6784214381706515,
+   0.11890917518472459,
+   -0.7907227760935985,
+   -0.34410759298450166,
+   0.4921463845992715
+  ],
+  [
+   0.4924609367148944,
+   3.6996791403422944,
+   -0.9466053107392105,
+   0.8881841221563862,
+   -0.1774179315066088,
+   0.29976761899734716,
+   -0.2996518268421991
+  ],
+  [
+   -2.655079324370884,
+   1.6059744844972095,
+   -2.3012347022771213,
+   0.4860745534685619,
+   -0.8172600149250935,
+   0.07845500762236557,
+   0.29943681846751713
+  ],
+  [
+   0.9980798359805662,
+   0.6372486900237951,
+   -3.6723730436020063,
+   0.3576810504074558,
+   0.3375123483161482,
+   -0.8374401562268676,
+   0.23841909666018338
+  ]
+ ],
+ "s": 2.82231,
+ "s_plus": "2.82231+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "sndinsnd_n11_submission_525_7723b43a0848",
+ "title": "11 snub dodecahedra in a snub dodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/525",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4893007667676257,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/525",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "f7eb123582122451800e061d7391778bec7b3212ffdba5b33000927cfb4b70f8",
+  "method": "82 native records for sndinsnd (snub dodecahedra in a snub dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 82 discovered / 82 certified / 82 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and snub_dodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 4, 9, 14, 16-33, 35-39, 42-45, 49-50, 52, 54, 70-74, 76, 79-81, 83-84 grew out of packings by Alejandro Zarzuelo; n = 55, 58-67, 69, 85-87, 90, 96-100 grew out of packings by FlinnMen (#342, #385); n = 46-48 grew out of packings by konoha-ily2; n = 75, 77-78 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 4 | 2.1786365955 | 2.1761999940 | 0.112% |\n| 7 | 2.5534170408 | 2.5405278053 | 0.505% |\n| 8 | ",
+  "archive": "https://github.com/user-attachments/files/37044854/sndinsnd-batch.zip",
+  "archive_sha256": "2a87d1af379159b699f7f7d76567b263226de47acf3a8c85f7261daf29863e3c"
+ },
+ "previous_record": {
+  "s_full": 2.8267810420181,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "sndinsnd_n11"
+}
