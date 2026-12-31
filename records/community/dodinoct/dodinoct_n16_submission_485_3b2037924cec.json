@@ -1,0 +1,194 @@
+{
+ "problem": "min/dodecahedron_in_octahedron",
+ "piece": "dodecahedron",
+ "container": "octahedron",
+ "n": 16,
+ "s_full": 7.9928551537703,
+ "pieces": [
+  [
+   0.021312356972284226,
+   0.057470063203005406,
+   3.3527289274976684,
+   0.5819979166908601,
+   -0.07858030464986827,
+   0.11077518445298047,
+   -0.8017683076787463
+  ],
+  [
+   -0.05747006320300516,
+   -3.3527289274976675,
+   0.021312356972285507,
+   0.9738745593597681,
+   0.06088685283689652,
+   -0.09424470101431827,
+   -0.19743117817142652
+  ],
+  [
+   -0.22683947313312705,
+   1.567479159212187,
+   1.5597883643940136,
+   0.5501598372942096,
+   0.5461567930772117,
+   -0.5325391839663148,
+   -0.33976304734993773
+  ],
+  [
+   1.5597883643940136,
+   0.22683947313312364,
+   -1.5674791592121826,
+   0.4471679928516024,
+   -0.3245250620063931,
+   0.8163508056684766,
+   0.1682130565183493
+  ],
+  [
+   -1.5674791592121862,
+   -1.5597883643940118,
+   -0.22683947313312006,
+   0.4517702468775242,
+   0.6445463834938963,
+   0.4341495935496271,
+   -0.4381526377666278
+  ],
+  [
+   3.3527289274976715,
+   -0.021312356972296494,
+   -0.05747006320299609,
+   0.323413813566919,
+   0.8474477095731217,
+   -0.3766691917263985,
+   -0.18803245660670925
+  ],
+  [
+   1.6697739320049771,
+   0.04709503648371605,
+   1.7064509595521453,
+   0.37587109853229866,
+   -0.6605429130837992,
+   0.49406853279681595,
+   0.4222561570455703
+  ],
+  [
+   -1.7978983229772658,
+   -0.012924297727177078,
+   1.5825236604489776,
+   0.8727664716356361,
+   0.13722982075439094,
+   -0.3789169119826353,
+   -0.2754426185214334
+  ],
+  [
+   1.7064509595521409,
+   -1.6697739320049798,
+   -0.047095036483713826,
+   0.12749150762828662,
+   0.07343248849793271,
+   0.7917643743414962,
+   0.5928429477014017
+  ],
+  [
+   0.01292429772717252,
+   -1.5825236604489812,
+   -1.7978983229772643,
+   0.13722982075438947,
+   -0.27544261852143576,
+   0.3789169119826331,
+   -0.8727664716356366
+  ],
+  [
+   -3.460427382490619,
+   0.07864686381935523,
+   -0.18406074213403506,
+   0.7462717777770415,
+   -0.040164676499689425,
+   -0.30027074333966053,
+   -0.5927079492881947
+  ],
+  [
+   -0.07864686381935458,
+   0.1840607421340353,
+   -3.460427382490618,
+   0.2704543499430241,
+   0.6284715907758806,
+   0.6900391271809391,
+   -0.2360591179003647
+  ],
+  [
+   1.5825236604489772,
+   1.7978983229772674,
+   0.012924297727176999,
+   0.9806578137634661,
+   0.11547682287429084,
+   -0.13165080112734204,
+   -0.08742666781965218
+  ],
+  [
+   -0.04709503648371492,
+   -1.7064509595521429,
+   1.6697739320049816,
+   0.19992271138315784,
+   0.7193331705866253,
+   -0.6652741514562722,
+   0.0010012847430653073
+  ],
+  [
+   -0.18406074213403537,
+   3.4604273824906184,
+   -0.07864686381935446,
+   0.44616330155640455,
+   0.34825212756352014,
+   -0.7598579299582414,
+   -0.3198041436119098
+  ],
+  [
+   -1.025560294174066,
+   0.4764483864013275,
+   -1.0164189348599175,
+   0.7999246194190297,
+   -0.3139704924909757,
+   0.50472556719616,
+   -0.08243321485183822
+  ]
+ ],
+ "s": 7.99285,
+ "s_plus": "7.99285+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dodinoct_n16_submission_485_3b2037924cec",
+ "title": "16 dodecahedra in an octahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/485",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 6.383280597957322,
+ "density": 0.509361339243256,
+ "found_by": "joegun, konoha-ily2",
+ "credit": "joegun, konoha-ily2 (search started from a packing by konoha-ily2)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/485",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "b74c68869a8d805173c76af59f2294357748a4dff3d025b1cb0f489e8460c66e",
+  "method": "54 native records for dodinoct (unit dodecahedra in an octahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 54 discovered / 54 certified / 54 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and octahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 55, 58, 60, 62, 64, 68-74, 86-88 grew out of packings by FlinnMen (#341, #385); n = 10, 14-16, 20, 38, 47-49, 89 grew out of packings by konoha-ily2; n = 45-46, 50-52, 56-57 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 10 | 7.1623461565 | 7.1620718189 | 0.00383% |\n| 14 | 7.8448000804 | 7.8294150955 | 0.196% |\n| 15 | 7.9177281959 | 7.9125378773 | 0.0656% |\n| 16 | 7.9937580282 | 7.9928551538 | 0.0113% |\n| 20 |",
+  "archive": "https://github.com/user-attachments/files/37044285/dodinoct-batch.zip",
+  "archive_sha256": "66c6c172e4fe13746c9f73ef1efd8a46ac673b38a15a50e7b3ad3dc294e4f62b"
+ },
+ "previous_record": {
+  "s_full": 7.9937580281651,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247)",
+  "date": "2026-12-20"
+ },
+ "case_id": "dodinoct_n16"
+}
