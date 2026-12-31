@@ -1,0 +1,113 @@
+{
+ "problem": "min/prism3_in_cube",
+ "piece": "prism3",
+ "container": "cube",
+ "n": 7,
+ "s_full": 1.8465388599326,
+ "pieces": [
+  [
+   -0.3200712566757617,
+   0.6041959615279979,
+   -0.11580205171286415,
+   0.7782378077486193,
+   -0.17879609103030472,
+   -0.5714264186080806,
+   0.18934022430442188
+  ],
+  [
+   0.3132293166921632,
+   0.322192357796895,
+   -0.6345941953714669,
+   0.43913447519494336,
+   -0.5542209962598509,
+   -0.4391344751949433,
+   -0.554220996259851
+  ],
+  [
+   -0.6345941953714671,
+   -0.42326929336366614,
+   -0.423269293363666,
+   0.7071067811865477,
+   0.7071067811865475,
+   -6.237233757268238e-17,
+   -2.9696942833056032e-18
+  ],
+  [
+   0.05913165569863967,
+   -0.634594195371467,
+   0.1477616351688009,
+   0.2422759512274552,
+   -0.33979418915297166,
+   0.09104757857632682,
+   -0.9041861594329421
+  ],
+  [
+   -0.3588939110336092,
+   -0.34591901077655374,
+   0.42932553202105095,
+   0.5324215569806352,
+   -0.815246579925969,
+   0.004575447104560095,
+   -0.2277704214008487
+  ],
+  [
+   0.6345941953714671,
+   -0.2175726164763445,
+   0.005053390773285981,
+   0.357488965309422,
+   0.7887975910726395,
+   0.45541250154191665,
+   -0.20639635035371562
+  ],
+  [
+   0.42326929336366587,
+   0.4220216148435033,
+   0.634594195371467,
+   0.35355339059327373,
+   0.6123724356957945,
+   0.35355339059327373,
+   0.6123724356957946
+  ]
+ ],
+ "s": 1.84653,
+ "s_plus": "1.84653+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr3incub_n07_submission_509_1333e06073f2",
+ "title": "7 triangular prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/509",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.4472144561397988,
+ "density": 0.4814191047780323,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/509",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "ea9c3f2f83d90566a6ff1492b1364f49b590cee045c5bc583896db5334684982",
+  "method": "28 native records for pr3incub (triangular prisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #297, #326, #335, #382. Where an open submission has the same n (#333), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 28 discovered / 28 certified / 28 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 11, 17, 21-22, 24-25, 30-32, 39-41, 52, 58, 67, 70, 73, 79, 91, 93 grew out of packings by FlinnMen (#333, #382); n = 7, 42-43 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 5 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed",
+  "archive": "https://github.com/user-attachments/files/37044638/pr3incub-batch.zip",
+  "archive_sha256": "aa550c904b0199e22ad600fd52a53fb9300caebf631ff4f60f69d3ee3e785b00"
+ },
+ "previous_record": {
+  "s_full": 1.8660257037847,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-28"
+ },
+ "case_id": "pr3incub_n07"
+}

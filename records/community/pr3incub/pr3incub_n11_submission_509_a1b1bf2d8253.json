@@ -1,0 +1,149 @@
+{
+ "problem": "min/prism3_in_cube",
+ "piece": "prism3",
+ "container": "cube",
+ "n": 11,
+ "s_full": 1.9487874198993,
+ "pieces": [
+  [
+   -0.37827918360230456,
+   -0.494779722946807,
+   0.4743935576506118,
+   0.846526917945613,
+   6.2978964349431364e-15,
+   1.067916254988543e-15,
+   0.5323459187347092
+  ],
+  [
+   0.4662745680841754,
+   -0.4743935942532137,
+   0.3142816978506133,
+   0.7071067811865476,
+   -8.445931157896545e-18,
+   -0.7071067811865475,
+   -5.96304275799962e-17
+  ],
+  [
+   -0.47439357334700716,
+   0.50000005784831,
+   -0.6453280223985753,
+   0.029285759044190344,
+   0.7065000667496131,
+   0.029285759044185393,
+   0.7065000667496104
+  ],
+  [
+   0.4743935576506234,
+   -0.02217592653291891,
+   0.6857184596584155,
+   0.3535533905932738,
+   0.6123724356957947,
+   0.3535533905932738,
+   0.6123724356957946
+  ],
+  [
+   -0.6724769067009572,
+   0.030410494277829114,
+   0.4743935576506145,
+   0.488397869316897,
+   -7.57757774426435e-16,
+   -3.8395791252768474e-16,
+   0.8726210639485592
+  ],
+  [
+   0.35467215080686915,
+   0.5000000578483054,
+   -0.4743935733470144,
+   0.4637034049132242,
+   4.004924749634391e-15,
+   7.431770984154739e-15,
+   0.8859904922017405
+  ],
+  [
+   0.6857184596584146,
+   -0.022175926532919027,
+   -0.47439357334701443,
+   1.194635726690876e-15,
+   -2.8691912842970903e-17,
+   7.043540359522137e-17,
+   -1.0
+  ],
+  [
+   0.4633439972442746,
+   0.5000000578483007,
+   0.3546721508068699,
+   0.7065000667496123,
+   -0.029285759044174294,
+   -0.7065000667496124,
+   0.029285759044174284
+  ],
+  [
+   -0.47439357334701554,
+   -0.4743935942532287,
+   -0.685718475354812,
+   0.7071067811865499,
+   4.896798914812407e-18,
+   -0.7071067811865451,
+   -2.8511406974664224e-17
+  ],
+  [
+   -0.47439357334700094,
+   -0.022175926532919124,
+   -0.3142817135470123,
+   0.6123724356957985,
+   -0.3535533905932723,
+   -0.6123724356957941,
+   0.3535533905932692
+  ],
+  [
+   0.31428169785060894,
+   -0.4743935942532233,
+   -0.47439357334701426,
+   0.49999999999999906,
+   -1.4287379654836848e-17,
+   -3.4757197699374446e-17,
+   0.8660254037844393
+  ]
+ ],
+ "s": 1.94878,
+ "s_plus": "1.94878+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr3incub_n11_submission_509_a1b1bf2d8253",
+ "title": "11 triangular prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/509",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.6825362910203425,
+ "density": 0.6435761166126853,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #382)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/509",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "9f60fc62dcc2b262aa51c01c23d5c6ac3f95d34dcf7020adeadac1c5e75e7f1c",
+  "method": "28 native records for pr3incub (triangular prisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #297, #326, #335, #382. Where an open submission has the same n (#333), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 28 discovered / 28 certified / 28 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 11, 17, 21-22, 24-25, 30-32, 39-41, 52, 58, 67, 70, 73, 79, 91, 93 grew out of packings by FlinnMen (#333, #382); n = 7, 42-43 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 5 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed",
+  "archive": "https://github.com/user-attachments/files/37044638/pr3incub-batch.zip",
+  "archive_sha256": "aa550c904b0199e22ad600fd52a53fb9300caebf631ff4f60f69d3ee3e785b00"
+ },
+ "previous_record": {
+  "s_full": 2.0000003000003,
+  "found_by": "PingYou Ltd (their packing for n + 1 minus one piece)",
+  "date": "2026-10-13"
+ },
+ "case_id": "pr3incub_n11"
+}
