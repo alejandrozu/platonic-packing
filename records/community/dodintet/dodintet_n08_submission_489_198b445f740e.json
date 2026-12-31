@@ -1,0 +1,122 @@
+{
+ "problem": "min/dodecahedron_in_tetrahedron",
+ "piece": "dodecahedron",
+ "container": "tetrahedron",
+ "n": 8,
+ "s_full": 10.9256516296972,
+ "pieces": [
+  [
+   1.7109150949004563,
+   0.012557567853546068,
+   0.029907684958824465,
+   0.34594187003860877,
+   0.4045569341596063,
+   0.8154453538212979,
+   0.22739125864647616
+  ],
+  [
+   -0.6128595925257277,
+   0.6503914808857627,
+   0.6708830132834454,
+   0.10158115028303899,
+   -0.07520975707405124,
+   0.30337942810477825,
+   0.9444499377684635
+  ],
+  [
+   -1.8508030167787044,
+   -1.6351957457552044,
+   1.718526815671499,
+   0.15288702742461244,
+   -0.9314156892302797,
+   -0.14879975162360132,
+   -0.29487116613481146
+  ],
+  [
+   1.750073345272281,
+   1.6714264785830664,
+   1.8554872200057815,
+   0.4461633015564034,
+   0.34825212756352425,
+   -0.7598579299582414,
+   -0.3198041436119068
+  ],
+  [
+   -0.005888095043858882,
+   -1.6183583411778915,
+   0.07323796777589281,
+   0.15121414786039689,
+   0.6822522807942268,
+   0.374358625879135,
+   0.6095258206735917
+  ],
+  [
+   1.6577393674765148,
+   -1.7945848167717589,
+   -1.7972886373997572,
+   0.01595943967910938,
+   0.7563349405098237,
+   0.5777900430826071,
+   0.3063681121848835
+  ],
+  [
+   -1.7500733418868208,
+   1.8554872233911854,
+   -1.6714264785830717,
+   0.7484051060441053,
+   0.2650452957423431,
+   -0.5886425370047665,
+   -0.15212084696239883
+  ],
+  [
+   -0.04475140365931305,
+   0.0059244127439321915,
+   -1.6856885932056251,
+   0.03798222243193143,
+   0.7165164966104511,
+   0.6526074987815447,
+   0.24344386087620512
+  ]
+ ],
+ "s": 10.92565,
+ "s_plus": "10.92565+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dodintet_n08_submission_489_198b445f740e",
+ "title": "8 dodecahedra in a tetrahedron",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/489",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 8.042429592751963,
+ "density": 0.39885933115823713,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/489",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Michael Sinko (PolyPack), Berthold, Kamp, Mexi, Pokutta, P\u00f3lik",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "d0beb830162a51fb6d16d217b1bf8f9e0764a4d9db02d58cf89256aafa161c67",
+  "method": "53 native records for dodintet (unit dodecahedra in a tetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #316, #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 53 discovered / 53 certified / 53 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and tetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 28, 40, 43, 46, 50, 57-60, 62, 64-68, 70, 73-77, 85-98, 100 grew out of packings by FlinnMen (#341, #385); n = 18, 25 grew out of packings by konoha-ily2; n = 52, 78 grew out of packings by Michael Sinko (PolyPack); n = 22 grew out of packings by konoha-ily2, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik, Michael Sinko (PolyPack).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 8 | 10.9262290745 | 10.9256516297 | 0.00528% |\n| 9 | 11.0477056179 | 11.0469835481 | 0.00654",
+  "archive": "https://github.com/user-attachments/files/37044343/dodintet-batch.zip",
+  "archive_sha256": "23ead5340e69d601ffbf74638abd35a4e51785d0e97934d74bf609a2b5e6e926"
+ },
+ "previous_record": {
+  "s_full": 10.9262290745463,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247; refinement of the packing by Timo Berthold, Dominik Kamp, Gioni Mexi, Sebastian Pokutta and Imre P\u00f3lik (published packing))",
+  "date": "2026-12-27"
+ },
+ "case_id": "dodintet_n08"
+}
