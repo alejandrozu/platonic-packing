@@ -1,0 +1,140 @@
+{
+ "problem": "min/triakis_octahedron_in_triakis_octahedron",
+ "piece": "triakis_octahedron",
+ "container": "triakis_octahedron",
+ "n": 10,
+ "s_full": 2.686206838194,
+ "pieces": [
+  [
+   -1.6139775058632828,
+   1.613977505863556,
+   1.6139775058504702,
+   0.09407255205985345,
+   0.7494341449132113,
+   -0.6553615928532508,
+   5.97195443842295e-14
+  ],
+  [
+   4.070863270343519,
+   -2.3147044256322176e-12,
+   -8.621872727557185e-12,
+   0.5000000000004675,
+   0.500000000002257,
+   0.4999999999995327,
+   0.4999999999977431
+  ],
+  [
+   1.9376088151434947e-12,
+   -4.07086327034102,
+   -2.709035178198037e-13,
+   0.38268343235711666,
+   -6.900047686996527e-13,
+   -0.9238795325145893,
+   -2.5854921322073755e-12
+  ],
+  [
+   -4.010097866889579e-12,
+   5.3918754981071915e-12,
+   4.070863270338908,
+   0.653281482438188,
+   0.27059805007309873,
+   0.6532814824381885,
+   -0.27059805007309845
+  ],
+  [
+   1.6139768482057728,
+   -1.6139768481974643,
+   1.6139768482027925,
+   0.9933404592045819,
+   0.06652000227303025,
+   -0.06652000227263792,
+   0.06652000227356211
+  ],
+  [
+   1.6139776255575211,
+   1.613977625564949,
+   -1.6139776255678,
+   0.09407238145472369,
+   0.6553616952929402,
+   0.7494340767473818,
+   -8.21305839757761e-14
+  ],
+  [
+   -4.118939868130646e-12,
+   4.070863270352813,
+   -7.813341317489458e-12,
+   7.29299057813319e-13,
+   -0.7071067811864817,
+   4.562298068511204e-13,
+   0.7071067811866133
+  ],
+  [
+   -4.010365702898338e-12,
+   5.39184583104207e-12,
+   -4.070863270356152,
+   0.6532814824381883,
+   -0.2705980500730984,
+   0.6532814824381884,
+   0.27059805007309856
+  ],
+  [
+   -4.070863270351541,
+   5.392382963287402e-12,
+   -8.621309006073746e-12,
+   0.3826834323650898,
+   0.9238795325112868,
+   -3.517665728311753e-17,
+   -2.771942874015303e-16
+  ],
+  [
+   -1.613977764079611,
+   -1.6139777640796293,
+   -1.613977764085637,
+   0.7494339978653327,
+   -0.0940721840294106,
+   -5.036765879327375e-13,
+   0.6553618138368466
+  ]
+ ],
+ "s": 2.6862,
+ "s_plus": "2.68620+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ktoinkto_n10_submission_552_60b3ba8b604f",
+ "title": "10 triakis octahedra in a triakis octahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.154434690031884,
+ "density": 0.5159191506819694,
+ "found_by": "joegun",
+ "credit": "joegun (found from random starts)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "c76cfaafd7921e7a6c7559864b0bc445c91ab75e9d15f441b39aa5df5c6a8e0f",
+  "method": "25 native records for small n in 23 categories, each more than 1e-6 relative below the archive's current s_full: 20 in 3D and 5 in 4D and 5D. Those with an earlier open value of ours (in #340, #385, #392, #423, #427, #430, #440, #471, #483, #497, #516, #531, #538) replace it.\n\n- ZIP: records/ and MANIFEST.json hold the 20 3D records; scripts/check_submission.py run locally reported 20 certified / 20 improvements / 0 rejected. The 5 records in nd/ are native 4D and 5D records outside the manifest, because the automatic check reads 3D only; each passed certify_nd.py locally and needs the manual import.\n- Search: random starts only, no known packing used. For each of 140 problems n went up from 2 while it stayed quick. Local step: squared overlap depth on separating planes plus a pressure on the scale, L-BFGS over all poses, short take-out/put-back hops, then this repo's sequential LP. A size counts as settled when 10 finished runs agree on the best value within 2e-7.\n- Side result: 1087 of 1227 sizes settled, and none settled above the best known value. small-n-sweep.csv lists all of them. This is numerical evidence, not a proof of optimality.\n- Clearance: src/claim.py and src/claim_nd.py, pair and wall gap 1e-7.\n- Credit: joegun.\n\n| problem | n | current s_full | new s_full | gain |\n|---|---:|---:|---:|---:|\n| ap4inap4 | 10 | 2.5900766031 | 2.5822467594 | 0.302% |\n| ap5inap5 | 13 | 2.8569746889 | 2.7769018042 | 2.8% |\n| ap5incub | 10 | 3.0799198575 | 3.0393162776 | 1.32% |\n| ap6inap6 | 9 | 2.5773716727 | 2.5580922071 | 0.748% |\n| ap8incub | 8 | 4.1632280140 | 4.1368171208 | 0.634% |\n| ap8incub | 9 | 4.2616495903 | 4.2350100237 | 0.625% |\n| cubinico | 8 | 2.0107715349 | 2.0107675964 | 0.000196% |\n| dhcindhc | 7 | 2.5612107260 | 2.5565534711 | 0.182% |\n| icoinico | 17 | 3.1969239173 | 3.1955860813 | 0.0418% |\n| idoinido | 12 | 2.8229045274 | 2.8211535202 | 0.062% |\n| ktoinkto | 10 | 2.6947128747 | 2.6862068382 | 0.316% |\n| octincub | 12 | 2.2779862167 | 2.2594909954 | ",
+  "archive": "https://github.com/user-attachments/files/37058094/mixed-batch.zip",
+  "archive_sha256": "e93cdb19a42ce72529315b29aa6cd89900e87855dad50292525ac4109a0c83ee"
+ },
+ "previous_record": {
+  "s_full": 2.6947128747306,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "ktoinkto_n10"
+}

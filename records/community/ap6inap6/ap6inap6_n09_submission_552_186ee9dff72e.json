@@ -1,0 +1,131 @@
+{
+ "problem": "min/antiprism6_in_antiprism6",
+ "piece": "antiprism6",
+ "container": "antiprism6",
+ "n": 9,
+ "s_full": 2.5580922070945,
+ "pieces": [
+  [
+   -0.3046377814808429,
+   -1.4056239265276285,
+   -0.03236476190375504,
+   0.1612779426965166,
+   0.7149080563373023,
+   0.009876534791421934,
+   0.6802928415352565
+  ],
+  [
+   0.14139397776099685,
+   0.447064093501104,
+   -0.5382102960198091,
+   0.047525647680181,
+   0.37427616044597617,
+   -0.9240916142250403,
+   0.060937320693945266
+  ],
+  [
+   -1.725079071418708,
+   0.07682078701138115,
+   0.1058065326805455,
+   0.6165402320044953,
+   0.21461104205810091,
+   -0.6653953904794289,
+   -0.3620348288152778
+  ],
+  [
+   -1.0795904165682821,
+   -0.9388825476065255,
+   -0.12252860581998558,
+   0.1900733138177634,
+   0.7138406461112565,
+   0.040281595238131025,
+   0.6728157700432337
+  ],
+  [
+   0.5907155950678885,
+   -1.320431068047883,
+   -0.047704479837223875,
+   0.34065973784103676,
+   -0.5337836099863326,
+   0.47567439774011855,
+   -0.610540635878244
+  ],
+  [
+   1.6366448178656792,
+   -0.5543297031296879,
+   -0.10424562424500429,
+   0.6500129233087792,
+   -0.11262623462771265,
+   0.7060498610077403,
+   -0.2574725705315216
+  ],
+  [
+   -0.6466495181931963,
+   1.6602092902590213,
+   0.003620932783957973,
+   0.07306617055790357,
+   0.2820702103510611,
+   -0.6335262741490574,
+   0.7167581119982703
+  ],
+  [
+   0.05278729886440621,
+   0.45851375282030843,
+   0.6665514645749394,
+   0.4389296314972679,
+   -4.0175716297854675e-16,
+   1.3042917375538463e-15,
+   -0.8985214402526368
+  ],
+  [
+   1.2119915901109581,
+   1.2923760567083349,
+   0.09495960797659639,
+   0.27452795998169444,
+   0.2652579828465997,
+   0.655009527576918,
+   0.652100544784242
+  ]
+ ],
+ "s": 2.55809,
+ "s_plus": "2.55809+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ap6inap6_n09_submission_552_186ee9dff72e",
+ "title": "9 hexagonal antiprisms in a hexagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.5376429128991814,
+ "found_by": "joegun",
+ "credit": "joegun (found from random starts)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "5d18c21dbc75e89622bac92e230e7b81804a5ebc950dc0b24dec7e9d6c0d1fdb",
+  "method": "25 native records for small n in 23 categories, each more than 1e-6 relative below the archive's current s_full: 20 in 3D and 5 in 4D and 5D. Those with an earlier open value of ours (in #340, #385, #392, #423, #427, #430, #440, #471, #483, #497, #516, #531, #538) replace it.\n\n- ZIP: records/ and MANIFEST.json hold the 20 3D records; scripts/check_submission.py run locally reported 20 certified / 20 improvements / 0 rejected. The 5 records in nd/ are native 4D and 5D records outside the manifest, because the automatic check reads 3D only; each passed certify_nd.py locally and needs the manual import.\n- Search: random starts only, no known packing used. For each of 140 problems n went up from 2 while it stayed quick. Local step: squared overlap depth on separating planes plus a pressure on the scale, L-BFGS over all poses, short take-out/put-back hops, then this repo's sequential LP. A size counts as settled when 10 finished runs agree on the best value within 2e-7.\n- Side result: 1087 of 1227 sizes settled, and none settled above the best known value. small-n-sweep.csv lists all of them. This is numerical evidence, not a proof of optimality.\n- Clearance: src/claim.py and src/claim_nd.py, pair and wall gap 1e-7.\n- Credit: joegun.\n\n| problem | n | current s_full | new s_full | gain |\n|---|---:|---:|---:|---:|\n| ap4inap4 | 10 | 2.5900766031 | 2.5822467594 | 0.302% |\n| ap5inap5 | 13 | 2.8569746889 | 2.7769018042 | 2.8% |\n| ap5incub | 10 | 3.0799198575 | 3.0393162776 | 1.32% |\n| ap6inap6 | 9 | 2.5773716727 | 2.5580922071 | 0.748% |\n| ap8incub | 8 | 4.1632280140 | 4.1368171208 | 0.634% |\n| ap8incub | 9 | 4.2616495903 | 4.2350100237 | 0.625% |\n| cubinico | 8 | 2.0107715349 | 2.0107675964 | 0.000196% |\n| dhcindhc | 7 | 2.5612107260 | 2.5565534711 | 0.182% |\n| icoinico | 17 | 3.1969239173 | 3.1955860813 | 0.0418% |\n| idoinido | 12 | 2.8229045274 | 2.8211535202 | 0.062% |\n| ktoinkto | 10 | 2.6947128747 | 2.6862068382 | 0.316% |\n| octincub | 12 | 2.2779862167 | 2.2594909954 | ",
+  "archive": "https://github.com/user-attachments/files/37058094/mixed-batch.zip",
+  "archive_sha256": "e93cdb19a42ce72529315b29aa6cd89900e87855dad50292525ac4109a0c83ee"
+ },
+ "previous_record": {
+  "s_full": 2.5631100479772,
+  "found_by": "joegun",
+  "date": "2026-12-31"
+ },
+ "case_id": "ap6inap6_n09"
+}

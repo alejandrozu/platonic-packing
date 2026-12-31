@@ -1,0 +1,113 @@
+{
+ "problem": "min/pentagonal_icositetrahedron_in_pentagonal_icositetrahedron",
+ "piece": "pentagonal_icositetrahedron",
+ "container": "pentagonal_icositetrahedron",
+ "n": 7,
+ "s_full": 2.5275098866031,
+ "pieces": [
+  [
+   0.4568136064342943,
+   1.3466892587621468,
+   -1.2123541248746983,
+   0.9003766176088307,
+   0.41052320401388054,
+   0.12134973235943637,
+   -0.07789022971947544
+  ],
+  [
+   0.5347491197108366,
+   -1.137315530574933,
+   -1.3924507652459486,
+   0.23658815990352686,
+   -0.5156596929077962,
+   0.38015112152839625,
+   -0.7304835716868676
+  ],
+  [
+   1.9810064180720264,
+   0.04233131323390037,
+   -0.00999528328770929,
+   0.4398421458022388,
+   -0.7156639691480141,
+   0.5388884525897298,
+   -0.06295399673443408
+  ],
+  [
+   -1.426020351625076,
+   1.210228885419622,
+   0.22431790394978723,
+   0.7334042315801541,
+   0.09968414412075492,
+   0.3542168507780297,
+   -0.5715870249893111
+  ],
+  [
+   0.40648334492315186,
+   0.8460921906762284,
+   1.6084638780579605,
+   0.17095100796047996,
+   -0.9291244327588752,
+   -0.31442792473223163,
+   0.09294418473673471
+  ],
+  [
+   0.4037344040864959,
+   -1.5180461701886994,
+   1.0435114423672651,
+   0.009240495037065755,
+   0.2569949701992235,
+   0.8899623904433284,
+   -0.37661006643498945
+  ],
+  [
+   -1.5571037894861006,
+   -1.1371789704523436,
+   -0.3241166657641249,
+   0.22815549365396187,
+   0.41964337760708104,
+   0.4196433776070805,
+   -0.7718445063460382
+  ]
+ ],
+ "s": 2.5275,
+ "s_plus": "2.52750+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pitinpit_n07_submission_552_2e0fa819996d",
+ "title": "7 pentagonal icositetrahedra in a pentagonal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.4335302945855167,
+ "found_by": "joegun",
+ "credit": "joegun (found from random starts)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "282254874fd255afd9f455029021d8a47992f528bebd2bd69366c39aa8c9c1a7",
+  "method": "25 native records for small n in 23 categories, each more than 1e-6 relative below the archive's current s_full: 20 in 3D and 5 in 4D and 5D. Those with an earlier open value of ours (in #340, #385, #392, #423, #427, #430, #440, #471, #483, #497, #516, #531, #538) replace it.\n\n- ZIP: records/ and MANIFEST.json hold the 20 3D records; scripts/check_submission.py run locally reported 20 certified / 20 improvements / 0 rejected. The 5 records in nd/ are native 4D and 5D records outside the manifest, because the automatic check reads 3D only; each passed certify_nd.py locally and needs the manual import.\n- Search: random starts only, no known packing used. For each of 140 problems n went up from 2 while it stayed quick. Local step: squared overlap depth on separating planes plus a pressure on the scale, L-BFGS over all poses, short take-out/put-back hops, then this repo's sequential LP. A size counts as settled when 10 finished runs agree on the best value within 2e-7.\n- Side result: 1087 of 1227 sizes settled, and none settled above the best known value. small-n-sweep.csv lists all of them. This is numerical evidence, not a proof of optimality.\n- Clearance: src/claim.py and src/claim_nd.py, pair and wall gap 1e-7.\n- Credit: joegun.\n\n| problem | n | current s_full | new s_full | gain |\n|---|---:|---:|---:|---:|\n| ap4inap4 | 10 | 2.5900766031 | 2.5822467594 | 0.302% |\n| ap5inap5 | 13 | 2.8569746889 | 2.7769018042 | 2.8% |\n| ap5incub | 10 | 3.0799198575 | 3.0393162776 | 1.32% |\n| ap6inap6 | 9 | 2.5773716727 | 2.5580922071 | 0.748% |\n| ap8incub | 8 | 4.1632280140 | 4.1368171208 | 0.634% |\n| ap8incub | 9 | 4.2616495903 | 4.2350100237 | 0.625% |\n| cubinico | 8 | 2.0107715349 | 2.0107675964 | 0.000196% |\n| dhcindhc | 7 | 2.5612107260 | 2.5565534711 | 0.182% |\n| icoinico | 17 | 3.1969239173 | 3.1955860813 | 0.0418% |\n| idoinido | 12 | 2.8229045274 | 2.8211535202 | 0.062% |\n| ktoinkto | 10 | 2.6947128747 | 2.6862068382 | 0.316% |\n| octincub | 12 | 2.2779862167 | 2.2594909954 | ",
+  "archive": "https://github.com/user-attachments/files/37058094/mixed-batch.zip",
+  "archive_sha256": "e93cdb19a42ce72529315b29aa6cd89900e87855dad50292525ac4109a0c83ee"
+ },
+ "previous_record": {
+  "s_full": 2.5275156676237,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "pitinpit_n07"
+}

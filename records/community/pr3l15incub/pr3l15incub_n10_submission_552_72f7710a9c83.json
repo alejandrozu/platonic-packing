@@ -1,0 +1,140 @@
+{
+ "problem": "min/prism3_l15_in_cube",
+ "piece": "prism3_l15",
+ "container": "cube",
+ "n": 10,
+ "s_full": 2.2882118075175,
+ "pieces": [
+  [
+   -0.3804960977245488,
+   -0.7344943786068509,
+   0.7359003855317314,
+   0.5606543488282851,
+   -0.4299236875106564,
+   -0.5613839569261534,
+   0.43090645964420854
+  ],
+  [
+   -0.23783840874506582,
+   -0.1056924816491455,
+   -0.10784066164113036,
+   0.36141311883644617,
+   -0.8725267833076078,
+   -0.30372672678569285,
+   -0.12580797025562718
+  ],
+  [
+   -0.6903915281189169,
+   -0.3602707521040368,
+   -0.36027151225253373,
+   0.907493723219555,
+   0.3758969273011401,
+   0.07175366117829289,
+   -0.17322833044909833
+  ],
+  [
+   0.3941057445655248,
+   0.2780802999735706,
+   0.855430658234165,
+   0.6123724356957932,
+   0.3535533905932715,
+   -0.6123724356957958,
+   -0.35355339059327595
+  ],
+  [
+   -0.8554306582341642,
+   0.24780128676422375,
+   0.2448243627066495,
+   0.19134202873841386,
+   -0.461939636790639,
+   -0.8001029209513014,
+   -0.33141411539823734
+  ],
+  [
+   0.1291460575631582,
+   0.736209438455578,
+   -0.7355058705697209,
+   0.6533980111974109,
+   0.2703165532542667,
+   0.6533980111974133,
+   0.2703165532542657
+  ],
+  [
+   0.6727529670335332,
+   0.04331377688332799,
+   0.041338839361322724,
+   0.19781249342419566,
+   0.0819367743901655,
+   -0.3738093803657984,
+   0.9024539487410843
+  ],
+  [
+   0.3039854561296042,
+   -0.2960062731927755,
+   -0.29595240592075794,
+   0.27991632987924664,
+   0.11594536205686125,
+   0.36469680676478533,
+   -0.8804542920674561
+  ],
+  [
+   0.3941057445655284,
+   0.8554306691639073,
+   0.27808028904382825,
+   0.5000000000000001,
+   0.5,
+   -0.49999999999999994,
+   -0.5000000000000001
+  ],
+  [
+   0.39410574456552827,
+   -0.7358580548202734,
+   -0.7358569608402551,
+   0.5609852355410587,
+   0.43045971414865625,
+   0.5609852355410588,
+   0.43045971414865625
+  ]
+ ],
+ "s": 2.28821,
+ "s_plus": "2.28821+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr3l15incub_n10_submission_552_72f7710a9c83",
+ "title": "10 prism3 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.865795172362064,
+ "density": 0.542129734830463,
+ "found_by": "joegun",
+ "credit": "joegun (found from random starts)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "900525b3cd8a77cce3c99ebed79b0d530948383296d177f1dc86d3db67220ee2",
+  "method": "25 native records for small n in 23 categories, each more than 1e-6 relative below the archive's current s_full: 20 in 3D and 5 in 4D and 5D. Those with an earlier open value of ours (in #340, #385, #392, #423, #427, #430, #440, #471, #483, #497, #516, #531, #538) replace it.\n\n- ZIP: records/ and MANIFEST.json hold the 20 3D records; scripts/check_submission.py run locally reported 20 certified / 20 improvements / 0 rejected. The 5 records in nd/ are native 4D and 5D records outside the manifest, because the automatic check reads 3D only; each passed certify_nd.py locally and needs the manual import.\n- Search: random starts only, no known packing used. For each of 140 problems n went up from 2 while it stayed quick. Local step: squared overlap depth on separating planes plus a pressure on the scale, L-BFGS over all poses, short take-out/put-back hops, then this repo's sequential LP. A size counts as settled when 10 finished runs agree on the best value within 2e-7.\n- Side result: 1087 of 1227 sizes settled, and none settled above the best known value. small-n-sweep.csv lists all of them. This is numerical evidence, not a proof of optimality.\n- Clearance: src/claim.py and src/claim_nd.py, pair and wall gap 1e-7.\n- Credit: joegun.\n\n| problem | n | current s_full | new s_full | gain |\n|---|---:|---:|---:|---:|\n| ap4inap4 | 10 | 2.5900766031 | 2.5822467594 | 0.302% |\n| ap5inap5 | 13 | 2.8569746889 | 2.7769018042 | 2.8% |\n| ap5incub | 10 | 3.0799198575 | 3.0393162776 | 1.32% |\n| ap6inap6 | 9 | 2.5773716727 | 2.5580922071 | 0.748% |\n| ap8incub | 8 | 4.1632280140 | 4.1368171208 | 0.634% |\n| ap8incub | 9 | 4.2616495903 | 4.2350100237 | 0.625% |\n| cubinico | 8 | 2.0107715349 | 2.0107675964 | 0.000196% |\n| dhcindhc | 7 | 2.5612107260 | 2.5565534711 | 0.182% |\n| icoinico | 17 | 3.1969239173 | 3.1955860813 | 0.0418% |\n| idoinido | 12 | 2.8229045274 | 2.8211535202 | 0.062% |\n| ktoinkto | 10 | 2.6947128747 | 2.6862068382 | 0.316% |\n| octincub | 12 | 2.2779862167 | 2.2594909954 | ",
+  "archive": "https://github.com/user-attachments/files/37058094/mixed-batch.zip",
+  "archive_sha256": "e93cdb19a42ce72529315b29aa6cd89900e87855dad50292525ac4109a0c83ee"
+ },
+ "previous_record": {
+  "s_full": 2.3023089562408,
+  "found_by": "joegun, FlinnMen",
+  "date": "2026-12-30"
+ },
+ "case_id": "pr3l15incub_n10"
+}

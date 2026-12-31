@@ -1,0 +1,167 @@
+{
+ "problem": "min/antiprism5_in_antiprism5",
+ "piece": "antiprism5",
+ "container": "antiprism5",
+ "n": 13,
+ "s_full": 2.7769018042294,
+ "pieces": [
+  [
+   -1.1558499455050792,
+   -0.9536236914652071,
+   0.4253254401874694,
+   0.2057479205367039,
+   -0.3516425405861322,
+   -0.5315555348292321,
+   0.7426062417172116
+  ],
+  [
+   0.22343743435659588,
+   -1.2751361270536086,
+   0.42532544018745905,
+   0.2162737752876571,
+   0.6117241186429186,
+   0.17887807475484466,
+   -0.7396092827739311
+  ],
+  [
+   -1.2228440929430073,
+   0.8880352913446452,
+   0.7557613780649586,
+   6.118787154180531e-17,
+   -0.9510575991366103,
+   0.30901366171175515,
+   9.654739750364341e-18
+  ],
+  [
+   -1.4587481442543393,
+   0.4170257332932549,
+   -0.4253254401874469,
+   0.530946495856648,
+   -0.2749105352239336,
+   0.575002574411933,
+   -0.5584729676359332
+  ],
+  [
+   0.4651605829412989,
+   1.4327875929053298,
+   0.7557613780649551,
+   2.0827043475628838e-15,
+   -0.5909759996717389,
+   0.8066891395153334,
+   1.5496587248317167e-15
+  ],
+  [
+   -0.284849140130442,
+   1.4556401005240494,
+   -0.4253254401874403,
+   0.2488476524161685,
+   0.39708312034771215,
+   0.6603947551105056,
+   -0.5867525959417831
+  ],
+  [
+   -0.30701544210371173,
+   -0.01935387751738328,
+   0.425325440187465,
+   0.1721016956611561,
+   0.3273513845132709,
+   -0.5468499190954493,
+   -0.7511173299778804
+  ],
+  [
+   1.1675402815183853,
+   -0.8758631666092019,
+   -0.7557613780649417,
+   1.35723810241595e-15,
+   -0.9503280018425526,
+   -0.3112502030745384,
+   2.9070407957617685e-15
+  ],
+  [
+   1.420953492529922,
+   0.11173266147617635,
+   0.4253254401874699,
+   0.6061396592839943,
+   0.5984044814412907,
+   -0.21935323008435417,
+   -0.47580558055325917
+  ],
+  [
+   -0.1656696153088571,
+   0.10519075897835047,
+   -0.7557613780649385,
+   0.9980620848487259,
+   -8.265433282469852e-15,
+   -1.2772798499353254e-14,
+   0.0622259976811518
+  ],
+  [
+   1.2212927924837247,
+   0.8869698365022712,
+   -0.7557613780649474,
+   5.440034128311105e-15,
+   -0.5865690524605224,
+   0.8098992200857865,
+   -5.078067247887381e-15
+  ],
+  [
+   -0.4671107514670453,
+   -1.4362211595975816,
+   -0.7557613780649387,
+   1.237846898033577e-15,
+   -0.5877563817412894,
+   -0.809037969271151,
+   8.977098257130194e-16
+  ],
+  [
+   0.8700572550628277,
+   -0.668698055874922,
+   0.4253254401874698,
+   0.6371301688342509,
+   -0.436746483730965,
+   0.6348612021467197,
+   -0.016398503550594985
+  ]
+ ],
+ "s": 2.7769,
+ "s_plus": "2.77690+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ap5inap5_n13_submission_552_c2c5e456a6e8",
+ "title": "13 pentagonal antiprisms in a pentagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.6071021687738205,
+ "found_by": "joegun",
+ "credit": "joegun (found from random starts)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/552",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "e66439675a9decfcb2176b529a7e70b1f5a03aa84334db0ba200ea6d84348cfb",
+  "method": "25 native records for small n in 23 categories, each more than 1e-6 relative below the archive's current s_full: 20 in 3D and 5 in 4D and 5D. Those with an earlier open value of ours (in #340, #385, #392, #423, #427, #430, #440, #471, #483, #497, #516, #531, #538) replace it.\n\n- ZIP: records/ and MANIFEST.json hold the 20 3D records; scripts/check_submission.py run locally reported 20 certified / 20 improvements / 0 rejected. The 5 records in nd/ are native 4D and 5D records outside the manifest, because the automatic check reads 3D only; each passed certify_nd.py locally and needs the manual import.\n- Search: random starts only, no known packing used. For each of 140 problems n went up from 2 while it stayed quick. Local step: squared overlap depth on separating planes plus a pressure on the scale, L-BFGS over all poses, short take-out/put-back hops, then this repo's sequential LP. A size counts as settled when 10 finished runs agree on the best value within 2e-7.\n- Side result: 1087 of 1227 sizes settled, and none settled above the best known value. small-n-sweep.csv lists all of them. This is numerical evidence, not a proof of optimality.\n- Clearance: src/claim.py and src/claim_nd.py, pair and wall gap 1e-7.\n- Credit: joegun.\n\n| problem | n | current s_full | new s_full | gain |\n|---|---:|---:|---:|---:|\n| ap4inap4 | 10 | 2.5900766031 | 2.5822467594 | 0.302% |\n| ap5inap5 | 13 | 2.8569746889 | 2.7769018042 | 2.8% |\n| ap5incub | 10 | 3.0799198575 | 3.0393162776 | 1.32% |\n| ap6inap6 | 9 | 2.5773716727 | 2.5580922071 | 0.748% |\n| ap8incub | 8 | 4.1632280140 | 4.1368171208 | 0.634% |\n| ap8incub | 9 | 4.2616495903 | 4.2350100237 | 0.625% |\n| cubinico | 8 | 2.0107715349 | 2.0107675964 | 0.000196% |\n| dhcindhc | 7 | 2.5612107260 | 2.5565534711 | 0.182% |\n| icoinico | 17 | 3.1969239173 | 3.1955860813 | 0.0418% |\n| idoinido | 12 | 2.8229045274 | 2.8211535202 | 0.062% |\n| ktoinkto | 10 | 2.6947128747 | 2.6862068382 | 0.316% |\n| octincub | 12 | 2.2779862167 | 2.2594909954 | ",
+  "archive": "https://github.com/user-attachments/files/37058094/mixed-batch.zip",
+  "archive_sha256": "e93cdb19a42ce72529315b29aa6cd89900e87855dad50292525ac4109a0c83ee"
+ },
+ "previous_record": {
+  "s_full": 2.7784504604428,
+  "found_by": "joegun, FlinnMen",
+  "date": "2026-12-30"
+ },
+ "case_id": "ap5inap5_n13"
+}
