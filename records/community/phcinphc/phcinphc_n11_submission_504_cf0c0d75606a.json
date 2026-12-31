@@ -1,0 +1,149 @@
+{
+ "problem": "min/pentagonal_hexecontahedron_in_pentagonal_hexecontahedron",
+ "piece": "pentagonal_hexecontahedron",
+ "container": "pentagonal_hexecontahedron",
+ "n": 11,
+ "s_full": 2.7973135791555,
+ "pieces": [
+  [
+   0.0028844085090202437,
+   2.067597879049612,
+   -3.363039795922698,
+   0.5649013254287363,
+   -0.05646572996665659,
+   -0.7804976916998836,
+   0.26176605417689913
+  ],
+  [
+   -2.074820868350695,
+   -3.357929170930644,
+   0.03948666604980874,
+   0.0819495423314737,
+   -0.3712565919587005,
+   -0.7695903192374008,
+   -0.5130141869139182
+  ],
+  [
+   0.0021557589754864137,
+   2.066173625688803,
+   3.358587512528392,
+   0.9932903796709386,
+   -0.0007873821969724836,
+   -0.056773711462603925,
+   -0.10074893234769172
+  ],
+  [
+   3.3494987163013006,
+   0.004527323924253359,
+   -2.0969192801581196,
+   0.2201046056602256,
+   -0.8286435765858178,
+   -0.011781568991042712,
+   0.5145531849890057
+  ],
+  [
+   2.09274975435699,
+   3.352157500094228,
+   0.039863895355837835,
+   0.7520587570125152,
+   0.3431750885521736,
+   0.5623523440134758,
+   0.019958100624755015
+  ],
+  [
+   3.356542819971771,
+   -0.03783963283815296,
+   2.0779441539039856,
+   0.47687591634909116,
+   0.24607618792601527,
+   -0.08009411079772885,
+   -0.8400123829786893
+  ],
+  [
+   -2.0487567208047293,
+   3.3774549651344485,
+   -0.016740520415661066,
+   0.5750003344836639,
+   0.0407846837678336,
+   0.7698859410650937,
+   -0.27383729231780646
+  ],
+  [
+   0.029848303355958897,
+   -2.1212928487036855,
+   -3.277740285655817,
+   0.22863940350687054,
+   0.5244901082825327,
+   -0.7944237309274462,
+   -0.20377704781725575
+  ],
+  [
+   -3.3646991189394297,
+   0.03876349303857435,
+   2.0706887880922333,
+   0.060037768707880856,
+   0.7754433289343947,
+   0.5115576862401793,
+   -0.36522848134875463
+  ],
+  [
+   0.005226907080285601,
+   -2.068492351296621,
+   3.3667442115051345,
+   0.828089928358941,
+   -0.3462304421866616,
+   0.4376824114047683,
+   0.05315692053364209
+  ],
+  [
+   -3.3537744481458542,
+   0.0023394598662746713,
+   -2.095458053533449,
+   0.5198725593694264,
+   0.34229203263319696,
+   0.06870101244770478,
+   -0.7796466233487944
+  ]
+ ],
+ "s": 2.79731,
+ "s_plus": "2.79731+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "phcinphc_n11_submission_504_cf0c0d75606a",
+ "title": "11 pentagonal hexecontahedra in a pentagonal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/504",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.5025383673454324,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/504",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "c909d72448148e42c778b8a56eed1da672be01222f92bb9fa441350d27f85f73",
+  "method": "96 native records for phcinphc (pentagonal hexecontahedra in a pentagonal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 96 discovered / 96 certified / 96 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and pentagonal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 7, 9, 11-12, 14-42, 44-50, 56-57, 72-77, 83, 85-88, 90, 92 grew out of packings by Alejandro Zarzuelo; n = 59-71, 93, 95-100 grew out of packings by FlinnMen (#342, #385); n = 43, 51, 79 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 80 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | new s_full | gain |\n|---:|---:|---:|\n| 4 | 2.200147 | 0.0846% |\n| 5 | 2.354992 | 0.344% |\n| 6 | 2.394698 | 0.161% |\n| 7 | 2.545779 | 0.237% |\n| 8 | 2.616547 | 0.279% ",
+  "archive": "https://github.com/user-attachments/files/37044582/phcinphc-batch.zip",
+  "archive_sha256": "4c81026990ea5d896282a7d521c0968bf14786cee8d79a0fea1697fe192ad20c"
+ },
+ "previous_record": {
+  "s_full": 2.8060248021551,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "phcinphc_n11"
+}

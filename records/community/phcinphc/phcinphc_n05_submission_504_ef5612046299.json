@@ -1,0 +1,95 @@
+{
+ "problem": "min/pentagonal_hexecontahedron_in_pentagonal_hexecontahedron",
+ "piece": "pentagonal_hexecontahedron",
+ "container": "pentagonal_hexecontahedron",
+ "n": 5,
+ "s_full": 2.3549915744514,
+ "pieces": [
+  [
+   2.25173240725786,
+   1.3966448182816527,
+   -0.8471847950594533,
+   0.23030140511627792,
+   -0.2098290711139629,
+   0.04338396710888932,
+   0.9492369857495095
+  ],
+  [
+   -2.781853777618671,
+   0.002429664634108544,
+   0.009350527861133924,
+   0.23014696678530283,
+   0.4429775498454609,
+   0.6502981933195935,
+   0.5726390868406641
+  ],
+  [
+   1.1905238669582934,
+   -2.2061307211733405,
+   1.3123205189121812,
+   0.37539856074997136,
+   0.6100301910685026,
+   0.5968820658627918,
+   -0.3614842818479696
+  ],
+  [
+   -0.0026968303209994023,
+   1.5829869350047867,
+   2.5530294034754797,
+   0.8062845874444946,
+   0.3050177405219795,
+   0.5068148189092465,
+   0.0028427715904238977
+  ],
+  [
+   -0.01445010300201647,
+   -1.5403500257308385,
+   -2.565924592608639,
+   0.3060517135502754,
+   0.002811467059152877,
+   0.49842884589880154,
+   -0.8111061150440823
+  ]
+ ],
+ "s": 2.35499,
+ "s_plus": "2.35499+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "phcinphc_n05_submission_504_ef5612046299",
+ "title": "5 pentagonal hexecontahedra in a pentagonal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/504",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.7099759466766968,
+ "density": 0.3828264457459184,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/504",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "729d83dbe40d959dcf2ba6223e2b77fde97719d179d4b08d53f353ae58b27a37",
+  "method": "96 native records for phcinphc (pentagonal hexecontahedra in a pentagonal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 96 discovered / 96 certified / 96 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and pentagonal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 7, 9, 11-12, 14-42, 44-50, 56-57, 72-77, 83, 85-88, 90, 92 grew out of packings by Alejandro Zarzuelo; n = 59-71, 93, 95-100 grew out of packings by FlinnMen (#342, #385); n = 43, 51, 79 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 80 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | new s_full | gain |\n|---:|---:|---:|\n| 4 | 2.200147 | 0.0846% |\n| 5 | 2.354992 | 0.344% |\n| 6 | 2.394698 | 0.161% |\n| 7 | 2.545779 | 0.237% |\n| 8 | 2.616547 | 0.279% ",
+  "archive": "https://github.com/user-attachments/files/37044582/phcinphc-batch.zip",
+  "archive_sha256": "4c81026990ea5d896282a7d521c0968bf14786cee8d79a0fea1697fe192ad20c"
+ },
+ "previous_record": {
+  "s_full": 2.3631090694691,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "phcinphc_n05"
+}
