@@ -1,0 +1,159 @@
+{
+ "problem": "min/prism8_in_prism8",
+ "piece": "prism8",
+ "container": "prism8",
+ "n": 12,
+ "s_full": 2.6568542499168,
+ "pieces": [
+  [
+   0.2705980500999445,
+   1.1944775827044765,
+   -0.007140672746783143,
+   0.5000000000000044,
+   0.27059805007310284,
+   0.6532814824381851,
+   0.49999999999999734
+  ],
+  [
+   1.6085456076395053,
+   -1.181477658826793,
+   -0.07534617571102561,
+   0.4938758935328135,
+   0.2626248789568715,
+   0.6565273588761478,
+   -0.506049999295686
+  ],
+  [
+   2.4744851139562085,
+   1.1000754032323812,
+   0.004542403392516697,
+   0.6569859381145455,
+   0.009845700409054362,
+   -0.7070382324764732,
+   0.2614755765262798
+  ],
+  [
+   -1.1944775827040977,
+   0.2705980501007157,
+   -0.01591586663497051,
+   0.4999999999999981,
+   -0.2705980500731008,
+   -0.6532814824381833,
+   -0.5000000000000072
+  ],
+  [
+   -1.1649876060598081,
+   -1.6483561166753806,
+   0.05085195863548484,
+   0.639053804161962,
+   -0.5241876100794965,
+   0.474581235869201,
+   -0.3026718278699432
+  ],
+  [
+   -1.6892288177033215,
+   1.1480575789638912,
+   -0.07027226229750726,
+   0.27059803079931205,
+   2.0861780757433912e-08,
+   -0.7071067811865452,
+   -0.653281490421654
+  ],
+  [
+   1.1944775827036436,
+   -0.2705980500995869,
+   0.051855519792167966,
+   0.6532814824381873,
+   -0.49999999999999944,
+   -0.49999999999999906,
+   -0.2705980500731037
+  ],
+  [
+   1.0359649149067294,
+   -2.501040547710364,
+   -0.024563733804587606,
+   0.49999999999998945,
+   0.6532814824381825,
+   -0.2705980500731124,
+   0.5000000000000107
+  ],
+  [
+   -1.0993011968015838,
+   2.4748058007606053,
+   0.005376812433910028,
+   0.6572656382204042,
+   -0.5074412604057668,
+   -0.4924463089899313,
+   -0.2607717024807803
+  ],
+  [
+   1.1824519190824145,
+   1.6061935353187962,
+   0.09020712108496581,
+   0.2925942754916807,
+   0.48275818863827236,
+   0.5166667507230283,
+   0.6437302151907279
+  ],
+  [
+   -0.2705980501003655,
+   -1.1944775827033565,
+   0.03663511940744913,
+   0.27059805007315374,
+   -0.7071067811865325,
+   3.3933623263303814e-14,
+   -0.6532814824381817
+  ],
+  [
+   -2.487446158868089,
+   -1.0687846728235808,
+   -0.016382864904686118,
+   0.24506136456690303,
+   -0.5190130743893168,
+   -0.48023476406123633,
+   0.6632834443860375
+  ]
+ ],
+ "s": 2.65685,
+ "s_plus": "2.65685+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000011e-10,
+  "min_wall_gap": 1.00028e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr8inpr8_n12_submission_518_26ce337e33ba",
+ "title": "12 octagonal prisms in an octagonal prism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/518",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.6398498236960408,
+ "found_by": "joegun, konoha-ily2",
+ "credit": "joegun, konoha-ily2 (search started from a packing by konoha-ily2)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/518",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "5ce07aa64e434f21ca7b56fc623bc10140b5fcd53cc1549ab1fed63f557fd14e",
+  "method": "21 native records for pr8inpr8 (octagonal prisms in an octagonal prism), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#333), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 21 discovered / 21 certified / 21 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and prism8 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 23, 33, 62-67, 98 grew out of packings by FlinnMen (#333, #385); n = 12, 14, 36, 49-50 grew out of packings by konoha-ily2; n = 25, 35, 68 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 7 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-",
+  "archive": "https://github.com/user-attachments/files/37044766/pr8inpr8-batch.zip",
+  "archive_sha256": "76da02ddd6b94b137c7a1b2a29e0ad6c728d6464cd29034b5250a23e43fd622e"
+ },
+ "submitted_closed_form": "-3 + 4\u221a2",
+ "previous_record": {
+  "s_full": 2.7178497387806,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/247)",
+  "date": "2026-12-20"
+ },
+ "case_id": "pr8inpr8_n12"
+}
