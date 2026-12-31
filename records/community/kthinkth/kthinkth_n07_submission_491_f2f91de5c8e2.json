@@ -1,0 +1,113 @@
+{
+ "problem": "min/tetrakis_hexahedron_in_tetrakis_hexahedron",
+ "piece": "tetrakis_hexahedron",
+ "container": "tetrakis_hexahedron",
+ "n": 7,
+ "s_full": 2.4166016080192,
+ "pieces": [
+  [
+   -1.4841236838278216,
+   -1.511737403640347,
+   0.6207501866516771,
+   0.28782646471857276,
+   -0.28277133042817204,
+   0.28782646471857803,
+   0.8685345284461031
+  ],
+  [
+   1.3387186170597092,
+   -1.5844399370243576,
+   1.3250629898341524,
+   0.9999531431720563,
+   -0.004329236891775574,
+   0.008658473783522917,
+   -2.3393628772482905e-14
+  ],
+  [
+   1.3250629898341528,
+   1.338718617059758,
+   -1.5844399370243862,
+   0.4978119531401502,
+   -0.5064704269236627,
+   0.49348271624839374,
+   0.5021411900319065
+  ],
+  [
+   0.6207501866516746,
+   -1.484123683827795,
+   -1.5117374036403686,
+   0.4070480900149058,
+   0.8140961800298115,
+   0.41419712948798404,
+   -1.0228119095686898e-16
+  ],
+  [
+   -1.5844399370243762,
+   1.325062989834152,
+   1.3387186170597822,
+   0.004329236891764379,
+   1.5450266095199644e-16,
+   -0.008658473783528787,
+   0.9999531431720563
+  ],
+  [
+   1.5025328303695107,
+   1.5025328303695096,
+   1.502532830369512,
+   0.7071067811865476,
+   0.7071067811865476,
+   9.462905486315639e-17,
+   8.080369229931491e-17
+  ],
+  [
+   -1.5117374036403357,
+   0.6207501866516792,
+   -1.484123683827782,
+   0.2878264647185577,
+   0.29288159900896094,
+   -0.863479394155721,
+   -0.29288159900895144
+  ]
+ ],
+ "s": 2.4166,
+ "s_plus": "2.41660+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "kthinkth_n07_submission_491_f2f91de5c8e2",
+ "title": "7 tetrakis hexahedra in a tetrakis hexahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/491",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.4960013512363587,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/491",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "e6b4d453609f217069bf4e9c423cf1bc314218b73936c18615e14c1c45ca3b0d",
+  "method": "52 native records for kthinkth (tetrakis hexahedra in a tetrakis hexahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #367. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 52 discovered / 52 certified / 52 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and tetrakis_hexahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 26, 32, 35-37, 43, 46-48, 52-53, 59, 62, 64-66, 70, 72, 74-75, 77, 79-81, 91, 94 grew out of packings by FlinnMen (#342, #367); n = 7, 29, 40-42, 78, 83-90, 95-100 grew out of packings by Alejandro Zarzuelo (#367); n = 28, 30 grew out of packings by konoha-ily2, Alejandro Zarzuelo (#367).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 7 | 2.4166566084 | 2.4166016080 | 0.00228% |\n| 19 | 3.3070453976 | 3.2771888271 | 0.903% |\n| 26 | 3.6581409205 | 3",
+  "archive": "https://github.com/user-attachments/files/37044373/kthinkth-batch.zip",
+  "archive_sha256": "377656ba569409c175832462a0825b088ac252b7498efaf3f5c9388043b7a165"
+ },
+ "previous_record": {
+  "s_full": 2.4166566084280445,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-13"
+ },
+ "case_id": "kthinkth_n07"
+}
