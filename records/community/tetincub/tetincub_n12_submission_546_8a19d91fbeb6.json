@@ -1,0 +1,158 @@
+{
+ "problem": "min/tetrahedron_in_cube",
+ "piece": "tetrahedron",
+ "container": "cube",
+ "n": 12,
+ "s_full": 1.4260659343937,
+ "pieces": [
+  [
+   0.14163540984559841,
+   0.13571895371203616,
+   0.44700892728677255,
+   0.763297061329241,
+   -0.26866043526096167,
+   -0.44152633192040974,
+   0.3876256762811821
+  ],
+  [
+   -0.4020157693441395,
+   0.371322264003811,
+   0.21017157700196565,
+   0.4206226046162529,
+   0.7008627763340399,
+   -0.45327276021842383,
+   -0.35554436865059774
+  ],
+  [
+   0.5044258022518078,
+   0.42758041371060995,
+   0.1461158949668669,
+   0.4182890060688667,
+   -0.1732609793052817,
+   0.3412143643765677,
+   -0.823764346154402
+  ],
+  [
+   0.13571895371206552,
+   -0.4470089272867747,
+   -0.1416354098455822,
+   0.27426864085376057,
+   0.10140274419430845,
+   -0.22036798521452805,
+   0.9305547523958944
+  ],
+  [
+   -0.1237771370325844,
+   -0.12377713703259056,
+   0.12377713703258754,
+   0.24878237102261885,
+   -7.305242807797846e-16,
+   -0.797875037508728,
+   0.549092666486095
+  ],
+  [
+   0.359479441099018,
+   0.3594794410990165,
+   -0.3594794410990372,
+   0.6882783035571299,
+   -0.7245399044584053,
+   -0.036261600901288514,
+   -8.163513668308592e-15
+  ],
+  [
+   0.37132226400382073,
+   -0.21017157700196631,
+   0.40201576934414524,
+   0.6096068862590681,
+   0.5118784946912327,
+   0.2642884785755949,
+   -0.5445286502934064
+  ],
+  [
+   -0.21017157700195624,
+   -0.40201576934415273,
+   -0.37132226400381657,
+   0.5118784946912341,
+   0.5445286502934038,
+   -0.2642884785756081,
+   0.6096068862590633
+  ],
+  [
+   -0.44700892728677605,
+   0.14163540984558082,
+   -0.13571895371205497,
+   0.5429290761147229,
+   -0.6618943171349321,
+   -0.16725769106663269,
+   -0.48902842047549194
+  ],
+  [
+   0.42758041371061806,
+   -0.14611589496687935,
+   -0.5044258022518017,
+   0.2867143625784109,
+   0.1187609775071404,
+   -0.8782643479525554,
+   0.363789004270713
+  ],
+  [
+   -0.35947945516325075,
+   -0.3594794551632606,
+   0.3594794551632655,
+   0.4272960977342937,
+   -0.42729609773429134,
+   -0.6724984271975171,
+   -0.4272960977342968
+  ],
+  [
+   -0.1461158949668868,
+   0.5044258022517981,
+   -0.4275804137106073,
+   0.8782643479525563,
+   0.28671436257840616,
+   -0.11876097750714104,
+   0.36378900427071464
+  ]
+ ],
+ "s": 1.42606,
+ "s_plus": "1.42606+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "tetincub_n12_submission_546_8a19d91fbeb6",
+ "title": "12 tetrahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/546",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.122462048309373,
+ "density": 0.4876364723700818,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/546",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "f4d30fe9bda55a2822c8e4798f9ef3f55299a7e16b55e4197f73f5e092111545",
+  "method": "21 native records for tetincub (unit tetrahedra in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #346, #396. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 21 discovered / 21 certified / 21 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, patches of the 600-cell, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 58-59, 61, 71-72, 74, 77, 81, 83-85, 88, 91-94 grew out of packings by FlinnMen (#346, #396).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 12 | 1.4304344691 | 1.4260659344 | 0.305% |\n| 52 | 2.2452152979 | 2.2019846177 | 1.93% |\n| 55 | 2.2871277429 | 2.2455740634 | 1.82% |\n| 58 | 2.3480293050 | 2.2694694163 | 3.35% |\n| 59 | 2.3480293053 | 2.2694694163 | 3.35% |\n| 61 | 2.3721883370 | 2.2987591115 | 3.09% |\n| 71 | 2.4783071278 | 2.4006483395 | 3.13% |\n| 72 | 2.5094658263 | 2.4250870422 | 3.36% |\n| 74 | 2.5366028647 | 2.4430530728 | 3.69% |\n| 77 | 2.5739465101 | 2.4693889849 | 4.06% |\n| 81",
+  "archive": "https://github.com/user-attachments/files/37045938/tetincub-batch.zip",
+  "archive_sha256": "0f8398b6f97197f1e0e65eb6028ec2b1d5e4291f195a435d5c44bb75256c2d97"
+ },
+ "previous_record": {
+  "s_full": 1.4304323406474,
+  "found_by": "joegun",
+  "date": "2026-12-29"
+ },
+ "case_id": "tetincub_n12"
+}
