@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism5_in_cube",
+ "piece": "prism5",
+ "container": "cube",
+ "n": 13,
+ "s_full": 3.3774828086046,
+ "pieces": [
+  [
+   1.0005503167208776,
+   -0.8797242601300524,
+   -1.1862882143298175,
+   0.9510565162951541,
+   -4.2604333304991135e-16,
+   -1.4147347247973412e-15,
+   0.30901699437494595
+  ],
+  [
+   -0.06746569502300542,
+   0.008081260183501247,
+   1.1887412769564647,
+   0.8090169943749475,
+   -1.1093981534603587e-15,
+   1.5580000071262244e-15,
+   0.5877852522924731
+  ],
+  [
+   -1.0005503167208687,
+   -1.1887412769564558,
+   -0.62027584885153,
+   0.5720614028176776,
+   -0.5720614028176864,
+   0.4156269377774549,
+   0.4156269377774587
+  ],
+  [
+   0.9917994613106628,
+   0.8645489391971375,
+   0.05806681234625407,
+   0.016365820571066288,
+   -0.5875464195963481,
+   -0.8089899596732667,
+   -0.007523954039875291
+  ],
+  [
+   0.9988018045480095,
+   -0.8778730614273785,
+   0.8403579057739705,
+   0.0001224649197973147,
+   -0.000488837222342954,
+   -0.9999998228376606,
+   0.0003168046100522126
+  ],
+  [
+   -0.08831974576026247,
+   0.0022572763658502124,
+   -0.02269616368487693,
+   0.008712122551293056,
+   0.808759569491224,
+   -0.5876218101373284,
+   0.02307955649380971
+  ],
+  [
+   -1.0005503167208687,
+   1.1887413043022803,
+   0.6202758215057402,
+   0.2185080122244123,
+   0.2185080122244096,
+   -0.6724985119639544,
+   0.67249851196396
+  ],
+  [
+   0.9971508084344332,
+   0.8753367986952166,
+   -1.0950995310606504,
+   0.0003721561347491446,
+   -0.0029476782244773738,
+   0.9999954577191154,
+   -0.0005071824458849953
+  ],
+  [
+   1.000550316720878,
+   0.8797242874758856,
+   1.1620995167249841,
+   0.9510565162951536,
+   3.733517416718965e-17,
+   -1.9213193330930204e-17,
+   0.30901699437494745
+  ],
+  [
+   1.000015868702683,
+   -0.879517714515454,
+   -0.16101443716388852,
+   0.00024550584131498716,
+   0.5881875273785983,
+   0.8087244348049907,
+   -0.0004011389793616653
+  ],
+  [
+   -0.8380904568009918,
+   1.1887413043022794,
+   -0.8797242874758633,
+   0.41562693777745463,
+   -0.41562693777745446,
+   0.5720614028176836,
+   0.5720614028176835
+  ],
+  [
+   -0.8380904568009918,
+   -1.1887412769564445,
+   0.8797242601300744,
+   0.6724985119639586,
+   0.6724985119639565,
+   -0.21850801222440958,
+   0.21850801222441033
+  ],
+  [
+   -0.06746569502300723,
+   -0.008081232837666801,
+   -1.188741304302256,
+   1.4395723594961332e-15,
+   -0.3090169943749461,
+   0.9510565162951541,
+   -4.2198246439747145e-16
+  ]
+ ],
+ "s": 3.37748,
+ "s_plus": "3.37748+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr5incub_n13_submission_512_84cf10cf2c75",
+ "title": "13 pentagonal prisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/512",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.8175011903576026,
+ "density": 0.5805142476837485,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/512",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "c3d15dc07cc1540a7b182b969a088a79eb7c814c198242c769a0b9469f7a8b4e",
+  "method": "39 native records for pr5incub (pentagonal prisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #326, #385. Where an open submission has the same n (#333), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 39 discovered / 39 certified / 39 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 13, 27, 29, 33, 41, 53, 69, 71-73, 76-80, 91, 98-100 grew out of packings by FlinnMen (#333, #385); n = 8, 15, 21, 62 grew out of packings by Alejandro Zarzuelo; n = 54-56 grew out of packings by konoha-ily2; n = 17 grew out of packings by PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 2 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); ea",
+  "archive": "https://github.com/user-attachments/files/37044683/pr5incub-batch.zip",
+  "archive_sha256": "a4e640952b6cae5c4957be6dbfc3c615ccfd4101992468dd92755fd08af38c2b"
+ },
+ "previous_record": {
+  "s_full": 3.4222604773355,
+  "found_by": "joegun, FlinnMen",
+  "date": "2026-12-30"
+ },
+ "case_id": "pr5incub_n13"
+}
