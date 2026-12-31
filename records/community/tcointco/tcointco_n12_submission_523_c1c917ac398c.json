@@ -1,0 +1,158 @@
+{
+ "problem": "min/truncated_cuboctahedron_in_truncated_cuboctahedron",
+ "piece": "truncated_cuboctahedron",
+ "container": "truncated_cuboctahedron",
+ "n": 12,
+ "s_full": 2.7891532801202,
+ "pieces": [
+  [
+   -4.164930099078943e-09,
+   2.500780379687383,
+   3.2482646611672283,
+   0.9205472239242509,
+   0.07839769842668022,
+   -0.03247338994712628,
+   0.3813031449543739
+  ],
+  [
+   -3.248264661167128,
+   1.5974431876570073e-13,
+   2.5007803838524785,
+   0.7063607286262048,
+   -0.24665988524518054,
+   0.5954896402524168,
+   -0.2925841937247103
+  ],
+  [
+   -4.165089571806864e-09,
+   2.5007803796873027,
+   -3.2482646528369545,
+   0.5954896402523868,
+   -0.706360728626189,
+   -0.24665988524526297,
+   0.29258419372473965
+  ],
+  [
+   2.500780375522365,
+   3.2482646570019873,
+   4.165185077358817e-09,
+   0.032473389947028745,
+   0.9205472239242255,
+   0.07839769842670026,
+   -0.3813031449544396
+  ],
+  [
+   -3.2482646611671186,
+   2.1941492976984934e-13,
+   -2.5007803755222366,
+   0.21418649529806563,
+   -0.6279630301995559,
+   0.6738873386790484,
+   0.3250575836718673
+  ],
+  [
+   -2.5007803838524367,
+   -3.248264657001968,
+   4.165177539036227e-09,
+   0.21418649529807093,
+   -0.3250575836718728,
+   0.627963030199553,
+   0.6738873386790468
+  ],
+  [
+   3.248264652836886,
+   -2.1901410748858936e-13,
+   -2.5007803755222917,
+   0.3250575836718456,
+   0.6738873386791097,
+   0.6279630301995063,
+   -0.2141864952980516
+  ],
+  [
+   -4.165189372168018e-09,
+   -2.500780379687342,
+   3.248264661167179,
+   0.3250575836718421,
+   0.6279630301995657,
+   -0.21418649529806985,
+   0.6738873386790502
+  ],
+  [
+   -2.5007803838523155,
+   3.248264657002162,
+   4.165195062888602e-09,
+   0.32505758367186455,
+   -0.21418649529806943,
+   0.6738873386790487,
+   0.6279630301995558
+  ],
+  [
+   -4.165251054654681e-09,
+   -2.500780379687384,
+   -3.248264652836903,
+   0.673887338679053,
+   -0.2141864952980479,
+   -0.6279630301995496,
+   -0.32505758367188164
+  ],
+  [
+   2.500780375522171,
+   -3.2482646570020823,
+   4.165123627178905e-09,
+   0.3250575836718235,
+   0.21418649529806882,
+   -0.6738873386790514,
+   0.6279630301995742
+  ],
+  [
+   3.2482646528370136,
+   3.7389958690242854e-14,
+   2.500780383852432,
+   0.7063607286262064,
+   0.24665988524531726,
+   -0.5954896402523603,
+   -0.29258419372470623
+  ]
+ ],
+ "s": 2.78915,
+ "s_plus": "2.78915+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "tcointco_n12_submission_523_c1c917ac398c",
+ "title": "12 truncated cuboctahedra in a truncated cuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/523",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5530496225917937,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/523",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "f13ce78d3097c53f03f61b786430af63a9db9f892bc7e1d3a311d19cc6c797e6",
+  "method": "70 native records for tcointco (truncated cuboctahedra in a truncated cuboctahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 70 discovered / 70 certified / 70 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_cuboctahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 4, 11, 19, 22, 28, 30, 33-34, 48-51, 73, 75-87, 90 grew out of packings by Alejandro Zarzuelo; n = 35, 46-47, 52, 55, 59, 61-62, 64, 66, 68-69, 71-72, 88, 92, 95-96, 99 grew out of packings by FlinnMen (#342, #385); n = 9, 24, 27, 100 grew out of packings by konoha-ily2, Alejandro Zarzuelo (#385); n = 39, 41, 74 grew out of packings by PingYou Ltd; n = 21 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale",
+  "archive": "https://github.com/user-attachments/files/37044828/tcointco-batch.zip",
+  "archive_sha256": "517a6c00d0abd60b1679772a787a2119a3cf6358dc9dd1fbb5f058b68895da2e"
+ },
+ "previous_record": {
+  "s_full": 2.8180786955556,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "tcointco_n12"
+}
