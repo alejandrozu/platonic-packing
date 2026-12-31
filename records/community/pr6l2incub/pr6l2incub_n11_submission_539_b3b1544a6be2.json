@@ -1,0 +1,150 @@
+{
+ "problem": "min/prism6_l2_in_cube",
+ "piece": "prism6_l2",
+ "container": "cube",
+ "n": 11,
+ "s_full": 4.6830127022626,
+ "pieces": [
+  [
+   1.3316760586041512,
+   -1.4754809472468584,
+   -1.3415063510235634,
+   0.35355339059327273,
+   -0.6123724356957947,
+   0.35355339059327345,
+   -0.6123724356957952
+  ],
+  [
+   -1.3241858469530854,
+   1.3415063510235645,
+   1.4754809472468597,
+   0.6123724356957946,
+   -0.6123724356957945,
+   -0.3535533905932738,
+   -0.35355339059327373
+  ],
+  [
+   1.3040365504831453,
+   -0.33493649055823976,
+   -4.9416576863708095e-17,
+   0.7071067811865479,
+   -6.209220827693062e-16,
+   -0.7071067811865471,
+   9.666486490840273e-16
+  ],
+  [
+   -1.3241858469530852,
+   1.341506351023565,
+   -1.4754809472468609,
+   8.401791388918079e-17,
+   2.0481074622843272e-16,
+   0.7071067811865476,
+   0.7071067811865475
+  ],
+  [
+   -1.3241858469530847,
+   -0.3349364905582403,
+   -3.280959349294568e-16,
+   0.3535533905932736,
+   -0.6123724356957947,
+   -0.35355339059327356,
+   0.6123724356957947
+  ],
+  [
+   1.3237034849209308,
+   -1.4754809472468589,
+   1.341506351023564,
+   0.612372435695794,
+   -0.353553390593275,
+   0.6123724356957942,
+   -0.3535533905932741
+  ],
+  [
+   -1.3029889177121274,
+   -1.4754809472468595,
+   1.3415063510235634,
+   0.7071067811865476,
+   -4.3945773856946717e-16,
+   0.7071067811865475,
+   -4.842431567011931e-16
+  ],
+  [
+   1.340786339140125,
+   1.3415063510235665,
+   -1.4754809472468604,
+   0.7071067811865475,
+   -0.7071067811865478,
+   -7.146757616407446e-16,
+   8.241028552190619e-16
+  ],
+  [
+   -0.003637006720184917,
+   1.4131531484764646,
+   -0.005490746329120924,
+   0.19482727658938534,
+   0.8012575528865018,
+   0.44812434958669706,
+   0.3452726944700345
+  ],
+  [
+   1.3415063510312988,
+   1.3415063510235645,
+   1.4754809472468602,
+   0.3535533905932736,
+   0.3535533905932731,
+   0.6123724356957949,
+   -0.6123724356957947
+  ],
+  [
+   -1.2743095863669114,
+   -1.4754809472468589,
+   -1.341506351023564,
+   0.6123724356957944,
+   -0.3535533905932737,
+   -0.6123724356957947,
+   0.35355339059327384
+  ]
+ ],
+ "s": 4.68301,
+ "s_plus": "4.68301+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000022e-10,
+  "min_wall_gap": 1e-10
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr6l2incub_n11_submission_539_b3b1544a6be2",
+ "title": "11 prism6 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/539",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.8520465118876874,
+ "density": 0.5565427888230392,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/539",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "b602058d5286cf9aa9412438a356deb74ea34ff115394c0ab427e75aeca08560",
+  "method": "11 native records for pr6l2incub (hexagonal prisms of height 2 in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #335, #357, #413. Where an open submission has the same n (#333, #342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 11 discovered / 11 certified / 11 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 11, 58, 64 grew out of packings by FlinnMen (#342, #413); n = 19 grew out of packings by Alejandro Zarzuelo; n = 82 grew out of packings by PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at g",
+  "archive": "https://github.com/user-attachments/files/37045751/pr6l2incub-batch.zip",
+  "archive_sha256": "bf836e0f02356b3fe52ff367f3147798f71084fd4ea7955586e143b737185e8a"
+ },
+ "submitted_closed_form": "(17 + \u221a3)/4",
+ "previous_record": {
+  "s_full": 4.7846100593315,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-10-14"
+ },
+ "case_id": "pr6l2incub_n11"
+}
