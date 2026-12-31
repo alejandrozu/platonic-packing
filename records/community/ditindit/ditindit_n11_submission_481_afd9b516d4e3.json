@@ -1,0 +1,149 @@
+{
+ "problem": "min/deltoidal_icositetrahedron_in_deltoidal_icositetrahedron",
+ "piece": "deltoidal_icositetrahedron",
+ "container": "deltoidal_icositetrahedron",
+ "n": 11,
+ "s_full": 2.8281645621118,
+ "pieces": [
+  [
+   1.3990451593260536,
+   2.000531339907247,
+   0.011263322833422663,
+   0.012373058336031844,
+   -0.00010537140820979572,
+   0.9253456871931866,
+   0.3789224927570926
+  ],
+  [
+   -2.0015545468643867,
+   0.00440124031446246,
+   -1.4038456540256066,
+   7.673933879460736e-05,
+   -0.38122998535453123,
+   -0.9244639338293684,
+   -0.005488845633376848
+  ],
+  [
+   -0.005649961706954216,
+   -1.404784117475889,
+   1.9995578339370002,
+   0.9249039732196488,
+   -0.0010672571520741094,
+   -0.38008182347845526,
+   -0.00945033046887907
+  ],
+  [
+   0.004570567444798058,
+   -1.4039823802764861,
+   -2.000361596968133,
+   0.6477614099042022,
+   0.2686907232808862,
+   0.2758324299424854,
+   0.6573636144887687
+  ],
+  [
+   -0.006652399512832044,
+   1.4064707314745641,
+   -1.9996197255760177,
+   0.2687180515641417,
+   0.6487489679528918,
+   0.656387241270513,
+   0.27581003397431847
+  ],
+  [
+   1.9995129351436394,
+   -0.003950773574008284,
+   -1.4064170682446469,
+   0.3850084381304005,
+   -0.004658966205128861,
+   -0.006709166022172375,
+   -0.9228769060354561
+  ],
+  [
+   2.0009973599983657,
+   0.005224029629092496,
+   1.4034983677440036,
+   0.26816495148591424,
+   -0.6561893931334961,
+   0.27560963774837277,
+   0.6492629411215939
+  ],
+  [
+   0.004600114415298659,
+   1.3979706158642096,
+   2.0019803016985933,
+   0.0021822343540685405,
+   -0.9251129318261085,
+   0.01051788524277207,
+   0.3795400839323111
+  ],
+  [
+   -1.405992634961021,
+   1.9993436616842284,
+   -0.0034125710864242004,
+   0.26741571188178337,
+   0.6599136726725244,
+   -0.27000039363508116,
+   -0.6481531987852259
+  ],
+  [
+   1.4049947696759855,
+   -1.9998337097465193,
+   -0.006446631979533436,
+   0.6569253311945639,
+   -0.2679820573175832,
+   -0.6483237778759767,
+   0.2762444664266954
+  ],
+  [
+   -1.4060252090909087,
+   -1.9999861243490675,
+   0.004632567372767636,
+   0.007163756902689492,
+   0.0006130489307599331,
+   -0.9246478216006904,
+   0.3807554474556412
+  ]
+ ],
+ "s": 2.82816,
+ "s_plus": "2.82816+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ditindit_n11_submission_481_afd9b516d4e3",
+ "title": "11 deltoidal icositetrahedra in a deltoidal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/481",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4862713210633409,
+ "found_by": "joegun, PingYou Ltd",
+ "credit": "joegun, PingYou Ltd (search started from a packing by PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/481",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "a2480b701e2af616d81bb96a69128a33c8c6e9902409e6e52661e3bf4362bfcb",
+  "method": "72 native records for ditindit (deltoidal icositetrahedra in a deltoidal icositetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 72 discovered / 72 certified / 72 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_icositetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 13-14, 17-18, 20, 24, 27, 30-31, 36-37, 41-42, 45-48, 51, 53, 56, 60-67, 69-73, 75-78, 80-83, 85-86, 88, 97, 100 grew out of packings by FlinnMen (#341, #385); n = 19, 23, 25, 33-34, 38-39, 43-44, 79, 89-96 grew out of packings by Alejandro Zarzuelo; n = 7, 9, 11 grew out of packings by PingYou Ltd; n = 8, 49-50 grew out of packings by konoha-ily2, PingYou Ltd; n = 22 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full |",
+  "archive": "https://github.com/user-attachments/files/37044241/ditindit-batch.zip",
+  "archive_sha256": "95f57d6e95a68b85b5de20c245b6f154f08e431695388cbc67c95f0a536921d7"
+ },
+ "previous_record": {
+  "s_full": 2.8284271630852866,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "ditindit_n11"
+}

@@ -1,0 +1,131 @@
+{
+ "problem": "min/deltoidal_icositetrahedron_in_deltoidal_icositetrahedron",
+ "piece": "deltoidal_icositetrahedron",
+ "container": "deltoidal_icositetrahedron",
+ "n": 9,
+ "s_full": 2.6616936147577,
+ "pieces": [
+  [
+   -1.661693521991511,
+   3.941860496972703e-09,
+   -1.6616935268088924,
+   0.3535533897369024,
+   0.8535533896412154,
+   0.14644661035878412,
+   -0.35355339335376207
+  ],
+  [
+   1.935862490843202,
+   -0.8464029556327092,
+   0.15338814922855004,
+   0.5604797737954474,
+   0.3725440147655582,
+   -0.5604797737954473,
+   -0.4826342335503855
+  ],
+  [
+   -0.153226516683539,
+   -1.9351038307817505,
+   -0.8483961363943315,
+   0.5618151021092823,
+   0.4820548881352913,
+   -0.3692569117954937,
+   -0.5618151021092823
+  ],
+  [
+   -1.9342476884230229,
+   -0.15909881840838067,
+   0.8445907578864977,
+   0.6011906836039749,
+   0.7950604456764641,
+   -1.1276454424538482e-14,
+   -0.08030348478445878
+  ],
+  [
+   0.15338812640908311,
+   0.8464029752768285,
+   1.935862496746604,
+   0.05504510598081038,
+   0.13289064140113657,
+   0.9880688994412877,
+   -0.05504510598081035
+  ],
+  [
+   1.6539963895342986,
+   1.6587928323944938,
+   -0.0007155346010583542,
+   0.7135479724954301,
+   -0.4959417337530689,
+   -0.49485845694595904,
+   0.0024890276666789594
+  ],
+  [
+   -0.8483961448600273,
+   1.9351038326224108,
+   -0.1532265164973913,
+   0.4820548880247994,
+   -0.3692569111718788,
+   -0.5618151023616226,
+   -0.561815102361623
+  ],
+  [
+   -0.0007155383892105532,
+   -1.6587928132333347,
+   1.6539963886081013,
+   0.8552383742640757,
+   0.3516777748861285,
+   0.3481577567974359,
+   0.15387086215089538
+  ],
+  [
+   0.8445907761794123,
+   0.1590988073517427,
+   -1.934247681802049,
+   0.13708661264122904,
+   0.7382773052954844,
+   0.05678313417578361,
+   -0.6579738268300395
+  ]
+ ],
+ "s": 2.66169,
+ "s_plus": "2.66169+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ditindit_n09_submission_481_6a812869c3eb",
+ "title": "9 deltoidal icositetrahedra in a deltoidal icositetrahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/481",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.4772745987273795,
+ "found_by": "joegun, PingYou Ltd",
+ "credit": "joegun, PingYou Ltd (search started from a packing by PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/481",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "51b518726daa1c188fe175d4d0884c555e33e14dd9ff09f07a4fa7152f1dde6d",
+  "method": "72 native records for ditindit (deltoidal icositetrahedra in a deltoidal icositetrahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 72 discovered / 72 certified / 72 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_icositetrahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 13-14, 17-18, 20, 24, 27, 30-31, 36-37, 41-42, 45-48, 51, 53, 56, 60-67, 69-73, 75-78, 80-83, 85-86, 88, 97, 100 grew out of packings by FlinnMen (#341, #385); n = 19, 23, 25, 33-34, 38-39, 43-44, 79, 89-96 grew out of packings by Alejandro Zarzuelo; n = 7, 9, 11 grew out of packings by PingYou Ltd; n = 8, 49-50 grew out of packings by konoha-ily2, PingYou Ltd; n = 22 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full |",
+  "archive": "https://github.com/user-attachments/files/37044241/ditindit-batch.zip",
+  "archive_sha256": "95f57d6e95a68b85b5de20c245b6f154f08e431695388cbc67c95f0a536921d7"
+ },
+ "previous_record": {
+  "s_full": 2.673273140010929,
+  "found_by": "PingYou Ltd",
+  "date": "2026-10-15"
+ },
+ "case_id": "ditindit_n09"
+}
