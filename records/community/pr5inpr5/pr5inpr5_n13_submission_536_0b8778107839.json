@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism5_in_prism5",
+ "piece": "prism5",
+ "container": "prism5",
+ "n": 13,
+ "s_full": 2.7953762032727,
+ "pieces": [
+  [
+   1.3064564573073458,
+   0.30387982000542557,
+   -0.8976879966572585,
+   4.458336764186935e-17,
+   0.3090169943749475,
+   -0.9510565162951536,
+   9.403374783081187e-18
+  ],
+  [
+   0.45553798400172996,
+   1.4580049889012703,
+   0.41132912861965265,
+   0.5762598551993783,
+   -0.7070701931028076,
+   0.007193193001595952,
+   0.4097860164593125
+  ],
+  [
+   0.40707333670274426,
+   -1.3841185927575999,
+   -0.8972802965312331,
+   0.8209263451337998,
+   4.694760773860246e-16,
+   -6.01263689014265e-17,
+   -0.571034093435113
+  ],
+  [
+   -0.19046928596596124,
+   -1.4351347782804564,
+   0.5886710022823177,
+   0.32101976096010304,
+   0.11061587104123698,
+   -0.6984011233337102,
+   0.6300367553350507
+  ],
+  [
+   1.3007163465459455,
+   -0.6319500240678088,
+   0.30914390938176206,
+   0.3210197609600894,
+   -0.321019760960115,
+   0.6300367553350492,
+   -0.6300367553350528
+  ],
+  [
+   -0.06992560080229814,
+   -0.07173629604068735,
+   -0.897491459631942,
+   0.5877852522924731,
+   1.4075783703219586e-16,
+   2.797419079037038e-16,
+   -0.8090169943749476
+  ],
+  [
+   -1.235561545542182,
+   0.665544484432427,
+   -0.7692714468505625,
+   0.3090169943749475,
+   -3.5683626193546866e-17,
+   2.7122780640269943e-16,
+   0.9510565162951536
+  ],
+  [
+   -1.3727868656672078,
+   -0.7495802559126084,
+   0.5886710022823175,
+   0.29677475815609144,
+   -0.6173444126120026,
+   0.344798312375136,
+   -0.641813635661781
+  ],
+  [
+   -1.1512304732627454,
+   -0.9250888397331647,
+   -0.7311576194928701,
+   0.30901699437494834,
+   -4.2112103158717383e-16,
+   3.1914677865877416e-17,
+   0.9510565162951533
+  ],
+  [
+   -1.0742777796737748,
+   0.897476339943334,
+   0.5885949077573559,
+   0.6662413675988756,
+   0.43134914684363046,
+   0.5603016272663083,
+   -0.2369017519985428
+  ],
+  [
+   1.0434449730666633,
+   0.6488204382336528,
+   0.41132912861965387,
+   0.567803749672916,
+   0.22533783896187895,
+   0.670240895747186,
+   -0.42142484722353124
+  ],
+  [
+   0.16682983567408532,
+   1.3533525924555845,
+   -0.8976879966572621,
+   0.8090169943749475,
+   -2.2228120166677162e-15,
+   1.641527715017185e-16,
+   0.5877852522924731
+  ],
+  [
+   -0.17693877870570465,
+   0.03133872294428201,
+   0.5132385551267843,
+   0.5706835782450844,
+   -0.6836976517056167,
+   0.35274806658605284,
+   -0.2871351181820393
+  ]
+ ],
+ "s": 2.79537,
+ "s_plus": "2.79537+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr5inpr5_n13_submission_536_0b8778107839",
+ "title": "13 pentagonal prisms in a pentagonal prism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/536",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5951446872280045,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen, #342)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/536",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "35782d3093e2e4b0d3bd6746bd8b5e3a3b71b38d1a9cf3f3c06fe6856e9997be",
+  "method": "19 native records for pr5inpr5 (pentagonal prisms in a pentagonal prism), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #326, #350, #406. Where an open submission has the same n (#333, #342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 19 discovered / 19 certified / 19 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and prism5 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 13, 20, 23, 26, 37, 39, 50, 62, 68, 70, 72-74, 76-79 grew out of packings by FlinnMen (#333, #342, #350, #406); n = 57 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 13 | 2.8299332938 | 2.7953762033 | 1.22% |\n| 20 | 3.0786893262 | 3.0161934262 | 2.03% |\n| 23 | 3.4206351825 | 3.2641443244 | 4.58% |\n| 26 | 3.5388422212 | 3.4352001463 | 2.93% |\n| 37 | 3.9795710579 | 3.8432162146 | 3.43% |\n| 39 | 4.00000050",
+  "archive": "https://github.com/user-attachments/files/37045693/pr5inpr5-batch.zip",
+  "archive_sha256": "829de17fc89a745349594484711d765e9b7e97bd1748023861efc06681e7a232"
+ },
+ "previous_record": {
+  "s_full": 2.795460766634,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "pr5inpr5_n13"
+}
