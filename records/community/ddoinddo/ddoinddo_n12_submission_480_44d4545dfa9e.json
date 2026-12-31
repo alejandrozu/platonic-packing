@@ -1,0 +1,158 @@
+{
+ "problem": "min/disdyakis_dodecahedron_in_disdyakis_dodecahedron",
+ "piece": "disdyakis_dodecahedron",
+ "container": "disdyakis_dodecahedron",
+ "n": 12,
+ "s_full": 2.8374435616749,
+ "pieces": [
+  [
+   -2.184419133676593,
+   2.2379375466203038,
+   -2.9311375663168233,
+   0.3591132026269331,
+   -0.21157419831791266,
+   0.0716747297105393,
+   0.9061659888928083
+  ],
+  [
+   0.9082969599108298,
+   -0.8642487518120697,
+   -4.108590434848852,
+   0.0056722853445161404,
+   -0.7163157311830854,
+   -0.024283510168889428,
+   -0.6973305597580601
+  ],
+  [
+   -0.8850221518834805,
+   0.8783638812161138,
+   4.116996032944424,
+   0.7190913128638678,
+   -0.69460454593729,
+   0.004893297110417886,
+   -0.020205548009383522
+  ],
+  [
+   0.8642487480933215,
+   -4.10859043517354,
+   -0.9082969633049426,
+   0.5102582022449839,
+   -0.5105226224221043,
+   -0.5025007995582298,
+   -0.47591613282207
+  ],
+  [
+   -2.936093356325297,
+   -2.18277574344039,
+   -2.231961196584331,
+   0.7927576170122431,
+   -0.28093288386973775,
+   -0.500402800613595,
+   0.20544856428744585
+  ],
+  [
+   2.931137562922858,
+   2.1844191299578024,
+   2.2379375469450107,
+   0.07167472971052088,
+   -0.21157419831791194,
+   -0.9061659888928163,
+   -0.3591132026269171
+  ],
+  [
+   2.1827757397216687,
+   -2.23196119690909,
+   2.936093352931271,
+   0.20672607318804007,
+   0.9144025004652595,
+   0.34392362023526973,
+   0.05337547424988547
+  ],
+  [
+   -4.116996036338387,
+   0.8850221481647228,
+   0.8783638815409542,
+   0.51193442718751,
+   -0.47687210466024177,
+   0.5054470646902879,
+   -0.505014260049238
+  ],
+  [
+   -0.8783638849348822,
+   4.116996032619647,
+   0.8850221484895346,
+   0.5119344271875026,
+   0.5050142600492391,
+   0.47687210466026453,
+   0.5054470646902729
+  ],
+  [
+   4.108590431454816,
+   -0.908296963629626,
+   -0.8642487514873731,
+   0.018798198124689126,
+   0.00018697330032953763,
+   -0.7218010432272642,
+   -0.6918452477138822
+  ],
+  [
+   2.2319611931903145,
+   2.9360933526065103,
+   -2.182775743115653,
+   0.40338948473433006,
+   -0.10843524840817179,
+   0.8897709328915095,
+   0.18391956799047401
+  ],
+  [
+   -2.237937550338991,
+   -2.9311375666416546,
+   2.1844191302825573,
+   0.20324969337308907,
+   -0.30461306820913714,
+   0.49115056527202045,
+   0.7903616659814262
+  ]
+ ],
+ "s": 2.83744,
+ "s_plus": "2.83744+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ddoinddo_n12_submission_480_44d4545dfa9e",
+ "title": "12 disdyakis dodecahedra in a disdyakis dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/480",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5252905044777701,
+ "found_by": "joegun, konoha-ily2, PingYou Ltd",
+ "credit": "joegun, konoha-ily2, PingYou Ltd (search started from a packing by konoha-ily2, PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/480",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "b3c837b25a12e27b2e3e7fc57e69cbc4f4d1ac6cbfa69ff0560587868f6c4645",
+  "method": "77 native records for ddoinddo (disdyakis dodecahedra in a disdyakis dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 77 discovered / 77 certified / 77 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and disdyakis_dodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 15-16, 19, 23-44, 50-53, 76-100 grew out of packings by Alejandro Zarzuelo; n = 46, 49, 54, 57-59, 61-64, 67, 69-75 grew out of packings by FlinnMen (#385); n = 9-11 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 8, 12 grew out of packings by konoha-ily2, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 8 | 2.6015412043 | 2.5910341323 | 0.404% |\n| 9 | 2.6645346726 | 2.6563967552 | 0.305% |\n| 10 | 2.7627909327 | 2.7262870019 | 1.32% |\n| 11 | 2.8514758643 | 2.8188971468 | 1.14% |\n| 12 | 2.8662862428 | 2.8374435617 | 1.01% |\n| 15 | 2.9491528695 | 2.945092",
+  "archive": "https://github.com/user-attachments/files/37044223/ddoinddo-batch.zip",
+  "archive_sha256": "2bf3ab2b57bb070f85a76a8a8c773b112caebecb7b83690a69c8e8ef6f33fc81"
+ },
+ "previous_record": {
+  "s_full": 2.8662862427759,
+  "found_by": "konoha-ily2 (Hirotaka Nakano) (community contribution, https://github.com/alejandrozu/platonic-packing/issues/130; refinement of the packing by PingYou Ltd)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ddoinddo_n12"
+}
