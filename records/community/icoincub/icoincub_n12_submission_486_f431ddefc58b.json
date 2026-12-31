@@ -1,0 +1,158 @@
+{
+ "problem": "min/icosahedron_in_cube",
+ "piece": "icosahedron",
+ "container": "cube",
+ "n": 12,
+ "s_full": 3.8671160709616,
+ "pieces": [
+  [
+   0.014248396294867176,
+   -1.125873674233195,
+   -0.040906101728011277,
+   0.2668636280927007,
+   0.6203075364755019,
+   0.10294523081377983,
+   -0.7303455645416028
+  ],
+  [
+   -1.146279989469336,
+   1.081479468811114,
+   1.0353364631243456,
+   0.7833921462403781,
+   0.0377746952021346,
+   -0.6196588002825547,
+   -0.02987957234742474
+  ],
+  [
+   1.1721934699007321,
+   -1.104815403239967,
+   0.9990597371110115,
+   0.0262548940938675,
+   -0.8260392089873564,
+   -0.007445582941920336,
+   0.5629515690060002
+  ],
+  [
+   1.1777966214046176,
+   -0.9993855681511952,
+   -1.1245409361451302,
+   0.09071083248245795,
+   -0.4506621908653161,
+   -0.7395293028166452,
+   0.49170269967770114
+  ],
+  [
+   0.018040902873446524,
+   0.031171116245084278,
+   -1.1245409361451302,
+   0.22894096685055346,
+   0.2289409668505534,
+   -0.6690187095272704,
+   -0.6690187095272699
+  ],
+  [
+   0.01424839629483102,
+   1.12587366944879,
+   0.0409061066887248,
+   0.02694018460646126,
+   0.49042212105529187,
+   -0.8602309799618,
+   0.13697821267252588
+  ],
+  [
+   -1.1461386400414626,
+   -1.0313782750864589,
+   1.1245409411058198,
+   0.3069476690502351,
+   -0.5901207547749953,
+   0.745832415473658,
+   0.03570197861668474
+  ],
+  [
+   1.1721934699007241,
+   1.1048153984555782,
+   -0.9990597321502983,
+   0.6574531227059554,
+   0.26029865816824294,
+   -0.46727338626736553,
+   0.5307123349670984
+  ],
+  [
+   1.177796621404608,
+   0.9993855633667879,
+   1.1245409411058405,
+   0.09071083248247555,
+   0.4506621908653144,
+   -0.739529302816643,
+   -0.4917026996777029
+  ],
+  [
+   -1.1461386400414662,
+   1.0313782703020478,
+   -1.1245409361451109,
+   1.7043618930655877e-14,
+   0.9933035225817022,
+   -0.1155340297348888,
+   2.302375616206411e-15
+  ],
+  [
+   -1.1462799894693267,
+   -1.0814794735955038,
+   -1.035336458163656,
+   0.048039539204086254,
+   0.7054730346888244,
+   0.6975779118341097,
+   0.11569380675370354
+  ],
+  [
+   0.018040902873431613,
+   -0.0311711210294983,
+   1.124540941105841,
+   0.35603037267167637,
+   0.312988336855601,
+   0.4975236716025503,
+   -0.7264646384530702
+  ]
+ ],
+ "s": 3.86711,
+ "s_plus": "3.86711+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "icoincub_n12_submission_486_f431ddefc58b",
+ "title": "12 icosahedra in a cube",
+ "family": "platonic",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/486",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.9693297314670954,
+ "density": 0.45270329740441806,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/486",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Trainjumper, Berthold, Kamp, Mexi, Pokutta, P\u00f3lik",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "1c0709ea66de880b94e79d3d1e76a301192487744ba3bd88247b2fca826cf4cd",
+  "method": "44 native records for icoincub (unit icosahedra in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #270, #287, #365. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 44 discovered / 44 certified / 44 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 25, 31-32, 36, 42, 49-50, 57-58, 60-62, 68-70, 72, 78-80, 82, 93-95, 97-100 grew out of packings by FlinnMen (#341, #365); n = 16, 18, 30, 39, 64-66 grew out of packings by konoha-ily2; n = 43, 92 grew out of packings by Trainjumper; n = 7 grew out of packings by Berthold, Kamp, Mexi, Pokutta, P\u00f3lik.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 7 | 3.1915527393 | 3.1915427784 | 0.000312% |\n| 10 | 3.7021593839 | 3.7020121824 | 0.00398% |\n| 12 | 3.8677153829 | 3.86711",
+  "archive": "https://github.com/user-attachments/files/37044296/icoincub-batch.zip",
+  "archive_sha256": "c62a418a8aa8ea41a9689084254535525728a92bccaabaa44d0e6cda73b885f5"
+ },
+ "previous_record": {
+  "s_full": 3.8674320230559,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "icoincub_n12"
+}
