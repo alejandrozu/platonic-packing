@@ -1,0 +1,149 @@
+{
+ "problem": "min/disdyakis_triacontahedron_in_disdyakis_triacontahedron",
+ "piece": "disdyakis_triacontahedron",
+ "container": "disdyakis_triacontahedron",
+ "n": 11,
+ "s_full": 2.7451099924155,
+ "pieces": [
+  [
+   -3.7862311438678344,
+   0.017770082899999057,
+   6.086324610059146,
+   0.006180439042762244,
+   0.5468848575824301,
+   0.7644553683438171,
+   0.3413015448699331
+  ],
+  [
+   -6.104987307307094,
+   -3.7495298573220754,
+   -0.023930784794339806,
+   0.38597341527617907,
+   0.7887336827412256,
+   0.47845912418365166,
+   0.0007529242452479348
+  ],
+  [
+   -0.0024025311227540507,
+   -6.09710137188283,
+   -3.769692921994926,
+   0.0006636286652620918,
+   -0.765788200443984,
+   -0.33812025682897295,
+   0.5470307885116419
+  ],
+  [
+   6.099195658560919,
+   3.761822642127135,
+   0.028008901839647774,
+   0.06963851852914611,
+   0.48825198211878273,
+   0.8237121769021599,
+   0.2797476153915359
+  ],
+  [
+   3.792148013926747,
+   -0.006398928544889047,
+   -6.081317093256115,
+   0.8236766331021377,
+   -0.3404191099650202,
+   -0.04439151650635081,
+   -0.4513325015046185
+  ],
+  [
+   -0.03181036858522118,
+   -6.097196776426465,
+   3.7680925405261694,
+   0.24302872082840052,
+   0.006690516235567362,
+   0.8259864992519145,
+   -0.5085652179402168
+  ],
+  [
+   6.087809816748112,
+   -3.7783956011978628,
+   0.021098286047615634,
+   0.7867066400305761,
+   0.3367229897304521,
+   -0.07086088053242293,
+   0.5125319759087789
+  ],
+  [
+   3.7420700653956382,
+   -0.006445017131439665,
+   6.106060395739266,
+   0.0032808169117842356,
+   0.7889398710259639,
+   0.38587174634204685,
+   -0.47819045527997106
+  ],
+  [
+   -6.079705121627279,
+   3.7898958618380254,
+   -0.013668566791252864,
+   0.34499042318230894,
+   0.048849228362784554,
+   0.8248157514012815,
+   -0.44528006584754204
+  ],
+  [
+   0.029053236449892453,
+   6.0960530339477295,
+   -3.7663969743039756,
+   0.4813700858804983,
+   0.7896480782002548,
+   -0.005163817025500166,
+   -0.380410420477375
+  ],
+  [
+   -3.748199609806619,
+   0.012997541115567703,
+   -6.109191445746103,
+   0.4459807935351671,
+   0.03340197106161299,
+   -0.34281991928245104,
+   0.8261113381803422
+  ]
+ ],
+ "s": 2.7451,
+ "s_plus": "2.74510+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dtcindtc_n11_submission_490_3bc02ed6796a",
+ "title": "11 disdyakis triacontahedra in a disdyakis triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/490",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.5317572663782326,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/490",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "5b8aeffa535d38ed6830f9b4199f5820e18e0e53ccaa6fcd5bad9afe82e85f33",
+  "method": "80 native records for dtcindtc (disdyakis triacontahedra in a disdyakis triacontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 80 discovered / 80 certified / 80 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and disdyakis_triacontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 7, 14-15, 19-26, 28-32, 35, 44, 56, 58, 84-85, 87, 90-91, 98, 100 grew out of packings by Alejandro Zarzuelo; n = 59-69, 71, 73-78, 80-83, 92, 96 grew out of packings by FlinnMen (#341, #385); n = 41, 45, 47, 51-52, 72, 86, 88-89, 99 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 42, 46, 49 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.3902500193 | 2.3896905730 | 0.0234% |",
+  "archive": "https://github.com/user-attachments/files/37044352/dtcindtc-batch.zip",
+  "archive_sha256": "2ebd734c99b7baf8875f06e7749f185f73a182ae026216b380e5230b9b59d5eb"
+ },
+ "previous_record": {
+  "s_full": 2.7683487435919,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "dtcindtc_n11"
+}

@@ -1,0 +1,113 @@
+{
+ "problem": "min/disdyakis_triacontahedron_in_disdyakis_triacontahedron",
+ "piece": "disdyakis_triacontahedron",
+ "container": "disdyakis_triacontahedron",
+ "n": 7,
+ "s_full": 2.5322146821435,
+ "pieces": [
+  [
+   -3.3134272725700726,
+   0.1944223721235161,
+   5.281737448780259,
+   0.4246758517867293,
+   -0.28520217801107883,
+   0.6817415071030041,
+   -0.5230092313333272
+  ],
+  [
+   -2.7184392449262607,
+   -5.10494548136522,
+   -0.008067784175959658,
+   0.8294078587954969,
+   0.18219525502036607,
+   -0.5240316015167208,
+   0.06540927631577866
+  ],
+  [
+   5.245773022709466,
+   3.41528742787749,
+   0.020620894781683653,
+   0.14527307645858106,
+   -3.118654948739663e-16,
+   -0.9567343703367748,
+   -0.25210132461483536
+  ],
+  [
+   3.411448547391588,
+   -2.8881618798059905,
+   3.728819455435656,
+   0.4726829829336395,
+   -0.5768928714633648,
+   0.6430832962390503,
+   -0.17380818909944534
+  ],
+  [
+   3.423482401542203,
+   -2.8256825015699967,
+   -3.7482785763760385,
+   0.5830826941733563,
+   0.6186673209594062,
+   0.49765889461723134,
+   0.17204924394139778
+  ],
+  [
+   -3.2713266715706943,
+   0.36955485043470887,
+   -5.184876813319307,
+   0.1561474842451473,
+   0.7083472217632965,
+   -0.3912930581447138,
+   0.5663496439761294
+  ],
+  [
+   -2.005086028476753,
+   5.527038950083391,
+   0.1151967220990795,
+   0.9298414573032965,
+   0.012220649756770672,
+   0.10118394010238728,
+   0.35356375700142234
+  ]
+ ],
+ "s": 2.53221,
+ "s_plus": "2.53221+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dtcindtc_n07_submission_490_dc3a11a74201",
+ "title": "7 disdyakis triacontahedra in a disdyakis triacontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/490",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.912931182772389,
+ "density": 0.4311183141602466,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/490",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "1f983794f5061a6d571f82420ef08411443272cc4cf3036d6516deb5ea258301",
+  "method": "80 native records for dtcindtc (disdyakis triacontahedra in a disdyakis triacontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 80 discovered / 80 certified / 80 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and disdyakis_triacontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 7, 14-15, 19-26, 28-32, 35, 44, 56, 58, 84-85, 87, 90-91, 98, 100 grew out of packings by Alejandro Zarzuelo; n = 59-69, 71, 73-78, 80-83, 92, 96 grew out of packings by FlinnMen (#341, #385); n = 41, 45, 47, 51-52, 72, 86, 88-89, 99 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 42, 46, 49 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.3902500193 | 2.3896905730 | 0.0234% |",
+  "archive": "https://github.com/user-attachments/files/37044352/dtcindtc-batch.zip",
+  "archive_sha256": "2ebd734c99b7baf8875f06e7749f185f73a182ae026216b380e5230b9b59d5eb"
+ },
+ "previous_record": {
+  "s_full": 2.5336871737633,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "dtcindtc_n07"
+}
