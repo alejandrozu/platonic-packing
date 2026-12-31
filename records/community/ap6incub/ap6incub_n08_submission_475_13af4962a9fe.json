@@ -1,0 +1,122 @@
+{
+ "problem": "min/antiprism6_in_cube",
+ "piece": "antiprism6",
+ "container": "cube",
+ "n": 8,
+ "s_full": 3.3388037140613,
+ "pieces": [
+  [
+   -0.6171579279408153,
+   1.2416019184469451,
+   0.7034758790576592,
+   0.701057384649976,
+   0.7010573846499789,
+   0.09229595564125813,
+   -0.09229595564126293
+  ],
+  [
+   0.7034758790576662,
+   -1.2416019184469351,
+   0.6171579279407994,
+   0.09229595564125156,
+   0.09229595564124476,
+   -0.7010573846499749,
+   0.7010573846499834
+  ],
+  [
+   0.1097066593308196,
+   -0.32612241174742956,
+   -0.7331160190480404,
+   0.5277676072268946,
+   -0.6842612216851605,
+   -0.334845216739204,
+   -0.37566822341902395
+  ],
+  [
+   0.6422619545045524,
+   0.8190610239310238,
+   -0.7093203490171044,
+   0.8525207234432003,
+   0.4607310793084647,
+   0.13557898560428366,
+   -0.2062853056367642
+  ],
+  [
+   -0.7034758790576608,
+   -1.2416019184469393,
+   -0.6148490011652982,
+   0.09229595564125744,
+   -0.09229595564125741,
+   -0.7010573846499779,
+   -0.7010573846499779
+  ],
+  [
+   -1.2416019184469387,
+   0.15212388028512133,
+   -0.7034758790576571,
+   0.5609855267969395,
+   -0.4304593345768731,
+   0.5609855267969315,
+   -0.4304593345768743
+  ],
+  [
+   1.2416019184469493,
+   0.1521238802851241,
+   0.7034758790576601,
+   0.09229595564125731,
+   -0.7010573846499779,
+   -0.0922959556412574,
+   0.7010573846499779
+  ],
+  [
+   -0.7034758790576404,
+   -0.1521238802851194,
+   1.2416019184469413,
+   0.6087614290087238,
+   -1.5634849860181814e-16,
+   -4.281192747858679e-15,
+   -0.7933533402912328
+  ]
+ ],
+ "s": 3.3388,
+ "s_plus": "3.33880+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ap6incub_n08_submission_475_13af4962a9fe",
+ "title": "8 hexagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/475",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.654298674610433,
+ "density": 0.5024313231021377,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/475",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, konoha-ily2, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "130e1a8f51d05156647627b2a83ef594b443c72bfeddc980f940f97218916e88",
+  "method": "66 native records for ap6incub (hexagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #339, #368. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 66 discovered / 66 certified / 66 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 22-23, 29-31, 46, 73-80 grew out of packings by FlinnMen (#368); n = 7 grew out of packings by konoha-ily2 (#339); n = 17 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 7 | 3.2542835094 | 3.2433874495 | 0.335% |\n| 8 | 3.3983632630 | 3.3388037141 | 1.75% |\n| 12 | 3.6430514698 | 3.6317792116 | 0.309% |\n| 15 | 3.7703008458 | 3.7383730724 | 0.847% |\n| 16 | 3.7797232913 | 3.7708054641 | 0.236% |\n| 17 | 4.1610383464 | 4.1316540895 | 0.706% |\n| 18 | 4.1889519425 | 4.1754928831 | 0.321% |\n| 22 | 4.4952853277 | 4.3677114721 | 2.84% |\n| 23 | 4.4977476916 | 4.4406221400 | 1.",
+  "archive": "https://github.com/user-attachments/files/37044155/ap6incub-batch.zip",
+  "archive_sha256": "2eb6136625ad4a13eab3c97d1a3ddd9029bd0ff504cd67e3a89eb92fb08888d5"
+ },
+ "previous_record": {
+  "s_full": 3.3833229438932,
+  "found_by": "joegun",
+  "date": "2026-12-29"
+ },
+ "case_id": "ap6incub_n08"
+}
