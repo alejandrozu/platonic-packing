@@ -1,0 +1,167 @@
+{
+ "problem": "min/antiprism12_in_antiprism12",
+ "piece": "antiprism12",
+ "container": "antiprism12",
+ "n": 13,
+ "s_full": 2.9650688649605,
+ "pieces": [
+  [
+   1.7572320178920777,
+   -3.3222122101867617,
+   0.31735012181139116,
+   0.8624744165320964,
+   -2.9043652209216463e-15,
+   -0.14355726564121482,
+   0.4853134989975424
+  ],
+  [
+   3.7736589067653212,
+   -0.10320553898828372,
+   0.6085843027972473,
+   0.06300182349097545,
+   -0.9891762374702681,
+   -0.1324314224970384,
+   -0.004802061680878737
+  ],
+  [
+   -0.0191096464998011,
+   0.040540034675914056,
+   0.24124208858288948,
+   0.9239328643125875,
+   -0.0011574092125210093,
+   0.0015723841893471638,
+   -0.38254967031094644
+  ],
+  [
+   0.005542147242774572,
+   -0.002167549920100281,
+   -0.6223381570143565,
+   0.001709791861210924,
+   -0.2588973406432801,
+   -0.9659028703858962,
+   0.0009426557778285028
+  ],
+  [
+   3.6511206547688686,
+   1.015594523849694,
+   -0.801002336203611,
+   0.010613893339625632,
+   -0.9912416946095801,
+   0.13146962801375284,
+   0.0065562981650060465
+  ],
+  [
+   -0.910116496525922,
+   3.676401976604359,
+   -0.723369615405014,
+   1.455132233254233e-14,
+   -6.343290370502584e-14,
+   -1.0953745876558835e-14,
+   -1.0
+  ],
+  [
+   2.652200778142633,
+   -2.7043267877880184,
+   -0.8320653363401055,
+   0.0016804311177279134,
+   0.9913915546911579,
+   0.1308568028101968,
+   -0.00405691959505145
+  ],
+  [
+   -2.63990820276509,
+   -2.7135773034114994,
+   -0.7468616538530162,
+   0.014774546176174864,
+   -0.1283694565865616,
+   0.9913721453801928,
+   -0.02200601656895052
+  ],
+  [
+   -3.783401067948928,
+   -0.048772826482124325,
+   0.7366010619880347,
+   0.0074841781323374285,
+   -0.1258292412617006,
+   0.9916170799444222,
+   0.028399927529588843
+  ],
+  [
+   -3.6668679905611175,
+   0.9825343164251195,
+   -0.8484380983154236,
+   3.4666542032818796e-15,
+   0.9238795325112926,
+   -0.3826834323650758,
+   -8.323550480178152e-15
+  ],
+  [
+   1.9383726370719194,
+   3.2519371141785527,
+   0.7485535313515739,
+   0.014810037716799876,
+   -0.9908338084991316,
+   -0.13255259499259128,
+   0.021420464016060264
+  ],
+  [
+   -1.8981105440256998,
+   3.287623899151867,
+   0.8484380982266573,
+   1.62181532530637e-16,
+   -0.923879532511287,
+   -0.3826834323650894,
+   -1.8797360386014403e-16
+  ],
+  [
+   -1.7420041387456,
+   -3.32384659465484,
+   0.8484380982266576,
+   5.980944904670895e-19,
+   -0.6131386127005649,
+   -0.7899753424098925,
+   1.5461714588709293e-17
+  ]
+ ],
+ "s": 2.96506,
+ "s_plus": "2.96506+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ap12inap12_n13_submission_532_6543c9a81c40",
+ "title": "13 dodecagonal antiprisms in a dodecagonal antiprism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/532",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.4986995758472099,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/532",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, Trainjumper, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "8ac19cdc46d2b54e153ae4ad7f95d8682551b1afb6ddf393ce57b37e622f11e3",
+  "method": "36 native records for ap12inap12 (dodecagonal antiprisms in a dodecagonal antiprism), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #353, #416. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 36 discovered / 36 certified / 36 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and antiprism12 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 59, 61-64, 68-69, 71 grew out of packings by FlinnMen (#353); n = 21, 45-47, 65-66, 74 grew out of packings by Alejandro Zarzuelo (#416); n = 22, 26-27, 51, 55, 97, 100 grew out of packings by konoha-ily2 (#416); n = 23, 25, 28 grew out of packings by Trainjumper; n = 29-30 grew out of packings by konoha-ily2, Trainjumper; n = 53-54 grew out of packings by Alejandro Zarzuelo, PingYou Ltd; n = 56 grew out of packings by konoha-ily2, PingYou Ltd.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rat",
+  "archive": "https://github.com/user-attachments/files/37045656/ap12inap12-batch.zip",
+  "archive_sha256": "7e4d5de4d9afbc4562ddac213c682bf90c57a471414d5de712db31417f048972"
+ },
+ "previous_record": {
+  "s_full": 2.966654380188,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/205)",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap12inap12_n13"
+}
