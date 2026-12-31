@@ -1,0 +1,158 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 12,
+ "s_full": 3.1236427849189,
+ "pieces": [
+  [
+   0.7657217408501394,
+   0.7657217408501488,
+   0.9690452530541319,
+   0.8507634665121385,
+   -0.0644795044032504,
+   -0.01548015940323365,
+   0.521348522799299
+  ],
+  [
+   -0.7657217408501404,
+   0.7657217408501484,
+   0.080121758238629,
+   0.7587322792147189,
+   -0.005202756175745063,
+   -0.06610728516142544,
+   -0.6480185851149639
+  ],
+  [
+   0.7657217408501408,
+   -0.7657217408501369,
+   -0.08012179574330235,
+   0.38184112959576444,
+   -0.06126402425146329,
+   0.02537638973051224,
+   0.9218460337419649
+  ],
+  [
+   0.7657217408501369,
+   0.7657217408501432,
+   -0.9690452905588448,
+   0.02537638973051627,
+   0.9218460337419603,
+   -0.38184112959577626,
+   0.061264024251457896
+  ],
+  [
+   -0.76572174085014,
+   -0.7657217408501316,
+   0.9690452530541028,
+   0.7587322792147182,
+   -0.005202756175746079,
+   -0.06610728516142518,
+   -0.6480185851149648
+  ],
+  [
+   -0.7657217408501397,
+   -0.7657217408501313,
+   -1.8752370107085644e-08,
+   0.015480159403237867,
+   -0.5213485227992989,
+   0.8507634665121392,
+   -0.06447950440324218
+  ],
+  [
+   -0.76572174085014,
+   -0.7657217408501314,
+   -0.969045290558808,
+   0.02537638973050521,
+   0.921846033741964,
+   -0.38184112959576766,
+   0.06126402425145897
+  ],
+  [
+   0.7657217408501414,
+   0.7657217408501467,
+   -1.8752306739740266e-08,
+   0.025376389730513697,
+   0.9218460337419659,
+   -0.3818411295957628,
+   0.061264024251457126
+  ],
+  [
+   -0.765721740850144,
+   0.7657217408501347,
+   -0.888923513567834,
+   0.3818411295957522,
+   -0.06126402425146209,
+   0.025376389730496097,
+   0.9218460337419705
+  ],
+  [
+   -0.7657217408501404,
+   0.7657217408501485,
+   1.0491670300450973,
+   0.01548015940323385,
+   -0.5213485227992999,
+   0.850763466512138,
+   -0.06447950440325
+  ],
+  [
+   0.76572174085014,
+   -0.7657217408501313,
+   -1.0491670675497726,
+   0.7587322792147181,
+   -0.0052027561757458825,
+   -0.06610728516142521,
+   -0.6480185851149649
+  ],
+  [
+   0.76572174085014,
+   -0.7657217408501314,
+   0.8889234760631696,
+   0.015480159403233811,
+   -0.521348522799299,
+   0.8507634665121385,
+   -0.0644795044032506
+  ]
+ ],
+ "s": 3.12364,
+ "s_plus": "3.12364+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "ap5incub_n12_submission_470_ece1fdf22232",
+ "title": "12 pentagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/470",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.665790235541226,
+ "density": 0.6215754173345863,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/470",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd, Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "343d8115f0ed7e039a2782b14e7561bbf1794be0b8b851da8552a4f0352cba99",
+  "method": "60 native records for ap5incub (pentagonal antiprisms in a cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #340, #374. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 60 discovered / 60 certified / 60 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 18, 24, 30, 41, 47, 56, 58-59, 62-63, 67, 73, 87, 95 grew out of packings by FlinnMen (#340, #341, #374); n = 12, 68-70, 85, 96-100 grew out of packings by Alejandro Zarzuelo; n = 16 grew out of packings by konoha-ily2, PingYou Ltd; n = 54 grew out of packings by PingYou Ltd; n = 72 grew out of packings by Trainjumper.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 3.0653419983 | 2.9912827306 | 2.42% |\n| 12 | 3.1295569203 | 3.1236427849 | 0.189% |\n| 14 | 3.2935008",
+  "archive": "https://github.com/user-attachments/files/37044101/ap5incub-batch.zip",
+  "archive_sha256": "0c51d7a994ca4569df5aa81712af71ce8e58a934e5b10e08fcf05693b76ad149"
+ },
+ "previous_record": {
+  "s_full": 3.129556920306,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "ap5incub_n12"
+}
