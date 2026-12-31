@@ -1,0 +1,167 @@
+{
+ "problem": "min/prism3_in_prism3",
+ "piece": "prism3",
+ "container": "prism3",
+ "n": 13,
+ "s_full": 2.8249547135304,
+ "pieces": [
+  [
+   0.2049861742854098,
+   -0.19698727550858317,
+   -1.0894249420731743,
+   0.5172469589327546,
+   0.6761659175563433,
+   -0.2068807674366776,
+   -0.4821364780586688
+  ],
+  [
+   -0.23649046261048415,
+   0.4096134967468262,
+   0.914400855067418,
+   0.6135403816027697,
+   0.611197768571609,
+   -0.3555802127412126,
+   -0.35152268794876895
+  ],
+  [
+   -0.5268189475578021,
+   0.9124771835600762,
+   0.14204455862164123,
+   0.5000000000000001,
+   2.5815820919288055e-17,
+   -4.490631981145179e-17,
+   0.8660254037844387
+  ],
+  [
+   -0.09058080348465404,
+   0.15670295303796578,
+   0.4163244695030989,
+   0.3555802127412126,
+   0.7071029006899824,
+   -0.0023426130311607596,
+   -0.6111977685716083
+  ],
+  [
+   -0.5268189475578021,
+   -0.9124771233807105,
+   0.10211096946401518,
+   1.605160307204442e-16,
+   -1.0,
+   -6.930353294642264e-19,
+   2.6840188805251447e-17
+  ],
+  [
+   -0.12296840964131665,
+   0.21298753322470362,
+   -0.8365503228877536,
+   0.482136478058669,
+   -0.6890172454953463,
+   0.15891895862358824,
+   -0.5172469589327547
+  ],
+  [
+   0.18761228921400283,
+   -0.3249540170429594,
+   -0.26252515595236475,
+   0.35355339059327373,
+   0.7071067811865477,
+   -2.9439233600320764e-16,
+   -0.6123724356957944
+  ],
+  [
+   -0.5268189475578021,
+   0.912477183560076,
+   -0.8881039307933492,
+   1.745190172992273e-16,
+   1.0,
+   -3.496890545361882e-17,
+   -1.2100881207567e-18
+  ],
+  [
+   1.0536378429987439,
+   3.008968306308e-08,
+   -0.3673915328356864,
+   0.5000000000000002,
+   -5.521021019433743e-17,
+   -3.194983678759755e-17,
+   0.8660254037844386
+  ],
+  [
+   0.12096419228495169,
+   -0.324379482243495,
+   1.0829760016165415,
+   0.2114534518320713,
+   0.47862383520393653,
+   0.5204990147682077,
+   0.6747499075274497
+  ],
+  [
+   -0.23814376296288792,
+   0.4124770969573617,
+   -0.08367561709961764,
+   0.6123724356957942,
+   -4.5324665183683964e-17,
+   0.7071067811865478,
+   0.35355339059327406
+  ],
+  [
+   -0.5268189475578021,
+   -0.9124771233807107,
+   -0.9054573605513077,
+   0.5000000000000001,
+   5.16786834314118e-18,
+   -1.3253065548619898e-17,
+   0.8660254037844386
+  ],
+  [
+   0.9441920337862364,
+   -0.03900373487126416,
+   0.7315553696242385,
+   0.10439275588199552,
+   0.5070858415541835,
+   -0.8554957194801746,
+   -0.009652759488674957
+  ]
+ ],
+ "s": 2.82495,
+ "s_plus": "2.82495+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pr3inpr3_n13_submission_508_9d4d80a5593c",
+ "title": "13 triangular prisms in a triangular prism",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/508",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5766454665039954,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/508",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "121f9e888394ee506ce00a946fc7e70c26585318aef594291dd1c9cc2bb06863",
+  "method": "13 native records for pr3inpr3 (triangular prisms in a triangular prism), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#333, #342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 13 discovered / 13 certified / 13 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and prism3 walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 29, 31, 34, 36, 38, 40, 65, 73, 77-78, 82 grew out of packings by FlinnMen (#333, #385); n = 13 grew out of packings by Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 2 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-claimed at gap 1e-10, so its s_full ",
+  "archive": "https://github.com/user-attachments/files/37044629/pr3inpr3-batch.zip",
+  "archive_sha256": "8bdba46ecbd57b3d280b0a021fed6cfb3537fd9f5eaf1a32d1a04a437c5d6eaf"
+ },
+ "previous_record": {
+  "s_full": 2.8680003829298,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr3inpr3_n13"
+}
