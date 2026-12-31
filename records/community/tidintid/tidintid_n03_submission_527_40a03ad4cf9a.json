@@ -1,0 +1,77 @@
+{
+ "problem": "min/truncated_icosidodecahedron_in_truncated_icosidodecahedron",
+ "piece": "truncated_icosidodecahedron",
+ "container": "truncated_icosidodecahedron",
+ "n": 3,
+ "s_full": 2.075813837041,
+ "pieces": [
+  [
+   2.017230182780958,
+   -3.360058670438266,
+   0.9438358671076089,
+   0.36576432395604364,
+   -0.3045150628254749,
+   0.8781357683150429,
+   -0.048627237625889635
+  ],
+  [
+   0.9438358671076108,
+   2.0172301827809576,
+   -3.360058670438264,
+   0.6216449274135784,
+   -0.0006873960959407045,
+   0.22594466182236378,
+   -0.7500040809899317
+  ],
+  [
+   -3.360058670438261,
+   0.9438358671076098,
+   2.017230182780967,
+   0.4334442685011224,
+   -0.7199507953581151,
+   0.5420303554597599,
+   -0.00011012225459786455
+  ]
+ ],
+ "s": 2.07581,
+ "s_plus": "2.07581+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000003e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "tidintid_n03_submission_527_40a03ad4cf9a",
+ "title": "3 truncated icosidodecahedra in a truncated icosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/527",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.4422495703074083,
+ "density": 0.3353945853561991,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/527",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, konoha-ily2, FlinnMen",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "cf205ad340de1701e17a2fa9f1748ff25b6c4101f88e359f5e69de2f6e553e0c",
+  "method": "77 native records for tidintid (truncated icosidodecahedra in a truncated icosidodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 77 discovered / 77 certified / 77 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_icosidodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 15-17, 19, 21-35, 38, 40, 44, 46, 48, 50-51, 54, 57, 66, 68, 79-80, 82, 85, 88-91, 96-97 grew out of packings by Alejandro Zarzuelo; n = 41-43, 45, 47, 49, 52, 67, 69-73, 81, 84, 95, 98 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 59-63, 87, 92-93, 99-100 grew out of packings by FlinnMen (#342, #385); n = 12, 55-56, 83 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 3 | 2.",
+  "archive": "https://github.com/user-attachments/files/37044871/tidintid-batch.zip",
+  "archive_sha256": "cadea52d0651bbeb96ff681d8116e6e4e0843204e5d4785ef260fdfdcb5c0507"
+ },
+ "previous_record": {
+  "s_full": 2.0758536923375,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tidintid_n03"
+}
