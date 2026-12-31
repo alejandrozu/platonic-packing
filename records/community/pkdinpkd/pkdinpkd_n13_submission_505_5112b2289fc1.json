@@ -1,0 +1,167 @@
+{
+ "problem": "min/pentakis_dodecahedron_in_pentakis_dodecahedron",
+ "piece": "pentakis_dodecahedron",
+ "container": "pentakis_dodecahedron",
+ "n": 13,
+ "s_full": 2.9466606369959,
+ "pieces": [
+  [
+   4.169421243729789,
+   0.022532106472465754,
+   2.594967164044013,
+   0.48415567058156506,
+   0.5176985130293167,
+   -0.49948531337510854,
+   0.4980923187256749
+  ],
+  [
+   -2.3365496048498473,
+   -4.183738066196263,
+   0.012018263756392951,
+   0.06288022505698262,
+   -0.11077420930180631,
+   -0.35163204123757397,
+   0.9274319702411816
+  ],
+  [
+   4.094623026287109,
+   -0.10914212686134674,
+   -2.472827560108847,
+   0.32314216761368353,
+   -0.17757620425401927,
+   -0.7605697555623302,
+   0.534396367985901
+  ],
+  [
+   0.0817564194054035,
+   2.671484463419826,
+   4.0019226424154395,
+   0.9458490956615315,
+   -0.22478856321516844,
+   0.15369071306788168,
+   0.1766882984258136
+  ],
+  [
+   2.61655907394964,
+   -4.005361949866721,
+   -0.05605648250163899,
+   0.17784687883337658,
+   -0.2444862482729764,
+   -0.2840407056418544,
+   -0.9098999063815252
+  ],
+  [
+   -0.000146568476462147,
+   0.0002506266512936839,
+   -0.00018682919499094628,
+   0.8581419308236233,
+   -0.3937474128691669,
+   0.13689570127293518,
+   0.29969145532385977
+  ],
+  [
+   -0.17909730755071476,
+   -2.4057225781436866,
+   4.1439100115079635,
+   0.2306434169889899,
+   -0.3166659112143526,
+   0.8920002246921723,
+   -0.2255258610969945
+  ],
+  [
+   2.3330489173526283,
+   4.185447685619369,
+   -0.008698832025394908,
+   0.3052780876722019,
+   0.5536084009886512,
+   0.20786507006924573,
+   -0.7464014604668856
+  ],
+  [
+   -2.595220290920573,
+   4.019173288214132,
+   0.08769260989332406,
+   0.3219349695805017,
+   0.07346868124770688,
+   -0.9431170671254542,
+   -0.03860603493763609
+  ],
+  [
+   -4.094276331205253,
+   0.11135803366299896,
+   2.4731830805438713,
+   0.07112526785610372,
+   -0.7636908171938507,
+   -0.21678314899561413,
+   -0.6039226757770663
+  ],
+  [
+   -4.175586359378734,
+   0.006759441225155576,
+   -2.5790818628100394,
+   0.5050441040843877,
+   0.5051958529975968,
+   -0.49380786041610636,
+   0.495844128769209
+  ],
+  [
+   0.16875816075273878,
+   2.4378342030251,
+   -4.128635308217475,
+   0.3992958476286331,
+   0.14239183011771844,
+   0.7097667286970857,
+   -0.5625998432428645
+  ],
+  [
+   -0.08175642320926263,
+   -2.6714844614820423,
+   -4.001922645802555,
+   0.5624853616686908,
+   0.6188991497958042,
+   0.07804259674167181,
+   -0.5426632596595146
+  ]
+ ],
+ "s": 2.94666,
+ "s_plus": "2.94666+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "pkdinpkd_n13_submission_505_5112b2289fc1",
+ "title": "13 pentakis dodecahedra in a pentakis dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/505",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5081044371098434,
+ "found_by": "joegun, FlinnMen",
+ "credit": "joegun, FlinnMen (search started from a packing by FlinnMen)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/505",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd, Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "44a5ca40b0bcba4d5edb2a50c76f959140431c7f24b48a30c5dbc0abd9ddd515",
+  "method": "83 native records for pkdinpkd (pentakis dodecahedra in a pentakis dodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 83 discovered / 83 certified / 83 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and pentakis_dodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 14, 18, 20-24, 26-27, 30-36, 38-45, 76-93, 96-100 grew out of packings by Alejandro Zarzuelo; n = 13, 49, 51, 53, 55-56, 58-69, 71, 73, 75, 94-95 grew out of packings by FlinnMen (#385); n = 8-12, 16-17 grew out of packings by konoha-ily2, PingYou Ltd (#385); n = 25, 37 grew out of packings by Trainjumper; n = 28-29 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 6 | 2.3876884467 | 2.3875807056 | 0.00451% |\n| 8 | 2.5850153859 | 2.5811790120 | 0.148% |\n| 9 | 2.6877250640 | 2.6875635385 | 0.00601% |\n| 10 | 2.7753194522 | 2.775",
+  "archive": "https://github.com/user-attachments/files/37044594/pkdinpkd-batch.zip",
+  "archive_sha256": "35f7e9dd3fec70b49f68813e7bc3955e1a96d8a4b0f6378f285a49247cadcfdf"
+ },
+ "previous_record": {
+  "s_full": 2.948224525057,
+  "found_by": "joegun, FlinnMen",
+  "date": "2026-12-30"
+ },
+ "case_id": "pkdinpkd_n13"
+}
