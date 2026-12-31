@@ -1,0 +1,158 @@
+{
+ "problem": "min/deltoidal_hexecontahedron_in_deltoidal_hexecontahedron",
+ "piece": "deltoidal_hexecontahedron",
+ "container": "deltoidal_hexecontahedron",
+ "n": 12,
+ "s_full": 2.8220659946465,
+ "pieces": [
+  [
+   0.008459253601913049,
+   3.4436681941860567,
+   -2.2082148797777768,
+   0.4050385991022397,
+   0.00911501526916368,
+   0.0817884157238808,
+   -0.9105884387511823
+  ],
+  [
+   -2.1993867165920937,
+   -0.06494964809583878,
+   -3.4536391988303348,
+   0.06549236597259075,
+   0.5344827164446132,
+   -0.3570696713841035,
+   0.7632432283348132
+  ],
+  [
+   2.121269759998108,
+   -0.045981533900963475,
+   -3.534068259076103,
+   0.7646545425682856,
+   0.10349617115611327,
+   0.5055921655683691,
+   -0.38596442219665467
+  ],
+  [
+   -2.1032677687397836,
+   0.06142415093308467,
+   3.5071301554602456,
+   0.6084487378420442,
+   0.6182801954719043,
+   -0.3641953313741832,
+   0.3389417264234313
+  ],
+  [
+   -0.05786434337749271,
+   -3.5344212098940444,
+   -2.0964219288568064,
+   0.8297353333871915,
+   0.24245583877311067,
+   -0.09586913326697823,
+   0.49352158216263636
+  ],
+  [
+   -0.0018686314084384974,
+   -3.4378791205070214,
+   2.2177528961603943,
+   0.610227644264582,
+   0.25969152895784064,
+   -0.4932118270787799,
+   0.5629605897329313
+  ],
+  [
+   -3.5063674336626365,
+   2.1801814928586745,
+   -0.012257955688205986,
+   0.834803030385562,
+   -0.05718179815666634,
+   -0.42361953332193436,
+   0.34695912353872377
+  ],
+  [
+   3.5101244839048134,
+   2.145280020369182,
+   -0.05306683001496469,
+   0.12225739337976213,
+   0.7657409550811898,
+   0.3859740352806147,
+   0.4997178839750809
+  ],
+  [
+   3.472967292948685,
+   -2.152115725886437,
+   0.01171675007162548,
+   0.37393527935814,
+   -0.1990091782293495,
+   -0.268420871117526,
+   0.8651693416784586
+  ],
+  [
+   0.02337154174237036,
+   3.531381456905514,
+   2.096166243621917,
+   0.9900633161711186,
+   0.009097491412443624,
+   0.13664923612441773,
+   0.03191945940741027
+  ],
+  [
+   2.186104285737379,
+   0.06740662101920399,
+   3.496725005363249,
+   0.18661683038791246,
+   0.5374607360580045,
+   0.013095934535609064,
+   0.8222764816718257
+  ],
+  [
+   -3.5028082931062015,
+   -2.149051391119528,
+   0.09624861856071547,
+   0.5129215596105786,
+   0.009471643330482553,
+   -0.4236805493823878,
+   -0.7465363713405462
+  ]
+ ],
+ "s": 2.82206,
+ "s_plus": "2.82206+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dhcindhc_n12_submission_483_2e910c264723",
+ "title": "12 deltoidal hexecontahedra in a deltoidal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5339243765504336,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "7884f10ba047f5f5c3f905a985263a1c662f44b867896cb5a2f4ddfd0c108f84",
+  "method": "92 native records for dhcindhc (deltoidal hexecontahedra in a deltoidal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #371. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 92 discovered / 92 certified / 92 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 14-15, 19-22, 24-30, 32-35, 41-46, 49-51, 55, 58, 73-77, 79-82, 84, 94-96 grew out of packings by Alejandro Zarzuelo; n = 59-62, 64-72, 85, 87-91, 93, 97-99 grew out of packings by FlinnMen (#341, #371); n = 4, 7, 16, 38, 40 grew out of packings by konoha-ily2, PingYou Ltd (#371); n = 78, 83, 86 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 23 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | new s_full | gain |\n|---:|---:|---:|\n| 4 | 2.197267 | 0",
+  "archive": "https://github.com/user-attachments/files/37044270/dhcindhc-batch.zip",
+  "archive_sha256": "93ce3be6dec9073cfc53449fc736f24c5c213a29ff27d9d9f08cbc0daf389d7b"
+ },
+ "previous_record": {
+  "s_full": 2.8263433018383,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "dhcindhc_n12"
+}

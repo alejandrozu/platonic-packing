@@ -1,0 +1,149 @@
+{
+ "problem": "min/deltoidal_hexecontahedron_in_deltoidal_hexecontahedron",
+ "piece": "deltoidal_hexecontahedron",
+ "container": "deltoidal_hexecontahedron",
+ "n": 11,
+ "s_full": 2.8153881486361,
+ "pieces": [
+  [
+   -0.01104050692701919,
+   3.5265027786859355,
+   2.1242945640143316,
+   0.4030583023486897,
+   -0.01668343152880395,
+   -0.7814708502804186,
+   -0.47599262408383547
+  ],
+  [
+   -0.051646447976245985,
+   -3.436132815124638,
+   -2.2002409913475454,
+   0.27524098905665584,
+   -0.7721066162787328,
+   -0.3041307229037259,
+   0.48538466645308936
+  ],
+  [
+   3.5039235464325746,
+   2.160828528988599,
+   -0.048072690196000495,
+   0.0571317538404548,
+   -0.7706660833542686,
+   0.27968073962184664,
+   0.5697266314251795
+  ],
+  [
+   -0.04600631618565688,
+   3.4339784765862946,
+   -2.2037267844951476,
+   0.703961036821412,
+   0.6431905082894445,
+   0.08840873328118055,
+   -0.28797347892350406
+  ],
+  [
+   -3.482139131362614,
+   2.1258012083335065,
+   -0.08007991485692305,
+   0.3041307229037235,
+   -0.33703476876748517,
+   -0.21857637036832434,
+   -0.8637918952760065
+  ],
+  [
+   3.485253496752337,
+   -2.191037303838254,
+   -0.036533964921971106,
+   0.010005718327922509,
+   0.4934751042108735,
+   0.7706660833542679,
+   0.4030583023486831
+  ],
+  [
+   2.125490784510553,
+   -0.027401071728765384,
+   3.4704560756720157,
+   0.19955423085594803,
+   -0.5346494877415847,
+   0.8052478511011865,
+   0.160946986620046
+  ],
+  [
+   -2.2020778108175763,
+   0.01867004973254439,
+   3.4784300884376327,
+   0.8281030466005833,
+   -0.016683431528803756,
+   -0.5187787515932405,
+   -0.21174421885523814
+  ],
+  [
+   -3.4856249245102227,
+   -2.1201610764383036,
+   -0.07792557621395034,
+   0.27524098905665567,
+   -0.48210812073699855,
+   0.773358145376586,
+   0.3061557395219644
+  ],
+  [
+   -0.04124928188128175,
+   -3.5149640533072835,
+   2.1429646136945624,
+   0.8219191725920701,
+   -0.26887597269568914,
+   -0.09293495874311282,
+   -0.49347510421087076
+  ],
+  [
+   2.0741547603049444,
+   -0.0034857930952961603,
+   -3.5140583913909156,
+   0.40368511340011826,
+   -0.22677290502248185,
+   0.43304683089301294,
+   -0.7733581453765884
+  ]
+ ],
+ "s": 2.81538,
+ "s_plus": "2.81538+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dhcindhc_n11_submission_483_ccda7a103668",
+ "title": "11 deltoidal hexecontahedra in a deltoidal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.49292160146788316,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "a58e7038893da016dd5d04f39fee7bfe21a9a97bf7f5a59a6430323b3e82dfc6",
+  "method": "92 native records for dhcindhc (deltoidal hexecontahedra in a deltoidal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #371. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 92 discovered / 92 certified / 92 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 14-15, 19-22, 24-30, 32-35, 41-46, 49-51, 55, 58, 73-77, 79-82, 84, 94-96 grew out of packings by Alejandro Zarzuelo; n = 59-62, 64-72, 85, 87-91, 93, 97-99 grew out of packings by FlinnMen (#341, #371); n = 4, 7, 16, 38, 40 grew out of packings by konoha-ily2, PingYou Ltd (#371); n = 78, 83, 86 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 23 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | new s_full | gain |\n|---:|---:|---:|\n| 4 | 2.197267 | 0",
+  "archive": "https://github.com/user-attachments/files/37044270/dhcindhc-batch.zip",
+  "archive_sha256": "93ce3be6dec9073cfc53449fc736f24c5c213a29ff27d9d9f08cbc0daf389d7b"
+ },
+ "previous_record": {
+  "s_full": 2.8253540159692,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "dhcindhc_n11"
+}

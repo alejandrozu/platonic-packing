@@ -1,0 +1,86 @@
+{
+ "problem": "min/deltoidal_hexecontahedron_in_deltoidal_hexecontahedron",
+ "piece": "deltoidal_hexecontahedron",
+ "container": "deltoidal_hexecontahedron",
+ "n": 4,
+ "s_full": 2.1972667310641,
+ "pieces": [
+  [
+   2.209070052049142,
+   0.6719691746209132,
+   -1.2648457341947132,
+   0.37073501774908446,
+   -0.7884519449801085,
+   0.08351029838655698,
+   -0.4836580477310994
+  ],
+  [
+   -1.4717807768898807,
+   -1.5237898675604433,
+   -1.476899621816274,
+   0.3223185580813971,
+   0.46008730940731174,
+   -0.19537681760883918,
+   0.8039019305734451
+  ],
+  [
+   -1.2628325695012899,
+   2.2105852051585946,
+   0.6735520141224515,
+   0.1801664853905633,
+   0.2981050205619589,
+   0.6111571273067983,
+   0.7107463682635798
+  ],
+  [
+   0.6739587654620257,
+   -1.2629306198719876,
+   2.2103361025040877,
+   0.06861575423425795,
+   -0.19482622744202205,
+   0.10587545946335013,
+   0.9726895735305268
+  ]
+ ],
+ "s": 2.19726,
+ "s_plus": "2.19726+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "dhcindhc_n04_submission_483_b8d267f3cb84",
+ "title": "4 deltoidal hexecontahedra in a deltoidal hexecontahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 1.5874010519681994,
+ "density": 0.37706103132866337,
+ "found_by": "joegun, konoha-ily2, PingYou Ltd",
+ "credit": "joegun, konoha-ily2, PingYou Ltd (search started from a packing by konoha-ily2, PingYou Ltd, #371)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/483",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "1b2a8093a7a74584bbbe1d5cb6a6e4e63fbb18fb2e41836b58cc0e188be8d06d",
+  "method": "92 native records for dhcindhc (deltoidal hexecontahedra in a deltoidal hexecontahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #371. Where an open submission has the same n (#341), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 92 discovered / 92 certified / 92 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and deltoidal_hexecontahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 14-15, 19-22, 24-30, 32-35, 41-46, 49-51, 55, 58, 73-77, 79-82, 84, 94-96 grew out of packings by Alejandro Zarzuelo; n = 59-62, 64-72, 85, 87-91, 93, 97-99 grew out of packings by FlinnMen (#341, #371); n = 4, 7, 16, 38, 40 grew out of packings by konoha-ily2, PingYou Ltd (#371); n = 78, 83, 86 grew out of packings by konoha-ily2, Alejandro Zarzuelo; n = 23 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | new s_full | gain |\n|---:|---:|---:|\n| 4 | 2.197267 | 0",
+  "archive": "https://github.com/user-attachments/files/37044270/dhcindhc-batch.zip",
+  "archive_sha256": "93ce3be6dec9073cfc53449fc736f24c5c213a29ff27d9d9f08cbc0daf389d7b"
+ },
+ "previous_record": {
+  "s_full": 2.2008267307573,
+  "found_by": "joegun, konoha-ily2, PingYou Ltd",
+  "date": "2026-12-30"
+ },
+ "case_id": "dhcindhc_n04"
+}
