@@ -1,0 +1,167 @@
+{
+ "problem": "min/truncated_cube_in_truncated_cube",
+ "piece": "truncated_cube",
+ "container": "truncated_cube",
+ "n": 13,
+ "s_full": 2.9502821809538,
+ "pieces": [
+  [
+   -0.09605469490940963,
+   -2.3541987458564906,
+   -2.354198745856391,
+   0.49999999999998346,
+   0.5000000000000165,
+   -0.5000000000000168,
+   -0.49999999999998324
+  ],
+  [
+   -6.5504654482220315e-15,
+   -1.1789346578133404e-14,
+   5.8990718464032095e-15,
+   0.12180330289143176,
+   -0.1218033028914295,
+   -0.9774926425371275,
+   -0.12180330289142567
+  ],
+  [
+   2.032000449462793,
+   2.3541987458564444,
+   0.11885843573194717,
+   4.1205093770955235e-15,
+   -0.16175302026469104,
+   -3.1157052980108095e-15,
+   0.9868312725259828
+  ],
+  [
+   -2.354198745856473,
+   0.11885843573199634,
+   2.0320004494628074,
+   0.5742921463953332,
+   0.4125391261306489,
+   -0.5742921463953348,
+   -0.41253912613065125
+  ],
+  [
+   2.354198745856466,
+   -0.09605469490940442,
+   2.354198745856483,
+   0.4999999999999932,
+   -0.5000000000000048,
+   -0.500000000000007,
+   0.4999999999999951
+  ],
+  [
+   -2.3541987458564715,
+   2.3541987458564533,
+   0.09605469490938047,
+   1.0188187248968784e-14,
+   0.7071067811865474,
+   -0.7071067811865477,
+   -1.0250816575588168e-14
+  ],
+  [
+   -2.3541987458564364,
+   0.0960546949092331,
+   -2.3541987458564377,
+   0.49999999999998684,
+   -0.5000000000000027,
+   0.5000000000000058,
+   0.500000000000005
+  ],
+  [
+   -0.11885843573198594,
+   2.032000449462794,
+   -2.3541987458564733,
+   0.6977950846900738,
+   0.11437665750656045,
+   -0.6977950846900733,
+   0.11437665750656091
+  ],
+  [
+   0.11885843573195898,
+   -2.032000449462937,
+   2.3541987458564715,
+   0.4125391261306917,
+   0.574292146395304,
+   -0.4125391261306928,
+   0.5742921463953033
+  ],
+  [
+   -2.0320004494628185,
+   -2.354198745856483,
+   -0.11885843573195717,
+   4.654163475261944e-15,
+   0.1617530202646794,
+   -2.0015978054507922e-15,
+   -0.9868312725259847
+  ],
+  [
+   2.35419874585646,
+   -0.1188584357320121,
+   -2.0320004494627026,
+   0.11437665750660816,
+   0.6977950846900646,
+   -0.1143766575066145,
+   -0.6977950846900661
+  ],
+  [
+   0.096054694909447,
+   2.3541987458564533,
+   2.354198745856473,
+   0.7071067811865475,
+   -3.2778399040903055e-18,
+   9.622864826271137e-17,
+   -0.7071067811865477
+  ],
+  [
+   2.354198745856472,
+   -2.3541987458564915,
+   -0.09605469490935038,
+   0.7071067811865477,
+   0.7071067811865474,
+   -1.0319828413431317e-18,
+   -7.281944877506323e-17
+  ]
+ ],
+ "s": 2.95028,
+ "s_plus": "2.95028+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "tcuintcu_n13_submission_524_0250827b460b",
+ "title": "13 truncated cubes in a truncated cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/524",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.3513346877207573,
+ "density": 0.5062356009409511,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/524",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "5dfa1a449e8af8789249f23f2413e92069c1a7273118ff2de3b075cee49bd695",
+  "method": "27 native records for tcuintcu (truncated cubes in a truncated cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #372. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 27 discovered / 27 certified / 27 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 64, 67-70, 72-75 grew out of packings by FlinnMen (#342, #372); n = 30, 32-36, 58, 60 grew out of packings by Alejandro Zarzuelo (#372); n = 20 grew out of packings by PingYou Ltd; n = 63 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record c",
+  "archive": "https://github.com/user-attachments/files/37044842/tcuintcu-batch.zip",
+  "archive_sha256": "2a2f6435bb1ee2271141e573ba64922351e5fa355f14449e7a01d3482eaa4149"
+ },
+ "previous_record": {
+  "s_full": 2.9652667431161,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "tcuintcu_n13"
+}

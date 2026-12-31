@@ -1,0 +1,149 @@
+{
+ "problem": "min/truncated_cube_in_truncated_cube",
+ "piece": "truncated_cube",
+ "container": "truncated_cube",
+ "n": 11,
+ "s_full": 2.8419730074546,
+ "pieces": [
+  [
+   -2.2234580080609754,
+   -0.8092925376416373,
+   2.2234580080609985,
+   9.074808404172e-17,
+   -0.7071067811865476,
+   8.714391665041703e-17,
+   -0.7071067811865475
+  ],
+  [
+   -1.7155212106039643,
+   1.942284875322578,
+   1.6986850843972094,
+   0.6607469033088101,
+   0.267540748006717,
+   -0.2737994050266769,
+   -0.645654213748243
+  ],
+  [
+   -0.19075566382603873,
+   -0.4604353073946624,
+   -2.2234580080609967,
+   1.2150725761979292e-16,
+   -0.7071067811865475,
+   0.7071067811865476,
+   1.7368237360303362e-16
+  ],
+  [
+   1.7065051924534584,
+   1.9536889585456798,
+   1.7077083543403464,
+   0.2705607069028979,
+   -0.6531913632264531,
+   0.6532969080418954,
+   -0.27081561407989657
+  ],
+  [
+   0.19075566382613404,
+   -0.4604353073940762,
+   2.2234580080605117,
+   0.7071067811865998,
+   -5.261143836727188e-17,
+   6.242747548789152e-17,
+   0.7071067811864953
+  ],
+  [
+   1.5722312088121698e-06,
+   1.9664988165098929,
+   -1.541773215858846e-06,
+   0.6533179525949373,
+   -0.6533196561532689,
+   0.27050988705417134,
+   0.27050597166582707
+  ],
+  [
+   2.2234580080609967,
+   -0.49748538924383034,
+   -2.223458008060995,
+   4.840852281349053e-17,
+   -0.7071067811865475,
+   2.620353918286434e-16,
+   0.7071067811865477
+  ],
+  [
+   1.71592710626885,
+   1.942852363898018,
+   -1.6982847856848862,
+   0.3827879966028351,
+   0.010107851752830122,
+   0.9237714356357434,
+   0.00418517540953052
+  ],
+  [
+   -1.7032504034003744,
+   1.9536907093952733,
+   -1.7109612848977414,
+   0.2708155848888098,
+   -0.6532969783507472,
+   0.6531912929289855,
+   -0.27056073606655445
+  ],
+  [
+   -2.2234580080609754,
+   -2.2234580080609985,
+   -0.19075566382603773,
+   0.7071067811865475,
+   7.995842108702655e-17,
+   -1.2003123068172492e-16,
+   0.7071067811865476
+  ],
+  [
+   2.2234580080609785,
+   -2.2234580080609985,
+   0.19075566382604048,
+   4.694199201180589e-17,
+   -1.0,
+   1.3384104251998754e-17,
+   6.196587458393916e-17
+  ]
+ ],
+ "s": 2.84197,
+ "s_plus": "2.84197+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "tcuintcu_n11_submission_524_da61dabbf4d4",
+ "title": "11 truncated cubes in a truncated cube",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/524",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2239800905693152,
+ "density": 0.4792176872516662,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/524",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, PingYou Ltd, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "42eeece50c29590e154cfe470d4249c651ef117f89e84ec6e0cad816533d5631",
+  "method": "27 native records for tcuintcu (truncated cubes in a truncated cube), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #372. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 27 discovered / 27 certified / 27 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and truncated_cube walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 64, 67-70, 72-75 grew out of packings by FlinnMen (#342, #372); n = 30, 32-36, 58, 60 grew out of packings by Alejandro Zarzuelo (#372); n = 20 grew out of packings by PingYou Ltd; n = 63 grew out of packings by konoha-ily2.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 1 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record c",
+  "archive": "https://github.com/user-attachments/files/37044842/tcuintcu-batch.zip",
+  "archive_sha256": "2a2f6435bb1ee2271141e573ba64922351e5fa355f14449e7a01d3482eaa4149"
+ },
+ "previous_record": {
+  "s_full": 2.9098741048442,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "tcuintcu_n11"
+}
