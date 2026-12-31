@@ -1,0 +1,131 @@
+{
+ "problem": "min/icosidodecahedron_in_icosidodecahedron",
+ "piece": "icosidodecahedron",
+ "container": "icosidodecahedron",
+ "n": 9,
+ "s_full": 2.6537045302286,
+ "pieces": [
+  [
+   -1.337875009851213,
+   -2.1647272386383656,
+   0.8268522287871533,
+   0.49999999999999994,
+   0.8090169943749476,
+   -2.775557561562891e-17,
+   -0.30901699437494723
+  ],
+  [
+   -1.9779545468534796,
+   -0.3378749735240129,
+   -1.4533068815445809,
+   0.3090169943749457,
+   -1.8697739127476358e-15,
+   0.8090169943749466,
+   0.5000000000000026
+  ],
+  [
+   2.1647272386383682,
+   0.8268522287871459,
+   -0.129056755938203,
+   9.434639009277056e-16,
+   -0.4999999999999999,
+   0.809016994374947,
+   0.30901699437494873
+  ],
+  [
+   0.7334658828947109,
+   0.8132273445423176,
+   2.2224431744850484,
+   4.2884722769441163e-16,
+   0.4999999999999997,
+   0.8090169943749472,
+   -0.3090169943749487
+  ],
+  [
+   0.3599204993249327,
+   -1.7911818550685965,
+   -1.431261355743656,
+   0.4999999999999997,
+   0.8090169943749479,
+   3.465085599770842e-15,
+   -0.3090169943749467
+  ],
+  [
+   1.6044091632837088,
+   -1.689374867620063,
+   1.035670446372964,
+   0.8090169943749482,
+   -1.989851136502067e-15,
+   -0.49999999999999856,
+   0.3090169943749479
+  ],
+  [
+   0.5026021395079731,
+   0.8845681646338337,
+   -2.3378750461784152,
+   7.719250098499413e-16,
+   -0.8090169943749466,
+   -0.3090169943749485,
+   0.5000000000000009
+  ],
+  [
+   2.269290149973402e-15,
+   2.675750019702427,
+   2.242643096053858e-15,
+   8.585274664557874e-17,
+   -5.726854839737622e-16,
+   1.0,
+   7.875915842891049e-17
+  ],
+  [
+   -2.164727238638363,
+   0.826852228787148,
+   1.3378750098512153,
+   0.49999999999999933,
+   -0.5000000000000006,
+   0.49999999999999994,
+   0.5000000000000003
+  ]
+ ],
+ "s": 2.6537,
+ "s_plus": "2.65370+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "idoinido_n09_submission_497_e9a77ff4c9fe",
+ "title": "9 icosidodecahedra in an icosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/497",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.080083823051904,
+ "density": 0.4815981521677664,
+ "found_by": "joegun, konoha-ily2, Alejandro Zarzuelo",
+ "credit": "joegun, konoha-ily2, Alejandro Zarzuelo (search started from a packing by konoha-ily2, Alejandro Zarzuelo, #385)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/497",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "08cfefca8ba4dd842c57f48b08a35557bc74d1211e8afadd4437352c90d391bc",
+  "method": "60 native records for idoinido (icosidodecahedra in an icosidodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 60 discovered / 60 certified / 60 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and icosidodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 16, 18-19, 22, 35-36, 44-51, 79-81, 86-100 grew out of packings by Alejandro Zarzuelo; n = 23-24, 26, 29, 37, 40, 43, 52-53, 55, 57, 62-63, 65-68, 71-74, 76, 78, 82, 85 grew out of packings by FlinnMen (#342, #385); n = 9 grew out of packings by konoha-ily2, Alejandro Zarzuelo (#385).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 2.6658257753 | 2.6537045302 | 0.455% |\n| 12 | 2.8229045274 | 2.8211572188 | 0.0619% |\n| 16 | 3.1183082383 | 3.11050",
+  "archive": "https://github.com/user-attachments/files/37044491/idoinido-batch.zip",
+  "archive_sha256": "41eb8290e24ca0bc7c8a8b0cee2000b509429b1cc7b16a1ba0c1b783c57ebe23"
+ },
+ "previous_record": {
+  "s_full": 2.6576712549667,
+  "found_by": "joegun",
+  "date": "2026-12-30"
+ },
+ "case_id": "idoinido_n09"
+}

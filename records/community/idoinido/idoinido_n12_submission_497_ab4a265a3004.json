@@ -1,0 +1,158 @@
+{
+ "problem": "min/icosidodecahedron_in_icosidodecahedron",
+ "piece": "icosidodecahedron",
+ "container": "icosidodecahedron",
+ "n": 12,
+ "s_full": 2.8211572187712,
+ "pieces": [
+  [
+   2.094936167933613,
+   1.3781733834108099,
+   -0.009100585666467485,
+   0.30380328115939653,
+   -0.8121647739439166,
+   0.49798009283145606,
+   -0.01038139995308486
+  ],
+  [
+   0.7235635731139078,
+   1.3940608308625897,
+   2.4052278983401085,
+   0.47720803470430256,
+   0.5402783594611907,
+   0.4741317582349933,
+   -0.5055401682800046
+  ],
+  [
+   0.7598501579998638,
+   1.381069571713598,
+   -2.4189069926133175,
+   0.8001249030101026,
+   0.30601539102269326,
+   0.00022215169707426799,
+   0.515901803339478
+  ],
+  [
+   -0.5171995252559505,
+   -1.224017807719813,
+   2.4681798328181612,
+   0.4954042235365792,
+   -0.5679451863335985,
+   -0.6461625894842417,
+   0.12036124199106893
+  ],
+  [
+   -0.5008873036934475,
+   -1.2440370615448137,
+   -2.4529108464770313,
+   0.7335275030506527,
+   -0.0363276753487486,
+   0.1369019660756483,
+   -0.6647372066889689
+  ],
+  [
+   -2.0971654327476377,
+   -1.3745663428528136,
+   0.00846342697543441,
+   2.5997593059679894e-16,
+   -0.31493633397491827,
+   0.5095776926637052,
+   0.8007157302576073
+  ],
+  [
+   2.072734898771075,
+   -1.157042875876341,
+   -1.4677724430230605,
+   0.8436396033006488,
+   0.5166368681192027,
+   0.016481840647181632,
+   -0.14521334364164484
+  ],
+  [
+   0.22006937773257132,
+   -2.8622866563931826,
+   0.021844981446271235,
+   0.8111691854984906,
+   -0.3122844269150385,
+   -0.020016220354197426,
+   0.494046900735946
+  ],
+  [
+   -0.49485415366016483,
+   2.7554807965984947,
+   0.02844177256873523,
+   0.8494689702735555,
+   -0.21041905969658592,
+   -0.48110508941651126,
+   -0.05161570300132071
+  ],
+  [
+   -2.336485906182127,
+   0.971408599638112,
+   1.4540241173575692,
+   0.49783716634884456,
+   -0.00013023423521292624,
+   -0.29563312435647965,
+   0.8153276608971533
+  ],
+  [
+   -2.04983840890065,
+   1.0812226764231354,
+   -1.5136659045357017,
+   0.2573315350036337,
+   0.3814684470772163,
+   -0.6329365172782421,
+   0.6226183984374863
+  ],
+  [
+   2.056248582820704,
+   -1.1423201441314563,
+   1.489883274733432,
+   0.08548387288043138,
+   -0.9369572614997698,
+   0.2604107682387474,
+   0.21677137584450554
+  ]
+ ],
+ "s": 2.82115,
+ "s_plus": "2.82115+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "idoinido_n12_submission_497_ab4a265a3004",
+ "title": "12 icosidodecahedra in an icosidodecahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/497",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5344405199706639,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/497",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, Alejandro Zarzuelo, FlinnMen, konoha-ily2",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "90c5fee96a36070ca19999cde3d81984890b11e9cb843a20b68d46f2bccea941",
+  "method": "60 native records for idoinido (icosidodecahedra in an icosidodecahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #385. Where an open submission has the same n (#342), the value here is also more than 1e-6 below it, and that packing was one of our warm starts. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 60 discovered / 60 certified / 60 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and icosidodecahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 12, 16, 18-19, 22, 35-36, 44-51, 79-81, 86-100 grew out of packings by Alejandro Zarzuelo; n = 23-24, 26, 29, 37, 40, 43, 52-53, 55, 57, 62-63, 65-68, 71-74, 76, 78, 82, 85 grew out of packings by FlinnMen (#342, #385); n = 9 grew out of packings by konoha-ily2, Alejandro Zarzuelo (#385).\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n\n| n | current certified s_full | new s_full | gain |\n|---:|---:|---:|---:|\n| 9 | 2.6658257753 | 2.6537045302 | 0.455% |\n| 12 | 2.8229045274 | 2.8211572188 | 0.0619% |\n| 16 | 3.1183082383 | 3.11050",
+  "archive": "https://github.com/user-attachments/files/37044491/idoinido-batch.zip",
+  "archive_sha256": "41eb8290e24ca0bc7c8a8b0cee2000b509429b1cc7b16a1ba0c1b783c57ebe23"
+ },
+ "previous_record": {
+  "s_full": 2.8229045273831,
+  "found_by": "Alejandro Zarzuelo",
+  "date": "2026-12-16"
+ },
+ "case_id": "idoinido_n12"
+}
