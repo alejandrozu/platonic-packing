@@ -1,0 +1,158 @@
+{
+ "problem": "min/rhombicuboctahedron_in_rhombicuboctahedron",
+ "piece": "rhombicuboctahedron",
+ "container": "rhombicuboctahedron",
+ "n": 12,
+ "s_full": 2.8669753165373,
+ "pieces": [
+  [
+   -2.253638464899731,
+   0.7315707997809585,
+   0.3765861864299877,
+   1.0062565924299987e-16,
+   9.740714963110221e-17,
+   -0.02531207164565564,
+   0.9996795981858414
+  ],
+  [
+   0.7315710001613025,
+   -0.3765861103792206,
+   -2.253638464899735,
+   0.4871836461116694,
+   0.5124959462877141,
+   0.48718364611166937,
+   -0.5124959462877143
+  ],
+  [
+   -0.3765861864310492,
+   2.253638464899605,
+   0.7315707997793626,
+   1.1931518481721433e-15,
+   0.9996795981858871,
+   -4.593851624084614e-16,
+   0.025312071643847547
+  ],
+  [
+   -0.9334876168467389,
+   1.480726045526014,
+   -1.7064000362208707,
+   0.7071067811865478,
+   -0.7071067811865472,
+   1.1984428248415847e-13,
+   1.0846105432934876e-13
+  ],
+  [
+   -0.731570799779103,
+   0.3765861864310987,
+   2.2536384648998387,
+   0.48718376327123736,
+   0.5124958349146574,
+   0.4871837632712408,
+   -0.5124958349146602
+  ],
+  [
+   1.4807260455267264,
+   1.7064000362201077,
+   -0.9334876168471273,
+   1.172568793144313e-15,
+   0.7071067811865487,
+   -0.7071067811865464,
+   6.464129494742554e-15
+  ],
+  [
+   0.3765861103783618,
+   -2.2536384648999648,
+   -0.7315710001619906,
+   0.5124959462881569,
+   -0.487183646111204,
+   0.4871836461112026,
+   -0.512495946288158
+  ],
+  [
+   -1.4807260455261801,
+   -1.7064000362209004,
+   0.9334876168472234,
+   0.5000000000000041,
+   -0.4999999999999958,
+   -0.5000000000000014,
+   0.4999999999999989
+  ],
+  [
+   0.9334876168472077,
+   -1.480726045526377,
+   1.70640003622082,
+   5.80517151029288e-15,
+   1.0,
+   -1.1860175574464444e-16,
+   -2.9065517306434872e-15
+  ],
+  [
+   1.7064000362207956,
+   0.9334876168470039,
+   1.4807260455262654,
+   0.49999999999999917,
+   -0.5000000000000044,
+   0.5000000000000013,
+   0.49999999999999517
+  ],
+  [
+   2.2536384648998395,
+   -0.731571000163886,
+   -0.3765861103777951,
+   0.7068802187993689,
+   0.017898499103499475,
+   0.01789849910349955,
+   -0.7068802187993667
+  ],
+  [
+   -1.7064000362207044,
+   -0.9334876168473685,
+   -1.4807260455261524,
+   1.2558233393853525e-14,
+   -6.442795990676098e-15,
+   3.041135222828105e-16,
+   -1.0
+  ]
+ ],
+ "s": 2.86697,
+ "s_plus": "2.86697+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000001e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2026-12-31",
+ "record_id": "rcoinrco_n12_submission_519_5662d8629926",
+ "title": "12 rhombicuboctahedra in a rhombicuboctahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/519",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.509224610241797,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/519",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2026-12-31",
+  "witness_sha256": "517fba0087c88ee22154eddf114f5a9d48fd5b3cf723170e1f67967e6d65ae04",
+  "method": "45 native records for rcoinrco (rhombicuboctahedra in a rhombicuboctahedron), each more than 1e-6 relative below the archive's current certified s_full. These supersede our earlier values for the same n in #380. The ZIP holds records/*.json and MANIFEST.json (sha256 per record); scripts/check_submission.py run locally on it reported 45 discovered / 45 certified / 45 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and rhombicuboctahedron walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds. Runs of equal s(n) were attacked at their smallest n; a better packing of m also gives smaller n by dropping pieces.\n- Credit: shared where the search started from someone else's packing: n = 27, 31-32, 47, 52-53, 56-59, 61, 63-67, 69-70 grew out of packings by FlinnMen (#380); n = 33, 39, 44, 74-78, 83-85, 96-98 grew out of packings by Alejandro Zarzuelo; n = 14, 16, 79, 95, 100 grew out of packings by konoha-ily2, PingYou Ltd; n = 8 grew out of packings by konoha-ily2, Alejandro Zarzuelo.\n- Clearance: added with this repo's src/claim.py (make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records below, s_full rounded up at 1e-13). Checked locally with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 3 of these packings matches a simple closed form within 1e-9 (a + b\u221ar, a + b\u221a2 + c\u221a3, rationals over a denominator up to 12, or a plain fraction with denominator up to 40); each such record carries it as closed_form_conjecture and was re-cl",
+  "archive": "https://github.com/user-attachments/files/37044783/rcoinrco-batch.zip",
+  "archive_sha256": "ff7ad0d3384785f222ab85d7f969b0d16522ad704c0d44a57398e45ebf868b1f"
+ },
+ "previous_record": {
+  "s_full": 2.8670035105056,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/206)",
+  "date": "2026-12-16"
+ },
+ "case_id": "rcoinrco_n12"
+}
