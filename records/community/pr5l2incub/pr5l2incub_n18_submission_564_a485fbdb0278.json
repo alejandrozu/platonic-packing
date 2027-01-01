@@ -1,0 +1,212 @@
+{
+ "problem": "min/prism5_l2_in_cube",
+ "piece": "prism5_l2",
+ "container": "cube",
+ "n": 18,
+ "s_full": 4.5944717245464,
+ "pieces": [
+  [
+   -0.14894000020028975,
+   0.10233837518077889,
+   -0.7508958786539854,
+   0.5475387855915547,
+   2.6150119657539393e-14,
+   8.5216242017262e-15,
+   -0.8367803046636111
+  ],
+  [
+   1.2943769427936078,
+   1.5110571958878838,
+   -0.004879257539010667,
+   0.6321525867519976,
+   0.3152052412400868,
+   0.6342713900299346,
+   0.3142110226377039
+  ],
+  [
+   -1.6090448020375965,
+   0.5117813750622511,
+   -0.7329123018052686,
+   0.3090169943749474,
+   1.599063511855237e-15,
+   2.4926932073310892e-15,
+   0.9510565162951536
+  ],
+  [
+   -1.4465849421177228,
+   -1.2972357507457686,
+   -1.4873518766644402,
+   0.41562693777745185,
+   -0.4156269377774518,
+   0.5720614028176855,
+   0.5720614028176855
+  ],
+  [
+   -0.5720958459179949,
+   1.609044801880593,
+   1.0495252642495583,
+   3.4482797704931824e-16,
+   0.7071067811865475,
+   -0.7071067811865476,
+   -2.4894107232182187e-16
+  ],
+  [
+   1.322629735165477,
+   0.07020292148931984,
+   1.2892956173585401,
+   0.7071067811865475,
+   -1.4479524120600763e-15,
+   1.7303280942829712e-15,
+   -0.7071067811865476
+  ],
+  [
+   -0.07020292164632977,
+   -1.3362127181436003,
+   1.1014430413375773,
+   1.0,
+   -3.157642514096524e-16,
+   1.1463640967248704e-15,
+   -2.5909854573648845e-16
+  ],
+  [
+   1.3226297351655207,
+   0.07020292148932063,
+   -1.2375148492655268,
+   5.798969030517249e-15,
+   0.8910065241883685,
+   0.45399049973954575,
+   1.471608887759845e-14
+  ],
+  [
+   -1.6090448020376014,
+   0.5117813750622584,
+   1.275401269474169,
+   0.8090169943749429,
+   -8.786032617126977e-16,
+   1.1252018450378074e-15,
+   -0.5877852522924796
+  ],
+  [
+   1.2741335063952206,
+   1.4465849419607149,
+   -1.4806051095602428,
+   0.7007277388620913,
+   -0.1102461396329566,
+   -0.6960667310946542,
+   0.11098437073955006
+  ],
+  [
+   -0.5720958459180128,
+   1.609044801880593,
+   -0.969028878527818,
+   6.846971617793262e-16,
+   0.7071067811865475,
+   -0.7071067811865476,
+   -6.245518311973111e-16
+  ],
+  [
+   -1.5656796727876316,
+   -1.2972357507457646,
+   0.0022643697450686466,
+   0.2185326134010443,
+   0.21853261340104108,
+   -0.6724905180596309,
+   0.6724905180596304
+  ],
+  [
+   1.4581659449208775,
+   -1.4560051901083584,
+   0.7459267109624236,
+   0.7577633097511803,
+   -3.720440072625816e-17,
+   1.8306984042679194e-17,
+   -0.6525295138113961
+  ],
+  [
+   -0.07020292164632828,
+   -1.3362127181435504,
+   -1.19305292691639,
+   3.272904382621117e-15,
+   -0.3090169943749471,
+   0.9510565162951538,
+   1.140442218839551e-14
+  ],
+  [
+   -0.14894000020031709,
+   0.102338375180749,
+   1.2827856744760038,
+   2.229396004857204e-15,
+   0.9348153051130588,
+   -0.3551342638022683,
+   -1.7586537348884251e-15
+  ],
+  [
+   -1.4465849421177228,
+   -1.2972357507457684,
+   1.4882187678982552,
+   0.6724985119639558,
+   0.6724985119639557,
+   -0.21850801222441546,
+   0.2185080122244156
+  ],
+  [
+   1.458165944920867,
+   -1.4560051901083682,
+   -1.2725169152833151,
+   6.330021506275143e-17,
+   -0.9965906202064316,
+   0.08250536780452626,
+   -4.385717306822646e-17
+  ],
+  [
+   1.2784133387981162,
+   1.4465849419607144,
+   1.4778102368072188,
+   0.6982926977923487,
+   -0.11063304129425756,
+   -0.6985095320448151,
+   0.11059869812253763
+  ]
+ ],
+ "s": 4.59447,
+ "s_plus": "4.59447+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2027-01-01",
+ "record_id": "pr5l2incub_n18_submission_564_a485fbdb0278",
+ "title": "18 prism5 l2s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/564",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.956554548707297,
+ "density": 0.6386232472008289,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/564",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd, Michael Sinko (PolyPack), Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2027-01-01",
+  "witness_sha256": "8390cc67d011f5a35b552120b3050eba40e74a0d32ea02054af119dea8e75a2c",
+  "method": "345 native records in 19 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 94 of them grew out of packings by @Flinnmen (#342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #321, #326, #332, #340, #343, #346, #374, #382, #385, #395, #396, #397, #399, #468, #469, #470, #475, #478, #488, #489, #496, #509, #510, #513, #525, #544, #549, #554, #555, #556, #557, #562. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 345 discovered / 345 certified / 345 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 94, Alejandro Zarzuelo 37, konoha-ily2 12, PingYou Ltd 5, Michael Sinko (PolyPack) 1, Trainjumper 1; 200 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 3 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): pr",
+  "archive": "https://github.com/user-attachments/files/37087936/mixed-batch.zip",
+  "archive_sha256": "d3356a1e5b3eeed092596318798e555d6aee5f6e9cb0b0751e3de40bd5b96baf"
+ },
+ "previous_record": {
+  "s_full": 4.6003299512223,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/213)",
+  "date": "2026-12-16"
+ },
+ "case_id": "pr5l2incub_n18"
+}

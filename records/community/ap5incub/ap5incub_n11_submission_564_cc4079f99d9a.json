@@ -1,0 +1,149 @@
+{
+ "problem": "min/antiprism5_in_cube",
+ "piece": "antiprism5",
+ "container": "cube",
+ "n": 11,
+ "s_full": 3.1136413554557,
+ "pieces": [
+  [
+   -0.8005739824598048,
+   -0.7477468287037807,
+   -0.10151984337977905,
+   0.09040632640157116,
+   -0.3076212707046967,
+   -0.9467507432165739,
+   0.029306657528029162
+  ],
+  [
+   0.7557613913888835,
+   -0.7553636611025343,
+   -0.19447231227401252,
+   0.009199853965045158,
+   -0.5088370104467291,
+   0.8588490008036409,
+   -0.058126184334126765
+  ],
+  [
+   0.7557613913888828,
+   -0.7490066278356003,
+   -1.059778189998031,
+   0.02151747164683751,
+   0.9157962912463702,
+   -0.3979984073094475,
+   0.04951180801045625
+  ],
+  [
+   -0.29885475863922767,
+   0.7416231415264212,
+   -1.113374435761269,
+   0.006152273394573081,
+   -0.8014674645953804,
+   -0.5979426235541926,
+   0.008756235735773839
+  ],
+  [
+   -0.7569300777358335,
+   -0.7651917920756358,
+   1.0350699058144126,
+   0.0060833210720021135,
+   -0.5108084092970259,
+   0.8570681929631546,
+   -0.06687207793279576
+  ],
+  [
+   0.7569300563439288,
+   0.7651917623301661,
+   0.6778235734102372,
+   0.034384911069533265,
+   0.9170247280236402,
+   -0.3931370837136241,
+   0.057676333907902805
+  ],
+  [
+   0.7569300563439294,
+   -0.7651917920756115,
+   0.6778235734100743,
+   0.065478975069674,
+   0.6572718104845054,
+   0.7506563032041397,
+   -0.014879026384152264
+  ],
+  [
+   0.9847591389235277,
+   0.8010592020963667,
+   -0.5986677584729504,
+   0.750448913437477,
+   -0.17252083043958366,
+   0.635541192844231,
+   -0.0561282779272497
+  ],
+  [
+   -0.8010592276650433,
+   -0.7466681952603087,
+   -0.9793504321800961,
+   0.05455188317365228,
+   -0.8054747616119826,
+   -0.5850921699561962,
+   0.0768222175173147
+  ],
+  [
+   -0.32815986893181964,
+   0.7442087753782017,
+   -0.2469124749515631,
+   0.008790804636175535,
+   0.9996589889567815,
+   0.023339172332882522,
+   -0.007740192928481844
+  ],
+  [
+   -0.7569300777358341,
+   0.7651917623301548,
+   1.035069905814448,
+   0.006083321072028795,
+   -0.5108084092970422,
+   0.8570681929631456,
+   -0.06687207793278313
+  ]
+ ],
+ "s": 3.11364,
+ "s_plus": "3.11364+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2027-01-01",
+ "record_id": "ap5incub_n11_submission_564_cc4079f99d9a",
+ "title": "11 pentagonal antiprisms in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/564",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.589582705048574,
+ "density": 0.575285723944927,
+ "found_by": "joegun, Alejandro Zarzuelo",
+ "credit": "joegun, Alejandro Zarzuelo (search started from a packing by Alejandro Zarzuelo, #470)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/564",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd, Michael Sinko (PolyPack), Trainjumper",
+  "kind": "construction",
+  "replayed_on": "2027-01-01",
+  "witness_sha256": "011ea8c72a2e661bc931ef0e5e1703313fcd50c7945280deb5f3a05709d2cf0e",
+  "method": "345 native records in 19 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 94 of them grew out of packings by @Flinnmen (#342), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #321, #326, #332, #340, #343, #346, #374, #382, #385, #395, #396, #397, #399, #468, #469, #470, #475, #478, #488, #489, #496, #509, #510, #513, #525, #544, #549, #554, #555, #556, #557, #562. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 345 discovered / 345 certified / 345 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 94, Alejandro Zarzuelo 37, konoha-ily2 12, PingYou Ltd 5, Michael Sinko (PolyPack) 1, Trainjumper 1; 200 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 3 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): pr",
+  "archive": "https://github.com/user-attachments/files/37087936/mixed-batch.zip",
+  "archive_sha256": "d3356a1e5b3eeed092596318798e555d6aee5f6e9cb0b0751e3de40bd5b96baf"
+ },
+ "previous_record": {
+  "s_full": 3.1148040750851,
+  "found_by": "FlinnMen",
+  "date": "2026-12-29"
+ },
+ "case_id": "ap5incub_n11"
+}
