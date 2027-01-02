@@ -1,0 +1,158 @@
+{
+ "problem": "min/prism5_l15_in_cube",
+ "piece": "prism5_l15",
+ "container": "cube",
+ "n": 12,
+ "s_full": 3.7890253109697,
+ "pieces": [
+  [
+   1.0854955435527693,
+   -1.1445125334370185,
+   -0.2936785312894695,
+   0.6300367553350504,
+   0.6300367553350504,
+   -0.32101976096010326,
+   0.32101976096010326
+  ],
+  [
+   1.0854955435527696,
+   -1.2063215776921297,
+   1.1445125334370183,
+   0.8910065241883679,
+   4.817342543893814e-17,
+   2.5529012020165157e-18,
+   -0.45399049973954675
+  ],
+  [
+   1.0854955435527696,
+   1.1445125509941037,
+   0.2936785137323846,
+   0.32101976096010315,
+   -0.32101976096010315,
+   0.6300367553350505,
+   0.6300367553350505
+  ],
+  [
+   1.0854955435527693,
+   1.2063215952492161,
+   -1.1445125509941039,
+   0.8910065241883679,
+   6.608035302436877e-17,
+   1.6937958289529032e-16,
+   0.45399049973954675
+  ],
+  [
+   1.6114244660714807e-16,
+   -1.1445125334370185,
+   -1.2063215952492157,
+   0.6300367553350505,
+   0.6300367553350507,
+   0.32101976096010304,
+   -0.3210197609601028
+  ],
+  [
+   -1.085495543552769,
+   1.206321595249216,
+   -1.1445125509941037,
+   1.4168964130880944e-16,
+   -0.15643446504023034,
+   0.9876883405951379,
+   -3.157267792338833e-16
+  ],
+  [
+   1.6669595910024423e-15,
+   0.29367853128946914,
+   -1.144512550994104,
+   0.8910065241883678,
+   1.3472736307620045e-16,
+   -7.44647868580996e-17,
+   -0.4539904997395469
+  ],
+  [
+   4.4026257357475323e-16,
+   1.1445125509941037,
+   1.2063215776921303,
+   0.1106158710412372,
+   0.11061587104123724,
+   0.6984011233337103,
+   -0.6984011233337104
+  ],
+  [
+   -1.0854955435527696,
+   -1.1445125334370185,
+   -0.2936785312894711,
+   0.6300367553350504,
+   0.6300367553350504,
+   -0.32101976096010326,
+   0.3210197609601032
+  ],
+  [
+   -1.0854955435527693,
+   1.144512550994104,
+   0.29367851373238485,
+   0.6984011233337101,
+   0.6984011233337104,
+   -0.11061587104123728,
+   0.11061587104123731
+  ],
+  [
+   -1.085495543552769,
+   -1.2063215776921297,
+   1.144512533437017,
+   0.4539904997395474,
+   -1.6240475326107152e-17,
+   -2.0308801017262633e-17,
+   -0.8910065241883677
+  ],
+  [
+   1.8035743477842667e-15,
+   -0.2936785137323843,
+   1.144512533437018,
+   3.771761695795816e-16,
+   0.7071067811865476,
+   -0.7071067811865475,
+   -1.1630292730940504e-16
+  ]
+ ],
+ "s": 3.78902,
+ "s_plus": "3.78902+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2027-01-02",
+ "record_id": "pr5l15incub_n12_submission_574_b7a65e14a3b2",
+ "title": "12 prism5 l15s in a cube",
+ "family": "prisms",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/574",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 3.140319426393764,
+ "density": 0.5692970825259236,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/574",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, PingYou Ltd, Rodrigo Siboldi",
+  "kind": "construction",
+  "replayed_on": "2027-01-02",
+  "witness_sha256": "f96162ec10360c3d39327facaf5fd8f000c0d36af1327c15988907e8c586b5f4",
+  "method": "115 native records in 33 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 24 of them grew out of packings by @Flinnmen (#341), which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #326, #334, #359, #385, #392, #396, #403, #404, #405, #406, #411, #467, #471, #474, #480, #511, #512, #515, #523, #527, #529, #531, #532, #536, #538, #548, #554, #556, #557, #564, #567, #568, #570, #572, #573. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 115 discovered / 115 certified / 115 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 24, Alejandro Zarzuelo 10, konoha-ily2 6, PingYou Ltd 1, Rodrigo Siboldi 1; 76 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 14 of these matches a simple closed form within 1e-9, set as closed_form_conjecture in the record (conjectures from the numerics, not proofs): icoinico ",
+  "archive": "https://github.com/user-attachments/files/37102830/mixed-batch.zip",
+  "archive_sha256": "12bb3f9dad52f4efb413d1c4d22bc861873920eac7bf58ed380a38807ecbec7f"
+ },
+ "previous_record": {
+  "s_full": 3.882991808074,
+  "found_by": "joegun (community contribution, https://github.com/alejandrozu/platonic-packing/issues/212)",
+  "date": "2026-12-20"
+ },
+ "case_id": "pr5l15incub_n12"
+}
