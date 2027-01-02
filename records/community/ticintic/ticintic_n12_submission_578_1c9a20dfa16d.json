@@ -1,0 +1,158 @@
+{
+ "problem": "min/truncated_icosahedron_in_truncated_icosahedron",
+ "piece": "truncated_icosahedron",
+ "container": "truncated_icosahedron",
+ "n": 12,
+ "s_full": 2.861319230022,
+ "pieces": [
+  [
+   3.6851093157581287,
+   4.0120176231350036e-14,
+   2.277522809397444,
+   0.5079056603379812,
+   -0.04507217822202772,
+   -0.7939524834171546,
+   0.3311190013011848
+  ],
+  [
+   1.6058888266951343,
+   4.040365585099008,
+   1.2491974702846886,
+   0.6934049003786638,
+   -0.3384670723692313,
+   0.23583439724300273,
+   0.590772225252412
+  ],
+  [
+   -3.7053973891541263,
+   -1.4562191987261741,
+   2.147878749967423,
+   0.026650242446118556,
+   -0.693404900378664,
+   -2.6018859426587653e-16,
+   0.7200551428247828
+  ],
+  [
+   3.062108025421332,
+   -3.1403726252160706,
+   -1.1070146883244163,
+   0.5743014696122645,
+   0.38158807045550636,
+   0.6934049003786689,
+   -0.20918415479688027
+  ],
+  [
+   -0.3349681930281183,
+   1.0408640598403576,
+   4.389570095500737,
+   0.5476512271661522,
+   -0.2358343972429942,
+   0.35493782800939516,
+   0.72005514282478
+  ],
+  [
+   -1.6058888237784132,
+   -4.0403655850989875,
+   -1.2491974684820168,
+   0.3549378280093922,
+   0.5476512271661497,
+   0.23583439724299624,
+   -0.7200551428247827
+  ],
+  [
+   0.5650247668547991,
+   -3.397076218449441,
+   2.9333508967745665,
+   0.23583439724299818,
+   0.7200551428247832,
+   0.3549378280093954,
+   -0.5476512271661461
+  ],
+  [
+   -3.062108022504594,
+   3.140372625216064,
+   1.1070146901270652,
+   0.3815880704555179,
+   -0.5743014696122657,
+   0.20918415479687774,
+   0.6934049003786622
+  ],
+  [
+   0.33496819594485966,
+   -1.0408640598403553,
+   -4.389570093698084,
+   0.3815880704555135,
+   0.33846707236926854,
+   0.3549378280093952,
+   -0.7834856244091448
+  ],
+  [
+   -3.685109312841427,
+   -1.2303971005442539e-14,
+   -2.2775228075947767,
+   0.48022957956278534,
+   -0.5142680054265328,
+   0.5693433353976204,
+   0.42515424959169695
+  ],
+  [
+   3.705397392070867,
+   1.456219198726188,
+   -2.147878748164766,
+   0.7834856244091466,
+   -0.3384670723692747,
+   0.38158807045550447,
+   -0.35493782800939494
+  ],
+  [
+   -0.565024763938065,
+   3.3970762184494374,
+   -2.933350894971912,
+   0.35493782800939555,
+   -0.3815880704555168,
+   0.3384670723692672,
+   0.7834856244091437
+  ]
+ ],
+ "s": 2.86131,
+ "s_plus": "2.86131+",
+ "measure": "edge length of the container divided by the edge length of the pieces",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2027-01-02",
+ "record_id": "ticintic_n12_submission_578_1c9a20dfa16d",
+ "title": "12 truncated icosahedra in a truncated icosahedron",
+ "family": "archimedean",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/578",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5122503987848928,
+ "found_by": "joegun",
+ "credit": "joegun",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/578",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, Trainjumper, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2027-01-02",
+  "witness_sha256": "a5c57c1e87fe167bdff3b6c11cb3c73d882e5c807726822efebe22c5039f2150",
+  "method": "159 native records in 48 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 40 of them grew out of packings by @Flinnmen, which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #326, #334, #335, #344, #369, #375, #380, #385, #391, #400, #410, #411, #467, #468, #471, #473, #480, #481, #483, #485, #491, #494, #495, #497, #504, #505, #508, #515, #518, #521, #522, #524, #526, #528, #529, #530, #531, #532, #541, #547, #548, #554, #555, #556, #557, #564, #567, #568, #570, #571, #572, #573, #574. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 159 discovered / 159 certified / 159 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 40, Alejandro Zarzuelo 21, konoha-ily2 8, Trainjumper 3, PingYou Ltd 2; 91 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 6 of these matches a simple closed form within 1e-9, se",
+  "archive": "https://github.com/user-attachments/files/37106835/mixed-batch.zip",
+  "archive_sha256": "89c7c6c400672539d5bb6e0d696f15d306ab61d18107fb25e88dde4a5a99545c"
+ },
+ "previous_record": {
+  "s_full": 2.8639777857845,
+  "found_by": "joegun, Alejandro Zarzuelo",
+  "date": "2026-12-31"
+ },
+ "case_id": "ticintic_n12"
+}

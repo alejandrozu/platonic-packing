@@ -1,0 +1,158 @@
+{
+ "problem": "min/pentakis_dodecahedron_in_pentakis_dodecahedron",
+ "piece": "pentakis_dodecahedron",
+ "container": "pentakis_dodecahedron",
+ "n": 12,
+ "s_full": 2.8156532876058,
+ "pieces": [
+  [
+   -3.860337633438586,
+   -0.02562474626877907,
+   -2.409767643713252,
+   0.06087589697321242,
+   0.4816412672446579,
+   -0.276923056761249,
+   0.8292342464519137
+  ],
+  [
+   -0.016267587550123596,
+   2.3941031523799925,
+   -3.869804178580777,
+   0.4878471281827556,
+   0.8247654314641334,
+   0.27859950661125893,
+   -0.06441643813176275
+  ],
+  [
+   -0.02971565738840993,
+   2.3966698713920804,
+   3.8703607094050154,
+   0.5145523733897354,
+   0.44813125660227926,
+   0.5444568590535311,
+   -0.4878329227559534
+  ],
+  [
+   3.8734812699128938,
+   0.03165693318255016,
+   2.3896842787140353,
+   0.447143465723981,
+   0.34241836821535837,
+   -0.03347830420266888,
+   0.8256461622976224
+  ],
+  [
+   -2.4264415032032383,
+   3.8501815887600332,
+   -0.014138540198994716,
+   0.5170419960425207,
+   0.7834477388169618,
+   0.3394810097639319,
+   -0.060248310188891166
+  ],
+  [
+   0.01087330062585561,
+   -2.3991158671391517,
+   3.8579336182037776,
+   0.34415290180783686,
+   0.43854828315989175,
+   0.8287510969199539,
+   0.04904898438021106
+  ],
+  [
+   -3.8837921714900037,
+   -0.032810458139560156,
+   2.3731262693865376,
+   0.4866638811687802,
+   0.27129506568630796,
+   0.05795382866562932,
+   0.8283710568597845
+  ],
+  [
+   -2.3637311509971566,
+   -3.8888364285889563,
+   -0.026341802902946784,
+   0.2747102853904738,
+   -0.0642132584410675,
+   -0.4934722817602348,
+   0.8227369103640682
+  ],
+  [
+   2.424476390069532,
+   -3.851377261764811,
+   -0.01758627002786439,
+   0.0031451172712469574,
+   -0.5456005880106237,
+   -0.34558340748713584,
+   0.7634672324791628
+  ],
+  [
+   3.8663289076694007,
+   0.03986581332148427,
+   -2.3971685507482396,
+   0.48155521392125566,
+   0.061696284909379305,
+   0.8307273075478642,
+   -0.2723789361678154
+  ],
+  [
+   0.02444596580465379,
+   -2.376324194265479,
+   -3.88022732885722,
+   0.7626810856290944,
+   0.004675835481636978,
+   -0.3371424128337881,
+   -0.5519335935189906
+  ],
+  [
+   2.3552777795686177,
+   3.892747285070712,
+   -0.004634284864038921,
+   0.8513156722276107,
+   -0.27845641170062846,
+   -0.44459788438861697,
+   0.007508275409663561
+  ]
+ ],
+ "s": 2.81565,
+ "s_plus": "2.81565+",
+ "measure": "linear size of the container divided by the linear size of the pieces (same canonical solid)",
+ "clearance": {
+  "min_pair_gap": 1.000002e-07,
+  "min_wall_gap": 1.000002e-07
+ },
+ "format": "[x, y, z, qw, qx, qy, qz] per canonical piece; scalar-first quaternion; container = s_full times canonical container",
+ "method": "hopping over rigid-body poses: pieces are taken out and put back in other holes; local step L-BFGS on squared separating-plane overlap plus a pressure on the container scale; finished with src/fastslp.py; clearance added with src/claim.py make_claim_fast",
+ "date": "2027-01-02",
+ "record_id": "pkdinpkd_n12_submission_578_79d1c702df29",
+ "title": "12 pentakis dodecahedra in a pentakis dodecahedron",
+ "family": "catalan",
+ "source": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/578",
+  "submitted_by": "JonathanGun"
+ },
+ "s_tight": null,
+ "closed_form_conjecture": null,
+ "volume_lower_bound": 2.2894284851066637,
+ "density": 0.5375807619581187,
+ "found_by": "joegun, konoha-ily2, PingYou Ltd",
+ "credit": "joegun, konoha-ily2, PingYou Ltd (search started from a packing by konoha-ily2, PingYou Ltd)",
+ "certificate": "exact certificate: certify_general.py (src/solids_exact.json)",
+ "contribution": {
+  "issue": "https://github.com/alejandrozu/platonic-packing/issues/578",
+  "submitted_by": "JonathanGun",
+  "credit": "joegun, FlinnMen, Alejandro Zarzuelo, konoha-ily2, Trainjumper, PingYou Ltd",
+  "kind": "construction",
+  "replayed_on": "2027-01-02",
+  "witness_sha256": "75ebe75507222ec4bbee93e8f246b4e00db6bd7ddb6dbc1ab1bcd6e2370022d6",
+  "method": "159 native records in 48 categories, each more than 1e-6 relative below the archive's current certified s_full and, where an open submission has the same n, more than 1e-6 below that one too. 40 of them grew out of packings by @Flinnmen, which were warm starts for this search. Thank you for those. These supersede our earlier values for the same n in #326, #334, #335, #344, #369, #375, #380, #385, #391, #400, #410, #411, #467, #468, #471, #473, #480, #481, #483, #485, #491, #494, #495, #497, #504, #505, #508, #515, #518, #521, #522, #524, #526, #528, #529, #530, #531, #532, #541, #547, #548, #554, #555, #556, #557, #564, #567, #568, #570, #571, #572, #573, #574. The ZIP holds records/*.json, MANIFEST.json (sha256 per record) and table.csv (every n with the current and the new value); scripts/check_submission.py run locally on it reported 159 discovered / 159 certified / 159 improvements / 0 rejected.\n\n- Search: hopping over all poses. Local step: squared overlap depth on separating planes (pieces and container walls) plus a pressure on the scale s, L-BFGS over all positions, quaternions and s. Hops take out one piece, a cluster, scattered pieces or a cap at a wall and put them back in other holes (several tries, best kept), or nudge pieces. Finished with this repo's src/fastslp.py.\n- Starts: this archive's records, open submissions, our earlier packings, the packings of n-1 to n+3 with pieces added or dropped, symmetric, random and corner-to-corner builds.\n- Credit: every record names in found_by and credit whose packing it grew from. FlinnMen 40, Alejandro Zarzuelo 21, konoha-ily2 8, Trainjumper 3, PingYou Ltd 2; 91 did not start from someone else's packing (a record can name more than one).\n- Clearance: src/claim.py make_claim_fast, pair and wall gap 1e-7, 1e-10 for the closed-form records. Checked with verify_general.py, certify_general.py and scripts/check_submission.py.\n- Closed forms: the touching scale of 6 of these matches a simple closed form within 1e-9, se",
+  "archive": "https://github.com/user-attachments/files/37106835/mixed-batch.zip",
+  "archive_sha256": "89c7c6c400672539d5bb6e0d696f15d306ab61d18107fb25e88dde4a5a99545c"
+ },
+ "previous_record": {
+  "s_full": 2.8175008495447,
+  "found_by": "joegun, konoha-ily2, PingYou Ltd",
+  "date": "2026-12-31"
+ },
+ "case_id": "pkdinpkd_n12"
+}
